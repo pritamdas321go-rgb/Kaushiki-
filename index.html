@@ -2,14 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Anniversary — Interactive Mobile Keepsake</title>
-  <!-- Tailwind CSS for mobile-first layout and responsive utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Preconnect to media & font hosts for instant TLS handshake -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary Kaushiki — 8th December</title>
   <link rel="preconnect" href="https://file.garden" crossorigin />
   <link rel="dns-prefetch" href="https://file.garden" />
-  <!-- Google Fonts for calligraphy, script, handwritten notes, and editorial typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
@@ -18,13 +15,7 @@
     :root {
       --gingham-base: #fae1e8;
       --gingham-stripe: rgba(235, 165, 187, 0.45);
-      --ribbon-main: #d86c8e;
-      --ribbon-dark: #a63d60;
-      --ribbon-light: #f6b6ca;
-      --paper-cream: #f8f5ef;
       --ink-brown: #4a353b;
-      --rose-primary: #e11d63;
-      --rose-deep: #9d174d;
     }
 
     * {
@@ -41,7 +32,7 @@
       padding: 0;
       font-family: 'Inter', sans-serif;
       color: var(--ink-brown);
-      background-color: #2b131b;
+      background: #2b0713;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -54,44 +45,22 @@
       background-size: 52px 52px;
     }
 
-    .font-calligraphy {
-      font-family: 'Alex Brush', 'Great Vibes', cursive;
-    }
-    .font-great-vibes {
-      font-family: 'Great Vibes', 'Alex Brush', cursive;
-    }
-    .font-handwriting {
-      font-family: 'Caveat', cursive;
-    }
-    .font-serif-editorial {
-      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
-    }
+    .font-calligraphy { font-family: 'Alex Brush', 'Great Vibes', cursive; }
+    .font-great-vibes { font-family: 'Great Vibes', 'Alex Brush', cursive; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    .font-serif-editorial { font-family: 'Cormorant Garamond', 'Playfair Display', serif; }
 
     /* ===================================================================== */
     /* PART 1: GINGHAM GIFT BOX COVER & SCRAPBOOK STYLES                     */
     /* ===================================================================== */
     .ribbon-vertical {
-      background: linear-gradient(
-        90deg,
-        #9f395b 0%,
-        #d6688a 18%,
-        #f7bfd1 42%,
-        #e27b9b 65%,
-        #983354 100%
-      );
+      background: linear-gradient(90deg, #9f395b 0%, #d6688a 18%, #f7bfd1 42%, #e27b9b 65%, #983354 100%);
       box-shadow: 0 0 28px rgba(120, 35, 65, 0.35);
       transition: transform 1.15s cubic-bezier(0.68, -0.25, 0.265, 1.25), opacity 0.9s ease;
     }
 
     .ribbon-horizontal {
-      background: linear-gradient(
-        180deg,
-        #9f395b 0%,
-        #d6688a 18%,
-        #f7bfd1 42%,
-        #e27b9b 65%,
-        #983354 100%
-      );
+      background: linear-gradient(180deg, #9f395b 0%, #d6688a 18%, #f7bfd1 42%, #e27b9b 65%, #983354 100%);
       box-shadow: 0 10px 28px rgba(120, 35, 65, 0.35);
       transition: transform 1.15s cubic-bezier(0.68, -0.25, 0.265, 1.25), opacity 0.9s ease;
     }
@@ -108,26 +77,11 @@
     .bow-wrapper {
       transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.75s ease;
     }
-    .bow-untied .bow-left {
-      transform: translate(-180px, -60px) rotate(-35deg) scale(0.7);
-      opacity: 0;
-    }
-    .bow-untied .bow-right {
-      transform: translate(180px, -60px) rotate(35deg) scale(0.7);
-      opacity: 0;
-    }
-    .bow-untied .bow-knot {
-      transform: scale(0.2) rotate(90deg);
-      opacity: 0;
-    }
-    .bow-untied .bow-tail-left {
-      transform: translate(-120px, 220px) rotate(-25deg);
-      opacity: 0;
-    }
-    .bow-untied .bow-tail-right {
-      transform: translate(120px, 220px) rotate(25deg);
-      opacity: 0;
-    }
+    .bow-untied .bow-left { transform: translate(-180px, -60px) rotate(-35deg) scale(0.7); opacity: 0; }
+    .bow-untied .bow-right { transform: translate(180px, -60px) rotate(35deg) scale(0.7); opacity: 0; }
+    .bow-untied .bow-knot { transform: scale(0.2) rotate(90deg); opacity: 0; }
+    .bow-untied .bow-tail-left { transform: translate(-120px, 220px) rotate(-25deg); opacity: 0; }
+    .bow-untied .bow-tail-right { transform: translate(120px, 220px) rotate(25deg); opacity: 0; }
 
     .torn-paper-top-bottom {
       clip-path: polygon(
@@ -154,7 +108,6 @@
       filter:
         drop-shadow(0 0 2px #ffffff)
         drop-shadow(0 0 2px #ffffff)
-        drop-shadow(0 0 2px #ffffff)
         drop-shadow(0 8px 14px rgba(95, 42, 60, 0.22));
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
@@ -168,7 +121,7 @@
       background-image:
         linear-gradient(90deg, rgba(224, 146, 171, 0.45) 50%, transparent 50%),
         linear-gradient(rgba(224, 146, 171, 0.45) 50%, transparent 50%);
-      background-size: 16px 16px;
+      background-size: 18px 18px;
     }
 
     .ticket-stub {
@@ -177,27 +130,34 @@
       box-shadow: 0 10px 22px rgba(95, 42, 60, 0.18);
     }
 
-    /* Cute Sliding Scrapbook Stat Cards */
     .stat-scrap-box {
-      background: linear-gradient(145deg, rgba(255, 250, 252, 0.94), rgba(252, 232, 239, 0.92));
-      border: 2px dashed #d9829d;
-      box-shadow:
-        0 10px 24px rgba(110, 44, 66, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, #fffaf8 0%, #f9edf1 100%);
+      border: 2px dashed #e096ae;
+      box-shadow: 0 12px 26px rgba(95, 42, 60, 0.16);
+    }
+
+    /* Word-by-Word Reveal Tokens */
+    .word-token {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+    .word-token.word-shown {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Directional Entrance Animations for Part 1 */
     .reveal-item {
       opacity: 0;
-      transition:
-        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.85s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
       will-change: transform, opacity;
     }
-    .reveal-from-left { transform: translate3d(-75px, 0, 0) rotate(-5deg); }
-    .reveal-from-right { transform: translate3d(75px, 0, 0) rotate(5deg); }
-    .reveal-from-top { transform: translate3d(0, -65px, 0) scale(0.94); }
-    .reveal-from-bottom { transform: translate3d(0, 75px, 0) scale(0.95); }
+    .reveal-from-left { transform: translate3d(-65px, 0, 0) rotate(-5deg); }
+    .reveal-from-right { transform: translate3d(65px, 0, 0) rotate(5deg); }
+    .reveal-from-top { transform: translate3d(0, -55px, 0) scale(0.95); }
+    .reveal-from-bottom { transform: translate3d(0, 65px, 0) scale(0.95); }
 
     .reveal-item.is-visible {
       opacity: 1;
@@ -208,52 +168,82 @@
       0%, 100% { box-shadow: 0 6px 24px rgba(186, 74, 112, 0.28); }
       50% { box-shadow: 0 8px 32px rgba(186, 74, 112, 0.48); }
     }
-    .pull-pill {
-      animation: shimmerPulse 2.8s infinite ease-in-out;
-    }
+    .pull-pill { animation: shimmerPulse 2.8s infinite ease-in-out; }
 
     @keyframes surpriseBoxFloat {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-8px) scale(1.02); }
     }
-    .surprise-box-float {
-      animation: surpriseBoxFloat 3.4s ease-in-out infinite;
-    }
+    .surprise-box-float { animation: surpriseBoxFloat 3.4s ease-in-out infinite; }
 
     @keyframes surpriseGlowRing {
-      0%, 100% { opacity: 0.45; transform: scale(0.96); }
-      50% { opacity: 0.95; transform: scale(1.05); }
+      0%, 100% { opacity: 0.45; transform: scale(0.97); }
+      50% { opacity: 0.95; transform: scale(1.04); }
     }
-    .surprise-glow-ring {
-      animation: surpriseGlowRing 2.6s ease-in-out infinite;
-    }
+    .surprise-glow-ring { animation: surpriseGlowRing 2.6s ease-in-out infinite; }
 
     /* ===================================================================== */
-    /* PART 2: VELVETY ROSE-CRIMSON STAGE, MONTHLY MILESTONES & FOLDED LETTER */
+    /* PART 2: VELVETY ROSE-CRIMSON STAGE, MONTHLY FEED & FOLDED ENVELOPE    */
     /* ===================================================================== */
     #memory-stage {
-      background: radial-gradient(circle at 50% 35%, #6b142f 0%, #470b1e 56%, #24040e 100%);
+      background: radial-gradient(circle at 50% 25%, #6b142f 0%, #470b1e 55%, #24040e 100%);
       min-height: 100vh;
       position: relative;
       color: #fff5f7;
     }
 
-    #memory-stage::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at center, transparent 45%, rgba(18, 2, 7, 0.65) 100%);
-      z-index: 2;
+    .hero-script-text {
+      font-family: 'Great Vibes', 'Alex Brush', cursive;
+      color: #fff5f7;
+      text-shadow:
+        0 4px 20px rgba(24, 3, 10, 0.95),
+        0 0 34px rgba(255, 143, 171, 0.85),
+        0 0 60px rgba(255, 214, 186, 0.45);
+      line-height: 1.18;
     }
 
-    /* Single-Column Monthly Milestone Polaroid Frame */
+    .script-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) scale(0.68) rotate(-7deg);
+      filter: blur(4px);
+      transition:
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.4s ease;
+    }
+    .script-char.char-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+    .script-space {
+      display: inline-block;
+      width: 0.34em;
+    }
+
+    @keyframes floatCue {
+      0%, 100% { transform: translateY(0); opacity: 0.78; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .scroll-cue { animation: floatCue 2.2s infinite ease-in-out; }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     .milestone-polaroid {
       background: linear-gradient(165deg, #fffdf9 0%, #f9eff2 100%);
-      padding: 12px 12px 18px 12px;
+      padding: 12px 12px 20px 12px;
       border-radius: 6px;
       box-shadow:
-        0 20px 42px rgba(18, 2, 8, 0.72),
+        0 20px 42px rgba(14, 1, 6, 0.72),
         0 4px 12px rgba(0, 0, 0, 0.35),
         inset 0 0 0 1px rgba(255, 250, 252, 0.96);
     }
@@ -263,163 +253,80 @@
       100% { background-position: 200% 0; }
     }
     .media-skeleton {
-      background: linear-gradient(90deg, #330816 25%, #4f1025 50%, #330816 75%);
+      background: linear-gradient(90deg, #3b0a1a 25%, #591128 50%, #3b0a1a 75%);
       background-size: 200% 100%;
-      animation: mediaShimmer 1.6s infinite linear;
+      animation: mediaShimmer 1.4s infinite linear;
     }
 
-    /* Animated Equalizer Bars for Mini Music Player */
-    @keyframes eqBarBounce {
-      0%, 100% { transform: scaleY(0.28); }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
     }
     .eq-bar {
       transform-origin: bottom;
-      transform: scaleY(0.3);
+      transform: scaleY(0.35);
       transition: transform 0.2s ease;
     }
-    .is-playing .eq-bar-1 { animation: eqBarBounce 0.65s ease-in-out infinite 0.05s; }
-    .is-playing .eq-bar-2 { animation: eqBarBounce 0.55s ease-in-out infinite 0.22s; }
-    .is-playing .eq-bar-3 { animation: eqBarBounce 0.75s ease-in-out infinite 0.12s; }
-    .is-playing .eq-bar-4 { animation: eqBarBounce 0.60s ease-in-out infinite 0.32s; }
-
-    /* Alphabet-by-Alphabet Luminous Pearl-Rose & Champagne Calligraphy */
-    .hero-script-text {
-      font-family: 'Great Vibes', 'Alex Brush', cursive;
-      color: #fff5f7;
-      text-shadow:
-        0 4px 20px rgba(24, 3, 10, 0.95),
-        0 0 34px rgba(255, 143, 171, 0.88),
-        0 0 64px rgba(255, 214, 186, 0.5),
-        0 1px 3px rgba(0, 0, 0, 0.95);
-      line-height: 1.18;
-    }
-
-    .script-char {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(20px) scale(0.66) rotate(-7deg);
-      filter: blur(4px);
-      transition:
-        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.54s cubic-bezier(0.34, 1.56, 0.64, 1),
-        filter 0.42s ease;
-    }
-
-    .script-char.char-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1) rotate(0deg);
-      filter: blur(0);
-    }
-
-    .script-space {
-      display: inline-block;
-      width: 0.35em;
-    }
-
-    @keyframes floatCue {
-      0%, 100% { transform: translateY(0); opacity: 0.78; }
-      50% { transform: translateY(7px); opacity: 1; }
-    }
-    .scroll-cue {
-      animation: floatCue 2.2s infinite ease-in-out;
-    }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(38px) scale(0.97);
-      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .scroll-reveal.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* ===================================================================== */
-    /* INTERACTIVE 3D FOLDED ENVELOPE & UNFOLDING LOVE LETTER                */
-    /* ===================================================================== */
-    .envelope-stage {
-      perspective: 1200px;
-    }
-
-    .envelope-flap {
-      transform-origin: top center;
-      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
-      transform-style: preserve-3d;
-    }
-
-    .envelope-open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 5;
-    }
+    .is-playing .eq-bar-1 { animation: eqBounce 0.55s infinite ease-in-out; }
+    .is-playing .eq-bar-2 { animation: eqBounce 0.42s infinite ease-in-out 0.12s; }
+    .is-playing .eq-bar-3 { animation: eqBounce 0.62s infinite ease-in-out 0.24s; }
+    .is-playing .eq-bar-4 { animation: eqBounce 0.48s infinite ease-in-out 0.08s; }
 
     .wax-seal {
       background: radial-gradient(circle at 35% 30%, #fb6f92 0%, #c9184a 60%, #800f2f 100%);
       box-shadow:
-        0 6px 16px rgba(71, 11, 30, 0.48),
+        0 6px 16px rgba(71, 11, 30, 0.42),
         inset 0 2px 4px rgba(255, 240, 243, 0.45),
         inset 0 -3px 6px rgba(36, 4, 14, 0.58);
-      border: 2px solid rgba(255, 214, 186, 0.7);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      border: 2px solid rgba(255, 214, 186, 0.65);
     }
 
-    .envelope-open .wax-seal {
-      transform: scale(0.35) translateY(-28px);
-      opacity: 0;
-      pointer-events: none;
+    .envelope-stage { perspective: 1100px; }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.35, 0.64, 1);
+      backface-visibility: visible;
     }
-
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
     .folded-letter-sheet {
       max-height: 0;
       opacity: 0;
-      transform: translateY(24px) scaleY(0.85);
-      transform-origin: top center;
       overflow: hidden;
+      transform: translateY(18px) scaleY(0.92);
+      transform-origin: top center;
       transition:
-        max-height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.75s ease 0.25s,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
-        margin 0.6s ease;
+        max-height 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease 0.2s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
     }
-
     .envelope-open .folded-letter-sheet {
-      max-height: 1100px;
+      max-height: 1400px;
       opacity: 1;
-      transform: translateY(0) scaleY(1);
-      margin-top: -16px;
+      transform: translateY(-10px) scaleY(1);
     }
 
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #fae1e8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #e199b0;
-      border-radius: 9999px;
-    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #380717; }
+    ::-webkit-scrollbar-thumb { background: #c95b79; border-radius: 9999px; }
   </style>
 </head>
 <body class="selection:bg-pink-200 selection:text-pink-900">
 
-  <!-- Centered Mobile Viewport Shell -->
-  <div class="mobile-app-shell max-w-[430px] mx-auto shadow-2xl min-h-screen relative overflow-x-hidden">
+  <!-- Full-Screen Canvases -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <canvas id="botanical-canvas" class="fixed inset-0 z-[45] pointer-events-none block"></canvas>
 
-    <!-- Confetti Canvas Overlay for Part 1 -->
-    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <!-- Centered Mobile Shell -->
+  <div class="mobile-app-shell w-full max-w-[430px] mx-auto shadow-[0_0_60px_rgba(0,0,0,0.65)] min-h-screen relative overflow-x-hidden">
 
-    <!-- Full-Viewport Botanical Spiral & Scalloped Curtains Canvas for Part 2 -->
-    <canvas
-      id="botanical-canvas"
-      class="fixed inset-0 z-[45] pointer-events-none block"
-    ></canvas>
-
-    <!-- Mobile-Centered Floating Top Controls -->
+    <!-- Top Controls (Sound Toggle & Replay Spiral) -->
     <div class="fixed top-3 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-3.5 z-40 flex items-center justify-end gap-1.5 pointer-events-none">
       <button
         id="sound-toggle-btn"
-        title="Toggle Music Box Chimes"
+        title="Toggle Audio"
         class="pointer-events-auto bg-white/90 hover:bg-white text-[#7e3b50] backdrop-blur-md px-3 py-1.5 rounded-full shadow-md border border-pink-200/80 text-[11px] font-medium flex items-center gap-1 transition active:scale-95"
       >
         <span id="sound-icon">🎵</span>
@@ -431,13 +338,6 @@
       >
         <span>↻</span>
         <span>Replay</span>
-      </button>
-      <button
-        id="open-editor-btn"
-        class="pointer-events-auto bg-white/90 hover:bg-white text-[#7e3b50] backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md border border-pink-200/80 text-[11px] font-semibold flex items-center gap-1 transition active:scale-95"
-      >
-        <span>✨</span>
-        <span>Personalize</span>
       </button>
     </div>
 
@@ -456,747 +356,757 @@
       "
     >
       <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_35%,rgba(168,78,107,0.18)_100%)]"></div>
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_35%,rgba(168,78,107,0.18)_100%)]"></div>
 
-      <!-- Ambient Falling Petals -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-65">
-        <div class="absolute top-[14%] left-[18%] w-5 h-3 bg-white/75 rounded-full rotate-12 blur-[0.5px]"></div>
-        <div class="absolute top-[22%] right-[22%] w-6 h-3.5 bg-white/80 rounded-full -rotate-12"></div>
-        <div class="absolute bottom-[28%] left-[12%] w-4 h-3 bg-white/70 rounded-full rotate-45"></div>
-        <div class="absolute top-[65%] right-[15%] w-5 h-3 bg-white/75 rounded-full -rotate-30"></div>
-      </div>
+        <!-- Vertical & Horizontal Satin Ribbons -->
+        <div id="ribbon-top" class="ribbon-vertical absolute top-0 left-1/2 -translate-x-1/2 w-16 h-[44%] z-10"></div>
+        <div id="ribbon-bottom" class="ribbon-vertical absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-[56%] z-10"></div>
+        <div id="ribbon-left" class="ribbon-horizontal absolute left-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
+        <div id="ribbon-right" class="ribbon-horizontal absolute right-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
 
-      <!-- Vertical Satin Ribbon -->
-      <div id="ribbon-top" class="ribbon-vertical absolute top-0 left-1/2 -translate-x-1/2 w-16 h-[44%] z-10"></div>
-      <div id="ribbon-bottom" class="ribbon-vertical absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-[56%] z-10"></div>
-
-      <!-- Horizontal Satin Ribbon -->
-      <div id="ribbon-left" class="ribbon-horizontal absolute left-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
-      <div id="ribbon-right" class="ribbon-horizontal absolute right-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
-
-      <!-- Center Satin Bow + Dangling Gift Tag -->
-      <div
-        id="center-bow-container"
-        class="bow-wrapper relative z-20 flex flex-col items-center justify-center -mt-14 cursor-pointer"
-        title="Tap or pull to untie the bow!"
-      >
-        <svg
-          viewBox="0 0 420 260"
-          class="w-[310px] h-auto drop-shadow-[0_14px_22px_rgba(120,35,65,0.34)] overflow-visible"
-        >
-          <defs>
-            <linearGradient id="bowLoopGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f7c2d3" />
-              <stop offset="35%" stop-color="#df7395" />
-              <stop offset="85%" stop-color="#b54368" />
-              <stop offset="100%" stop-color="#8b2949" />
-            </linearGradient>
-            <linearGradient id="bowLoopGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#f7c2d3" />
-              <stop offset="35%" stop-color="#df7395" />
-              <stop offset="85%" stop-color="#b54368" />
-              <stop offset="100%" stop-color="#8b2949" />
-            </linearGradient>
-            <linearGradient id="bowInnerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#7c2140" />
-              <stop offset="100%" stop-color="#b84a6e" />
-            </linearGradient>
-            <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#c45075" />
-              <stop offset="45%" stop-color="#f5bdd0" />
-              <stop offset="100%" stop-color="#d5678a" />
-            </linearGradient>
-            <radialGradient id="knotGrad" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#fbd2df" />
-              <stop offset="50%" stop-color="#d96a8d" />
-              <stop offset="100%" stop-color="#963052" />
-            </radialGradient>
-          </defs>
-
-          <g class="bow-tail-left transition-all duration-1000">
-            <path d="M 195 110 L 125 235 L 156 222 L 172 248 L 208 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
-          </g>
-          <g class="bow-tail-right transition-all duration-1000">
-            <path d="M 225 110 L 295 235 L 264 222 L 248 248 L 212 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
-          </g>
-          <g class="bow-left transition-all duration-1000">
-            <path d="M 198 92 C 130 22, 42 36, 44 98 C 46 154, 132 152, 198 112 Z" fill="url(#bowLoopGradLeft)" stroke="#9f3759" stroke-width="1.2" />
-            <path d="M 188 98 C 142 64, 86 72, 86 100 C 86 126, 142 124, 188 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
-            <path d="M 64 78 C 85 45, 145 48, 178 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
-          </g>
-          <g class="bow-right transition-all duration-1000">
-            <path d="M 222 92 C 290 22, 378 36, 376 98 C 374 154, 288 152, 222 112 Z" fill="url(#bowLoopGradRight)" stroke="#9f3759" stroke-width="1.2" />
-            <path d="M 232 98 C 278 64, 334 72, 334 100 C 334 126, 278 124, 232 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
-            <path d="M 356 78 C 335 45, 275 48, 242 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
-          </g>
-          <g class="bow-knot transition-all duration-700">
-            <rect x="186" y="78" width="48" height="46" rx="16" fill="url(#knotGrad)" stroke="#983254" stroke-width="1.2" />
-            <path d="M 196 86 Q 210 82 224 86" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round" />
-          </g>
-        </svg>
-
-        <!-- Dangling Gift Tag -->
+        <!-- Center Satin Bow + Dangling Gift Tag -->
         <div
-          id="gift-tag"
-          class="gift-tag-sway relative -mt-12 ml-24 flex flex-col items-center"
+          id="center-bow-container"
+          class="bow-wrapper relative z-20 flex flex-col items-center justify-center -mt-14 cursor-pointer"
+          title="Tap or pull to untie the bow!"
         >
-          <div class="w-[1.5px] h-10 bg-[#8f5b6c]/80"></div>
-          <div
-            class="relative w-44 bg-[#f7f4ee] px-5 pt-4 pb-3.5 shadow-[0_12px_25px_rgba(95,38,57,0.25)] border border-[#e5ddd0] text-center"
-            style="
-              clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 96%, 96% 100%, 4% 100%, 0% 96%, 0% 18%);
-              transform: rotate(5deg);
-            "
+          <svg
+            viewBox="0 0 420 260"
+            class="w-[310px] h-auto drop-shadow-[0_14px_22px_rgba(120,35,65,0.34)] overflow-visible"
           >
-            <div class="w-3 h-3 rounded-full bg-[#e6b3c3] border-2 border-[#c78a9d] mx-auto mb-1.5 shadow-inner"></div>
-            <p class="text-[10px] tracking-[0.25em] uppercase text-[#7a6369] font-semibold">FOR</p>
-            <p
-              id="cover-recipient-name"
-              class="font-calligraphy text-4xl text-[#3f2c32] leading-none my-1 truncate"
-            >
-              My Love
-            </p>
-            <p class="font-handwriting text-base text-[#6e565d] mt-1">
-              from <span id="cover-sender-name" class="font-semibold">Yours Forever</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Pull-to-Untie Bar -->
-      <div class="absolute bottom-9 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 w-[88%] max-w-xs">
-        <div
-          id="pull-track"
-          class="pull-pill relative w-full h-13 bg-white/85 backdrop-blur-md rounded-full p-1.5 border border-white shadow-lg flex items-center justify-between cursor-pointer overflow-hidden"
-        >
-          <div
-            id="pull-progress"
-            class="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-200/80 to-pink-300/80 w-0 rounded-full pointer-events-none transition-none"
-          ></div>
-          <div
-            id="pull-knob"
-            class="relative z-10 w-10 h-10 rounded-full bg-gradient-to-br from-[#e77b9d] to-[#b44367] text-white flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing select-none touch-none"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-            </svg>
-          </div>
-          <span
-            id="pull-text"
-            class="relative z-10 flex-1 text-center text-[11px] font-semibold tracking-[0.22em] uppercase text-[#6e3b4b] pr-4 pointer-events-none"
-          >
-            PULL OR TAP TO UNTIE
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- CHAPTER 1 — STEP B: MOBILE PASTEL GINGHAM SCRAPBOOK                   -->
-  <!-- ===================================================================== -->
-  <main
-    id="scrapbook-main"
-    class="relative z-10 w-full px-4 pt-12 pb-24 opacity-0 pointer-events-none transition-opacity duration-700 overflow-hidden"
-  >
-    <!-- SECTION 1: TORN CURSIVE NOTES & "HAPPY ANNIVERSARY" BANNER -->
-    <section class="relative min-h-[280px] flex flex-col items-center justify-center mb-10">
-      <div
-        class="reveal-item reveal-from-left torn-note-scrap self-start -ml-2 w-56 p-4 shadow-lg pointer-events-none select-none"
-        style="--final-rot: -2deg; transition-delay: 100ms;"
-      >
-        <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
-          kept every little thing, the late night talks, the way you laugh, my dearest, every single moment with you feels like home. with love, always &amp; forever...
-        </p>
-      </div>
-
-      <div
-        class="reveal-item reveal-from-top relative z-10 bg-[#f8f5ef] torn-paper-top-bottom px-6 py-4 shadow-[0_12px_26px_rgba(92,41,58,0.18)] -mt-3 text-center w-[95%]"
-        style="--final-rot: -1.5deg; transition-delay: 220ms;"
-      >
-        <p class="text-[9px] tracking-[0.32em] uppercase text-[#8b636f] font-semibold mb-0.5">
-          CELEBRATING US
-        </p>
-        <h1 class="font-calligraphy text-5xl text-[#3f2c32] leading-none">
-          Happy Anniversary
-        </h1>
-        <p id="scrapbook-date-subtitle" class="font-handwriting text-lg text-[#8d5265] mt-1">
-          To <span id="hero-recipient-name">My Love</span> — Every day with you is my favorite
-        </p>
-      </div>
-
-      <div
-        class="reveal-item reveal-from-right torn-note-scrap self-end -mt-2 -mr-2 w-56 p-4 shadow-lg pointer-events-none select-none"
-        style="--final-rot: 1.5deg; transition-delay: 350ms;"
-      >
-        <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
-          the first time i saw you, i knew my heart had found its favorite place. i love you so much ❤️ happy anniversary my love...
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 2: POLAROID MEMORY, TICKET TO HAPPINESS & POSTCARD -->
-    <section class="relative my-10 flex flex-col items-center">
-      <div
-        class="reveal-item reveal-from-top relative z-20 bg-[#f8f5ef] torn-paper-top-bottom px-8 py-2 shadow-md -mb-4"
-        style="--final-rot: -1deg;"
-      >
-        <span id="polaroid-name-tag" class="font-calligraphy text-4xl text-[#453137]">
-          My Love
-        </span>
-      </div>
-
-      <div class="relative w-full flex flex-col items-center">
-        <div
-          class="reveal-item reveal-from-top w-24 h-5 bg-pink-300/75 backdrop-blur-xs z-30 -mb-2.5 shadow-xs border-x border-dashed border-white/80"
-          style="--final-rot: -2deg; transition-delay: 120ms;"
-        ></div>
-
-        <div
-          class="reveal-item reveal-from-bottom relative z-10 bg-[#faf8f5] p-3 pb-10 shadow-[0_18px_38px_rgba(92,41,58,0.22)] border border-[#ebe5dc] w-[82%]"
-          style="--final-rot: -1.5deg; transition-delay: 160ms;"
-        >
-          <div class="relative aspect-square w-full overflow-hidden bg-pink-100 group">
-            <img
-              id="photo-slot-1"
-              src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80"
-              onerror="this.src='https://placehold.co/600x600/f7c8d6/6e3547?text=Our+Favorite+Memory+%E2%99%A5'"
-              alt="Anniversary Memory 1"
-              class="w-full h-full object-cover"
-            />
-            <button
-              onclick="triggerPhotoUpload(1)"
-              class="absolute bottom-2 right-2 bg-white/90 text-[#7e3b50] text-[10px] font-semibold px-2.5 py-1 rounded-full shadow"
-            >
-              📷 Change
-            </button>
-          </div>
-          <p class="font-handwriting text-xl text-center text-[#5c434a] mt-2.5">
-            us against the world ✨
-          </p>
-        </div>
-
-        <!-- Gingham Bow Sticker -->
-        <div
-          class="reveal-item reveal-from-right die-cut-sticker absolute -top-2 right-2 z-30 w-20"
-          style="--final-rot: 14deg; transition-delay: 260ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 140 110" class="w-full h-auto">
             <defs>
-              <pattern id="miniGingham" width="12" height="12" patternUnits="userSpaceOnUse">
-                <rect width="12" height="12" fill="#fff5f7" />
-                <rect width="6" height="6" fill="#c95b79" />
-                <rect x="6" y="6" width="6" height="6" fill="#c95b79" />
-                <rect x="6" y="0" width="6" height="6" fill="#e59bb0" />
-                <rect x="0" y="6" width="6" height="6" fill="#e59bb0" />
-              </pattern>
-            </defs>
-            <path d="M 65 48 L 32 95 L 48 88 L 56 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-            <path d="M 75 48 L 108 95 L 92 88 L 84 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-            <path d="M 66 44 C 36 12, 12 24, 18 52 C 22 72, 48 64, 66 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-            <path d="M 74 44 C 104 12, 128 24, 122 52 C 118 72, 92 64, 74 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-            <rect x="62" y="38" width="16" height="18" rx="5" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-          </svg>
-        </div>
-
-        <!-- Pastel Butterfly Sticker -->
-        <div
-          class="reveal-item reveal-from-right die-cut-sticker absolute top-32 right-0 z-30 w-14"
-          style="--final-rot: 12deg; transition-delay: 340ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 100 90" class="w-full h-auto">
-            <path d="M 48 45 C 20 12, 5 30, 18 50 C 26 60, 42 52, 48 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
-            <path d="M 52 45 C 80 12, 95 30, 82 50 C 74 60, 58 52, 52 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
-            <path d="M 48 48 C 24 52, 18 76, 36 78 C 46 78, 48 60, 48 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
-            <path d="M 52 48 C 76 52, 82 76, 64 78 C 54 78, 52 60, 52 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
-            <rect x="48" y="28" width="4" height="44" rx="2" fill="#6f7f9e" />
-          </svg>
-        </div>
-
-        <!-- Cherry Blossom Sticker -->
-        <div
-          class="reveal-item reveal-from-left die-cut-sticker absolute top-20 -left-2 z-30 w-24"
-          style="--final-rot: -8deg; transition-delay: 280ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 160 160" class="w-full h-auto">
-            <defs>
-              <radialGradient id="blossomGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#c95074" />
-                <stop offset="35%" stop-color="#f5b8ca" />
-                <stop offset="100%" stop-color="#fff4f7" />
+              <linearGradient id="bowLoopGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7c2d3" />
+                <stop offset="35%" stop-color="#df7395" />
+                <stop offset="85%" stop-color="#b54368" />
+                <stop offset="100%" stop-color="#8b2949" />
+              </linearGradient>
+              <linearGradient id="bowLoopGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7c2d3" />
+                <stop offset="35%" stop-color="#df7395" />
+                <stop offset="85%" stop-color="#b54368" />
+                <stop offset="100%" stop-color="#8b2949" />
+              </linearGradient>
+              <linearGradient id="bowInnerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7c2140" />
+                <stop offset="100%" stop-color="#b84a6e" />
+              </linearGradient>
+              <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c45075" />
+                <stop offset="45%" stop-color="#f5bdd0" />
+                <stop offset="100%" stop-color="#d5678a" />
+              </linearGradient>
+              <radialGradient id="knotGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fbd2df" />
+                <stop offset="50%" stop-color="#d96a8d" />
+                <stop offset="100%" stop-color="#963052" />
               </radialGradient>
             </defs>
-            <g transform="translate(80, 82)">
-              <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
-              <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
-              <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
-              <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
-              <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
-              <circle cx="0" cy="0" r="10" fill="#a83256" />
-              <circle cx="-4" cy="-5" r="2.2" fill="#ffe17d" />
-              <circle cx="5" cy="-4" r="2.2" fill="#ffe17d" />
-              <circle cx="0" cy="6" r="2.2" fill="#ffe17d" />
+
+            <g class="bow-tail-left transition-all duration-1000">
+              <path d="M 195 110 L 125 235 L 156 222 L 172 248 L 208 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
+            </g>
+            <g class="bow-tail-right transition-all duration-1000">
+              <path d="M 225 110 L 295 235 L 264 222 L 248 248 L 212 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
+            </g>
+            <g class="bow-left transition-all duration-1000">
+              <path d="M 198 92 C 130 22, 42 36, 44 98 C 46 154, 132 152, 198 112 Z" fill="url(#bowLoopGradLeft)" stroke="#9f3759" stroke-width="1.2" />
+              <path d="M 188 98 C 142 64, 86 72, 86 100 C 86 126, 142 124, 188 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
+              <path d="M 64 78 C 85 45, 145 48, 178 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <g class="bow-right transition-all duration-1000">
+              <path d="M 222 92 C 290 22, 378 36, 376 98 C 374 154, 288 152, 222 112 Z" fill="url(#bowLoopGradRight)" stroke="#9f3759" stroke-width="1.2" />
+              <path d="M 232 98 C 278 64, 334 72, 334 100 C 334 126, 278 124, 232 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
+              <path d="M 356 78 C 335 45, 275 48, 242 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <g class="bow-knot transition-all duration-700">
+              <rect x="186" y="78" width="48" height="46" rx="16" fill="url(#knotGrad)" stroke="#983254" stroke-width="1.2" />
+              <path d="M 196 86 Q 210 82 224 86" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round" />
             </g>
           </svg>
-        </div>
-      </div>
 
-      <!-- Ticket to Happiness + Postcard + Lily -->
-      <div class="relative w-full -mt-5 px-1 flex flex-col items-center">
-        <div
-          class="reveal-item reveal-from-left ticket-stub self-start ml-2 z-20 rounded-md px-4 py-2.5 border-2 border-[#c87d96] flex items-center gap-3 text-[#4a2632]"
-          style="--final-rot: -9deg; transition-delay: 180ms;"
-        >
-          <div class="border border-[#b56680] px-2.5 py-1 text-center">
-            <p class="font-serif-editorial font-bold text-xs tracking-wider leading-tight">
-              TICKET TO<br />HAPPINESS
-            </p>
+          <!-- Dangling Gift Tag -->
+          <div id="gift-tag" class="gift-tag-sway relative -mt-12 ml-24 flex flex-col items-center">
+            <div class="w-[1.5px] h-10 bg-[#8f5b6c]/80"></div>
+            <div
+              class="relative w-44 bg-[#f7f4ee] px-5 pt-4 pb-3.5 shadow-[0_12px_25px_rgba(95,38,57,0.25)] border border-[#e5ddd0] text-center"
+              style="
+                clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 96%, 96% 100%, 4% 100%, 0% 96%, 0% 18%);
+                transform: rotate(5deg);
+              "
+            >
+              <div class="w-3 h-3 rounded-full bg-[#e6b3c3] border-2 border-[#c78a9d] mx-auto mb-1.5 shadow-inner"></div>
+              <p class="text-[10px] tracking-[0.25em] uppercase text-[#7a6369] font-semibold">FOR</p>
+              <p class="font-calligraphy text-4xl text-[#3f2c32] leading-none my-1 truncate">
+                Kaushiki
+              </p>
+              <p class="font-handwriting text-base text-[#6e565d] mt-1">
+                8th December ♥
+              </p>
+            </div>
           </div>
-          <div class="border-l-2 border-dashed border-[#a95872] pl-2.5 py-0.5">
-            <span class="font-mono text-[10px] font-bold tracking-widest block rotate-90">
-              010426
+        </div>
+
+        <!-- Pull-to-Untie Bar -->
+        <div class="absolute bottom-9 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 w-[88%] max-w-xs">
+          <div
+            id="pull-track"
+            class="pull-pill relative w-full h-13 bg-white/85 backdrop-blur-md rounded-full p-1.5 border border-white shadow-lg flex items-center justify-between cursor-pointer overflow-hidden"
+          >
+            <div
+              id="pull-progress"
+              class="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-200/80 to-pink-300/80 w-0 rounded-full pointer-events-none transition-none"
+            ></div>
+            <div
+              id="pull-knob"
+              class="relative z-10 w-10 h-10 rounded-full bg-gradient-to-br from-[#e77b9d] to-[#b44367] text-white flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing select-none touch-none"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </div>
+            <span
+              id="pull-text"
+              class="relative z-10 flex-1 text-center text-[11px] font-semibold tracking-[0.22em] uppercase text-[#6e3b4b] pr-4 pointer-events-none"
+            >
+              PULL OR TAP TO UNTIE
             </span>
           </div>
-        </div>
-
-        <div
-          class="reveal-item reveal-from-bottom relative z-10 -mt-4 bg-[#f7f4ee] w-[94%] p-4 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] grid grid-cols-12 gap-3 items-center"
-          style="--final-rot: -1.5deg; transition-delay: 240ms;"
-        >
-          <div class="col-span-7 pr-2 border-r border-[#d6cfc4]">
-            <p class="font-handwriting text-xl leading-snug text-[#49343a]">
-              every good day i've had since has you somewhere in it
-            </p>
-          </div>
-          <div class="col-span-5 flex flex-col justify-between h-full pl-1">
-            <div class="self-end w-9 h-11 bg-white p-1 shadow-sm border border-dashed border-pink-300 flex items-center justify-center">
-              <div class="w-full h-full bg-gradient-to-br from-[#ea8aa8] to-[#c75276] flex items-center justify-center text-white text-xs shadow-inner">
-                ♥
-              </div>
-            </div>
-            <div class="mt-4 space-y-2">
-              <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
-              <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
-              <div class="h-[1px] bg-[#cfc7bc] w-4/5"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pink Lily Sticker -->
-        <div
-          class="reveal-item reveal-from-right die-cut-sticker absolute -bottom-7 right-0 z-30 w-24"
-          style="--final-rot: 8deg; transition-delay: 320ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 180 180" class="w-full h-auto">
-            <defs>
-              <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fff4f7" />
-                <stop offset="45%" stop-color="#ee90ae" />
-                <stop offset="100%" stop-color="#b43960" />
-              </linearGradient>
-            </defs>
-            <g transform="translate(90,90)">
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(0)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(60)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(120)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(180)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(240)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(300)" />
-              <circle cx="0" cy="0" r="8" fill="#d8e39e" />
-            </g>
-          </svg>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 3: TWO CUTE SLIDING STAT BOXES + 3-PHOTO GINGHAM STRIP        -->
+    <!-- CHAPTER 1 — STEP B: MOBILE PASTEL GINGHAM SCRAPBOOK                   -->
     <!-- ===================================================================== -->
-    <section class="relative my-14 flex flex-col items-center gap-6">
-
-      <!-- Two Cute Sliding Scrapbook Counter Boxes (Chat Count & I Love You Said) -->
-      <div id="love-counters-wrapper" class="w-full max-w-[350px] mx-auto mb-2 space-y-3.5 px-1">
-        <!-- Box 1: Chat Count -->
+    <main
+      id="scrapbook-main"
+      class="relative z-10 w-full px-4 pt-12 pb-24 opacity-0 pointer-events-none transition-opacity duration-700 overflow-hidden"
+    >
+      <!-- SECTION 1: TORN CURSIVE NOTES & "HAPPY ANNIVERSARY" BANNER -->
+      <section class="relative min-h-[280px] flex flex-col items-center justify-center mb-10">
         <div
-          class="reveal-item reveal-from-left stat-scrap-box rounded-2xl px-5 py-3.5 relative flex items-center justify-between"
-          style="--final-rot: -1.8deg; transition-delay: 80ms;"
+          class="reveal-item reveal-from-left torn-note-scrap self-start -ml-2 w-56 p-4 shadow-lg pointer-events-none select-none"
+          style="--final-rot: -2deg; transition-delay: 100ms;"
         >
-          <div class="absolute -top-2.5 left-6 w-12 h-4 bg-pink-300/75 border-x border-dashed border-white/80 -rotate-2"></div>
-          <div>
-            <p class="font-handwriting text-2xl text-[#6e3547] leading-none">
-              Chat count 💬
-            </p>
-            <p
-              id="chat-count-display"
-              class="font-handwriting text-4xl font-bold text-[#b8325a] tracking-wide mt-1 leading-none"
-            >
-              100
-            </p>
-          </div>
-          <div class="w-11 h-11 rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-xl shadow-inner">
-            💌
-          </div>
-        </div>
-
-        <!-- Box 2: I Love You Said -->
-        <div
-          class="reveal-item reveal-from-right stat-scrap-box rounded-2xl px-5 py-3.5 relative flex items-center justify-between ml-3"
-          style="--final-rot: 1.6deg; transition-delay: 220ms;"
-        >
-          <span class="absolute -left-3.5 top-2 text-2xl text-[#d84a75] -rotate-12 select-none drop-shadow-xs">
-            ♡
-          </span>
-          <div class="absolute -top-2.5 right-6 w-12 h-4 bg-rose-300/70 border-x border-dashed border-white/80 rotate-2"></div>
-          <div>
-            <p class="font-handwriting text-2xl text-[#6e3547] leading-none">
-              I love you said ❤️
-            </p>
-            <p
-              id="ily-count-display"
-              class="font-handwriting text-4xl font-bold text-[#c9184a] tracking-wide mt-1 leading-none"
-            >
-              100
-            </p>
-          </div>
-          <div class="w-11 h-11 rounded-full bg-rose-100 border border-pink-200 flex items-center justify-center text-xl shadow-inner">
-            🥰
-          </div>
-        </div>
-      </div>
-
-      <!-- 3-Photo Gingham Photobooth Strip -->
-      <div
-        class="reveal-item reveal-from-left gingham-frame p-3 pb-5 shadow-[0_18px_36px_rgba(92,41,58,0.22)] border border-pink-200 w-[78%] space-y-2.5"
-        style="--final-rot: -1deg;"
-      >
-        <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100 group">
-          <img
-            id="photo-slot-2"
-            src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
-            onerror="this.src='https://placehold.co/500x375/f7c8d6/6e3547?text=Memory+01'"
-            alt="Photobooth 1"
-            class="w-full h-full object-cover"
-          />
-          <button
-            onclick="triggerPhotoUpload(2)"
-            class="absolute bottom-1.5 right-1.5 bg-white/90 text-[#7e3b50] text-[10px] font-semibold px-2 py-0.5 rounded-full shadow"
-          >
-            📷 Edit
-          </button>
-        </div>
-        <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100 group">
-          <img
-            id="photo-slot-3"
-            src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80"
-            onerror="this.src='https://placehold.co/500x375/f7c8d6/6e3547?text=Memory+02'"
-            alt="Photobooth 2"
-            class="w-full h-full object-cover"
-          />
-          <button
-            onclick="triggerPhotoUpload(3)"
-            class="absolute bottom-1.5 right-1.5 bg-white/90 text-[#7e3b50] text-[10px] font-semibold px-2 py-0.5 rounded-full shadow"
-          >
-            📷 Edit
-          </button>
-        </div>
-        <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100 group">
-          <img
-            id="photo-slot-4"
-            src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80"
-            onerror="this.src='https://placehold.co/500x375/f7c8d6/6e3547?text=Memory+03'"
-            alt="Photobooth 3"
-            class="w-full h-full object-cover"
-          />
-          <button
-            onclick="triggerPhotoUpload(4)"
-            class="absolute bottom-1.5 right-1.5 bg-white/90 text-[#7e3b50] text-[10px] font-semibold px-2 py-0.5 rounded-full shadow"
-          >
-            📷 Edit
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-col items-center justify-center space-y-4 relative w-full">
-        <div
-          class="reveal-item reveal-from-right bg-[#f8f5ef] px-7 py-2.5 shadow-[0_10px_22px_rgba(92,41,58,0.16)] border border-[#e7e0d6] text-center"
-          style="--final-rot: -2deg; transition-delay: 160ms;"
-        >
-          <p class="font-handwriting text-3xl text-[#4a353b] leading-none">
-            my favourite person
+          <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
+            kept every little thing, the late night talks, the way you laugh, my dearest Kaushiki, every single moment with you feels like home. with love, always &amp; forever...
           </p>
         </div>
 
         <div
-          class="reveal-item reveal-from-bottom die-cut-sticker w-40 pt-1"
-          style="--final-rot: 2deg; transition-delay: 240ms;"
-          onclick="sparkleElement(this)"
+          class="reveal-item reveal-from-top relative z-10 bg-[#f8f5ef] torn-paper-top-bottom px-6 py-4 shadow-[0_12px_26px_rgba(92,41,58,0.18)] my-5 text-center w-[95%]"
+          style="--final-rot: -1.5deg; transition-delay: 220ms;"
         >
-          <svg viewBox="0 0 220 170" class="w-full h-auto">
-            <g>
-              <path d="M 42 150 C 36 110, 48 75, 72 72 C 92 70, 104 102, 100 150 Z" fill="#efe6dc" />
-              <circle cx="72" cy="58" r="24" fill="#f5ede4" />
-              <polygon points="52,44 56,22 70,38" fill="#d9c6b8" />
-              <polygon points="92,44 88,22 74,38" fill="#d9c6b8" />
-              <path d="M 60 56 Q 64 52 68 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
-              <path d="M 76 56 Q 80 52 84 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
-              <circle cx="72" cy="62" r="2.5" fill="#e598ab" />
-            </g>
-            <g>
-              <path d="M 105 150 C 102 105, 114 72, 138 72 C 162 72, 174 108, 168 150 Z" fill="#c7834e" />
-              <circle cx="134" cy="56" r="24" fill="#d48e57" />
-              <polygon points="114,42 118,20 132,36" fill="#b56e3a" />
-              <polygon points="154,42 150,20 136,36" fill="#b56e3a" />
-              <path d="M 122 54 Q 126 50 130 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
-              <path d="M 138 54 Q 142 50 146 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
-              <circle cx="134" cy="60" r="2.5" fill="#e598ab" />
-            </g>
-            <path d="M 103 24 C 103 18, 95 18, 95 24 C 95 30, 103 35, 103 35 C 103 35, 111 30, 111 24 C 111 18, 103 18, 103 24 Z" fill="#e26d8f" />
-          </svg>
+          <p class="text-[10px] tracking-[0.32em] uppercase text-[#8b636f] font-semibold mb-0.5">
+            8TH DECEMBER • CELEBRATING US
+          </p>
+          <h1 class="font-calligraphy text-5xl text-[#3f2c32] leading-none">
+            Happy Anniversary
+          </h1>
+          <p class="font-handwriting text-lg text-[#8d5265] mt-1">
+            To Kaushiki — Every day with you is my favorite
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- SECTION 4: SINGLE LARGE CENTERED GINGHAM POLAROID & STATIONERY CARD   -->
-    <!-- ===================================================================== -->
-    <section class="relative mt-10 flex flex-col items-center">
-
-      <!-- ONE Single Large Centered Gingham-Framed Polaroid (No Overlapping Photo) -->
-      <div class="relative w-full flex flex-col items-center justify-center mb-14">
         <div
-          class="reveal-item reveal-from-bottom gingham-frame p-3.5 pb-4 shadow-[0_20px_42px_rgba(92,41,58,0.24)] border border-pink-200 w-[88%] max-w-[330px] relative z-20"
-          style="--final-rot: -1.5deg; transition-delay: 120ms;"
+          class="reveal-item reveal-from-right torn-note-scrap self-end -mr-2 w-56 p-4 shadow-lg pointer-events-none select-none"
+          style="--final-rot: 1.5deg; transition-delay: 350ms;"
         >
-          <!-- Yellow Star Die-Cut Sticker on Top-Right Corner -->
+          <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
+            the first time i saw you, i knew my heart had found its favorite place. i love you so much ❤️ happy anniversary Kaushiki...
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: FIRST PIC + WORD-BY-WORD POEM + TICKET TO HAPPINESS -->
+      <section class="relative my-10 flex flex-col items-center">
+        <div
+          class="reveal-item reveal-from-top relative z-20 bg-[#f8f5ef] torn-paper-top-bottom px-9 py-2 shadow-md -mb-3.5"
+          style="--final-rot: -1deg;"
+        >
+          <span class="font-calligraphy text-4xl text-[#453137]">
+            Kaushiki
+          </span>
+        </div>
+
+        <div class="relative w-full flex flex-col items-center">
           <div
-            class="die-cut-sticker absolute -top-6 -right-4 z-30 w-14"
+            class="reveal-item reveal-from-top w-24 h-5 bg-pink-300/75 z-30 -mb-2.5 shadow-xs border-x border-dashed border-white/80"
+            style="--final-rot: -2deg; transition-delay: 120ms;"
+          ></div>
+
+          <!-- 1st Pic Polaroid (Landscape Frame) -->
+          <div
+            class="reveal-item reveal-from-bottom relative z-10 bg-[#faf8f5] p-3 pb-6 shadow-[0_18px_38px_rgba(92,41,58,0.22)] border border-[#ebe5dc] w-[92%]"
+            style="--final-rot: -1.5deg; transition-delay: 160ms;"
+          >
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100">
+              <img
+                src="https://file.garden/axZcKIr-dmSH0R7p/1st%20pic.jpeg"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.src='https://placehold.co/800x600/f7c8d6/6e3547?text=Kaushiki+%E2%99%A5'"
+                alt="First Anniversary Memory"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <p class="font-handwriting text-xl text-center text-[#5c434a] mt-3">
+              us against the world ✨
+            </p>
+          </div>
+
+          <!-- Gingham Bow Sticker -->
+          <div
+            class="reveal-item reveal-from-right die-cut-sticker absolute -top-2 right-1 z-30 w-20"
+            style="--final-rot: 14deg; transition-delay: 260ms;"
             onclick="sparkleElement(this)"
           >
-            <svg viewBox="0 0 100 100" class="w-full h-auto">
-              <polygon
-                points="50,6 63,35 95,39 71,61 77,93 50,77 23,93 29,61 5,39 37,35"
-                fill="#ffe45e"
-                stroke="#f2c938"
-                stroke-width="3"
-                stroke-linejoin="round"
-              />
+            <svg viewBox="0 0 140 110" class="w-full h-auto">
+              <defs>
+                <pattern id="miniGingham" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#fff5f7" />
+                  <rect width="6" height="6" fill="#c95b79" />
+                  <rect x="6" y="6" width="6" height="6" fill="#c95b79" />
+                  <rect x="6" y="0" width="6" height="6" fill="#e59bb0" />
+                  <rect x="0" y="6" width="6" height="6" fill="#e59bb0" />
+                </pattern>
+              </defs>
+              <path d="M 65 48 L 32 95 L 48 88 L 56 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+              <path d="M 75 48 L 108 95 L 92 88 L 84 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+              <path d="M 66 44 C 36 12, 12 24, 18 52 C 22 72, 48 64, 66 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+              <path d="M 74 44 C 104 12, 128 24, 122 52 C 118 72, 92 64, 74 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+              <rect x="62" y="38" width="16" height="18" rx="5" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
             </svg>
           </div>
 
-          <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
-            <img
-              id="photo-slot-5"
-              src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80"
-              onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=You+%26+Me+Always+%E2%99%A5'"
-              alt="Gingham Featured Polaroid"
-              class="w-full h-full object-cover"
-            />
-            <button
-              type="button"
-              onclick="triggerPhotoUpload(5)"
-              class="absolute bottom-2.5 right-2.5 bg-white/95 hover:bg-white text-[#7e3b50] text-[11px] font-semibold px-3 py-1 rounded-full shadow-md transition active:scale-95"
-            >
-              📷 Change
-            </button>
-          </div>
-
-          <p class="font-handwriting text-2xl text-center text-[#5c434a] mt-3 leading-none">
-            you &amp; me, always ♥
-          </p>
-        </div>
-      </div>
-
-      <!-- Cream Stationery Card -->
-      <div class="relative w-full mt-2">
-        <div
-          class="reveal-item reveal-from-left die-cut-sticker absolute -top-10 -left-3 z-20 w-24"
-          style="--final-rot: -12deg; transition-delay: 200ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 180 180" class="w-full h-auto">
-            <g transform="translate(90,90)">
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(15)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(75)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(135)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(195)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(255)" />
-              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(315)" />
-              <circle cx="0" cy="0" r="8" fill="#d8e39e" />
-            </g>
-          </svg>
-        </div>
-
-        <div
-          class="reveal-item reveal-from-right die-cut-sticker absolute -top-7 -right-2 z-20 w-20"
-          style="--final-rot: 10deg; transition-delay: 260ms;"
-          onclick="sparkleElement(this)"
-        >
-          <svg viewBox="0 0 160 160" class="w-full h-auto">
-            <g transform="translate(80, 82)">
-              <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
-              <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
-              <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
-              <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
-              <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
-              <circle cx="0" cy="0" r="9" fill="#a83256" />
-            </g>
-          </svg>
-        </div>
-
-        <div
-          class="reveal-item reveal-from-bottom relative z-10 bg-[#f7f4ee] px-6 pt-10 pb-8 shadow-[0_20px_45px_rgba(92,41,58,0.22)] border border-[#e6dfd4]"
-          style="--final-rot: 0.5deg; transition-delay: 140ms;"
-        >
-          <h2 class="font-serif-editorial italic font-semibold text-3xl text-[#3b292e]">
-            Dear <span id="letter-recipient-name">My Love</span>,
-          </h2>
-
-          <div class="flex items-center gap-3 my-3.5">
-            <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
-            <span class="text-[#c95b79] text-xs">♥</span>
-            <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
-          </div>
-
-          <p
-            id="letter-body-text"
-            class="font-handwriting text-2xl leading-relaxed text-[#4b363c] my-3"
+          <!-- Pastel Butterfly Sticker -->
+          <div
+            class="reveal-item reveal-from-right die-cut-sticker absolute top-32 -right-1 z-30 w-14"
+            style="--final-rot: 12deg; transition-delay: 340ms;"
+            onclick="sparkleElement(this)"
           >
-            Happy Anniversary! Every single day with you is my favorite chapter. Thank you for being my best friend, my safe place, and my greatest adventure. I love you so much ❤️
-          </p>
-
-          <div class="text-right mt-5">
-            <span
-              id="letter-sender-name"
-              class="font-handwriting text-2xl font-semibold text-[#8c475c]"
-            >
-              Yours Forever
-            </span>
+            <svg viewBox="0 0 100 90" class="w-full h-auto">
+              <path d="M 48 45 C 20 12, 5 30, 18 50 C 26 60, 42 52, 48 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
+              <path d="M 52 45 C 80 12, 95 30, 82 50 C 74 60, 58 52, 52 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
+              <path d="M 48 48 C 24 52, 18 76, 36 78 C 46 78, 48 60, 48 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
+              <path d="M 52 48 C 76 52, 82 76, 64 78 C 54 78, 52 60, 52 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
+              <rect x="48" y="28" width="4" height="44" rx="2" fill="#6f7f9e" />
+            </svg>
           </div>
-        </div>
-      </div>
 
-      <!-- =================================================================== -->
-      <!-- GRAND SURPRISE BOX BRIDGE -> LAUNCHES CHAPTER 2 ON TAP!             -->
-      <!-- =================================================================== -->
-      <div class="reveal-item reveal-from-bottom mt-16 w-full flex flex-col items-center text-center px-2">
-        <div class="flex items-center gap-3 w-full max-w-xs mb-5">
-          <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
-          <span class="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8f435b]">
-            ONE MORE SURPRISE
-          </span>
-          <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
-        </div>
-
-        <button
-          type="button"
-          id="big-surprise-box-btn"
-          aria-label="Tap to open your final anniversary surprise"
-          class="surprise-box-float group relative w-full rounded-3xl bg-gradient-to-br from-[#fff8fa] via-[#fce4ec] to-[#f8c6d6] p-6 shadow-[0_24px_55px_rgba(125,32,62,0.28)] border-2 border-white/95 cursor-pointer transition-all duration-300 focus:outline-none"
-        >
-          <div class="surprise-glow-ring absolute -inset-2 rounded-[28px] bg-gradient-to-r from-[#ff8fab]/35 via-[#ffd6ba]/45 to-[#e11d63]/35 blur-md pointer-events-none"></div>
-
-          <div class="relative z-10 flex flex-col items-center">
-            <svg viewBox="0 0 220 200" class="w-36 h-32 drop-shadow-[0_14px_24px_rgba(128,15,47,0.28)] transition-transform duration-500 group-active:scale-95">
+          <!-- Cherry Blossom Sticker -->
+          <div
+            class="reveal-item reveal-from-left die-cut-sticker absolute top-24 -left-3 z-30 w-24"
+            style="--final-rot: -8deg; transition-delay: 280ms;"
+            onclick="sparkleElement(this)"
+          >
+            <svg viewBox="0 0 160 160" class="w-full h-auto">
               <defs>
-                <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff758f" />
-                  <stop offset="55%" stop-color="#e11d63" />
-                  <stop offset="100%" stop-color="#9d174d" />
-                </linearGradient>
-                <linearGradient id="boxLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff8fab" />
-                  <stop offset="100%" stop-color="#c9184a" />
-                </linearGradient>
-                <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#f3c68f" />
-                  <stop offset="45%" stop-color="#fff0d4" />
-                  <stop offset="100%" stop-color="#dfa362" />
-                </linearGradient>
+                <radialGradient id="blossomGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#c95074" />
+                  <stop offset="35%" stop-color="#f5b8ca" />
+                  <stop offset="100%" stop-color="#fff4f7" />
+                </radialGradient>
               </defs>
-
-              <circle cx="34" cy="48" r="3.5" fill="#e11d63" opacity="0.65" />
-              <circle cx="188" cy="42" r="4" fill="#d99b52" opacity="0.75" />
-              <circle cx="195" cy="94" r="2.8" fill="#e11d63" opacity="0.55" />
-              <circle cx="24" cy="102" r="2.8" fill="#d99b52" opacity="0.65" />
-
-              <rect x="42" y="86" width="136" height="96" rx="12" fill="url(#boxBodyGrad)" />
-              <rect x="42" y="86" width="136" height="10" fill="rgba(56, 7, 23, 0.32)" />
-              <rect x="97" y="86" width="26" height="96" fill="url(#goldRibbonGrad)" />
-
-              <g class="transition-transform duration-500 origin-center group-hover:-translate-y-2.5 group-hover:-rotate-2">
-                <rect x="34" y="62" width="152" height="28" rx="8" fill="url(#boxLidGrad)" stroke="#ffb3c6" stroke-width="1" />
-                <rect x="97" y="62" width="26" height="28" fill="url(#goldRibbonGrad)" />
-                <path d="M 108 62 C 74 22, 42 36, 54 58 C 60 68, 86 64, 108 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
-                <path d="M 112 62 C 146 22, 178 36, 166 58 C 160 68, 134 64, 112 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
-                <rect x="100" y="48" width="20" height="18" rx="7" fill="#fff0d4" stroke="#c98b49" stroke-width="1" />
+              <g transform="translate(80, 82)">
+                <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
+                <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
+                <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
+                <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
+                <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
+                <circle cx="0" cy="0" r="10" fill="#a83256" />
+                <circle cx="-4" cy="-5" r="2.2" fill="#ffe17d" />
+                <circle cx="5" cy="-4" r="2.2" fill="#ffe17d" />
+                <circle cx="0" cy="6" r="2.2" fill="#ffe17d" />
+                <circle cx="6" cy="3" r="2.2" fill="#ffe17d" />
+                <circle cx="-6" cy="3" r="2.2" fill="#ffe17d" />
               </g>
             </svg>
+          </div>
+        </div>
 
-            <span class="mt-2 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#e11d63] to-[#be185d] text-white text-xs font-semibold tracking-[0.2em] uppercase shadow-md">
-              <span>🎁</span>
-              <span>Tap to Open Surprise</span>
+        <!-- First Pic Word-by-Word Poem Note Card -->
+        <div
+          class="reveal-item reveal-from-bottom relative z-20 mt-6 bg-[#f8f5ef] w-[93%] p-5 sm:p-6 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
+          style="--final-rot: 0.8deg; transition-delay: 200ms;"
+        >
+          <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#e5dcd2]">
+            <span class="text-[10px] tracking-[0.26em] uppercase text-[#9c5a6e] font-semibold">
+              365 DAYS OF US
             </span>
+            <span class="text-xs text-[#c95b79]">♥</span>
+          </div>
+          <p
+            data-word-reveal
+            class="font-handwriting text-[21px] leading-relaxed text-[#4b363c] whitespace-pre-line"
+          >Three hundred sixty-five quiet mornings,
+And every single one begins with you—
+The gentle gravity that pulls my world
+Into a softer, steadier kind of blue.
+You turned the ordinary hours into gold,
+With lingering glances and a laugh so light
+It makes the noise of everything fade out
+Until there’s only warmth and you in sight.
+One year of learning how your silence speaks,
+Of holding closeness like a sacred art—
+Still falling, just as helplessly as day one,
+Into the quiet shelter of your heart.</p>
+        </div>
 
-            <p class="font-handwriting text-2xl text-[#6e3547] mt-2.5">
-              Our year of memories &amp; songs awaits inside...
+        <!-- Ticket to Happiness + Postcard + Lily -->
+        <div class="relative w-full mt-7 flex flex-col items-center">
+          <div
+            class="reveal-item reveal-from-left ticket-stub self-start ml-1 z-20 rounded-md px-4 py-3 border-2 border-[#c87d96] flex items-center gap-3 text-[#4a2632]"
+            style="--final-rot: -8deg; transition-delay: 180ms;"
+          >
+            <div class="border border-[#b56680] px-2.5 py-1 text-center">
+              <p class="font-serif-editorial font-bold text-xs tracking-wider leading-tight">
+                TICKET TO<br />HAPPINESS
+              </p>
+            </div>
+            <div class="border-l-2 border-dashed border-[#a95872] pl-2.5 py-1">
+              <span class="font-mono text-[11px] font-bold tracking-widest block rotate-90">
+                081225
+              </span>
+            </div>
+          </div>
+
+          <div
+            class="reveal-item reveal-from-bottom relative z-10 -mt-4 bg-[#f7f4ee] w-[94%] p-5 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] grid grid-cols-12 gap-3 items-center"
+            style="--final-rot: -1.5deg; transition-delay: 240ms;"
+          >
+            <div class="col-span-8 pr-2 border-r border-[#d6cfc4]">
+              <p class="font-handwriting text-xl leading-snug text-[#49343a]">
+                every good day i've had since has you somewhere in it
+              </p>
+            </div>
+            <div class="col-span-4 flex flex-col justify-between h-full pl-1">
+              <div class="self-end w-10 h-11 bg-white p-1 shadow-sm border border-dashed border-pink-300 flex items-center justify-center">
+                <div class="w-full h-full bg-gradient-to-br from-[#ea8aa8] to-[#c75276] flex items-center justify-center text-white text-xs shadow-inner">
+                  ♥
+                </div>
+              </div>
+              <div class="mt-4 space-y-2">
+                <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
+                <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
+                <div class="h-[1px] bg-[#cfc7bc] w-4/5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pink Lily Sticker -->
+          <div
+            class="reveal-item reveal-from-right die-cut-sticker absolute -bottom-7 -right-2 z-30 w-24"
+            style="--final-rot: 8deg; transition-delay: 320ms;"
+            onclick="sparkleElement(this)"
+          >
+            <svg viewBox="0 0 180 180" class="w-full h-auto">
+              <defs>
+                <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4f7" />
+                  <stop offset="45%" stop-color="#ee90ae" />
+                  <stop offset="100%" stop-color="#b43960" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(90,90)">
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(0)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(60)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(120)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(180)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(240)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(300)" />
+                <circle cx="0" cy="0" r="8" fill="#d8e39e" />
+                <line x1="0" y1="0" x2="-12" y2="-22" stroke="#b93e64" stroke-width="2" />
+                <line x1="0" y1="0" x2="14" y2="-18" stroke="#b93e64" stroke-width="2" />
+                <line x1="0" y1="0" x2="4" y2="-26" stroke="#b93e64" stroke-width="2" />
+                <circle cx="-12" cy="-22" r="3" fill="#8b2645" />
+                <circle cx="14" cy="-18" r="3" fill="#8b2645" />
+                <circle cx="4" cy="-26" r="3" fill="#8b2645" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TWO CUTE SLIDING STAT BOXES + SINGLE MIDDLE PHOTO & FIRST DATE POEM -->
+      <section class="relative my-14 flex flex-col items-center space-y-6">
+        <div class="w-full space-y-3.5 px-1">
+          <!-- Box 1: Slides in from Left -->
+          <div
+            id="stat-box-chats"
+            class="reveal-item reveal-from-left stat-scrap-box rounded-2xl px-5 py-3.5 flex items-center justify-between"
+            style="--final-rot: -1.4deg; transition-delay: 80ms;"
+          >
+            <div>
+              <p class="font-handwriting text-xl text-[#8d475e] leading-none">
+                Chat count 💬
+              </p>
+              <p
+                id="chat-count-number"
+                class="font-serif-editorial font-bold text-3xl text-[#4a2632] tracking-wide mt-1"
+              >
+                100
+              </p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-xl shadow-inner">
+              💌
+            </div>
+          </div>
+
+          <!-- Box 2: Slides in from Right -->
+          <div
+            id="stat-box-love"
+            class="reveal-item reveal-from-right stat-scrap-box rounded-2xl px-5 py-3.5 flex items-center justify-between"
+            style="--final-rot: 1.4deg; transition-delay: 200ms;"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center text-xl shadow-inner shrink-0">
+                ❤️
+              </div>
+              <div>
+                <p class="font-handwriting text-xl text-[#8d475e] leading-none">
+                  I love you said
+                </p>
+                <p
+                  id="love-count-number"
+                  class="font-serif-editorial font-bold text-3xl text-[#4a2632] tracking-wide mt-1"
+                >
+                  100
+                </p>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold tracking-widest uppercase text-[#b85a77] bg-white/80 px-2.5 py-1 rounded-full border border-pink-200">
+              &amp; counting
+            </span>
+          </div>
+        </div>
+
+        <!-- Single Gingham-Framed Middle Photo (2nd Pic — First Date) -->
+        <div
+          class="reveal-item reveal-from-left gingham-frame p-3.5 pb-6 shadow-[0_18px_36px_rgba(92,41,58,0.22)] border border-pink-200 w-[86%] relative"
+          style="--final-rot: -1.2deg;"
+        >
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
+            <img
+              src="https://file.garden/axZcKIr-dmSH0R7p/2nd%20pic.jpeg"
+              decoding="async"
+              fetchpriority="high"
+              onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=First+Date+%E2%99%A5'"
+              alt="First Date Memory"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-handwriting text-2xl text-center text-[#5c434a] mt-2.5">
+            our very first date ☕🌹
+          </p>
+        </div>
+
+        <!-- Second Pic Word-by-Word Poem Note Card ("First date") -->
+        <div
+          class="reveal-item reveal-from-bottom relative z-20 bg-[#f8f5ef] w-[93%] p-5 sm:p-6 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
+          style="--final-rot: -0.8deg; transition-delay: 140ms;"
+        >
+          <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#e5dcd2]">
+            <span class="font-serif-editorial italic font-semibold text-xl text-[#8d475e]">
+              First date
+            </span>
+            <span class="text-[10px] tracking-[0.22em] uppercase text-[#9c5a6e] font-semibold">
+              WHERE IT BEGAN
+            </span>
+          </div>
+          <p
+            data-word-reveal
+            class="font-handwriting text-[21px] leading-relaxed text-[#4b363c] whitespace-pre-line"
+          >The first of many, a quiet cafe space,
+I look across the marble to your gentle, lovely face.
+A touch of dark and golden brew, the chatter faded slow,
+While roses on the table seemed to catch a softer glow.
+Your bangles softly catching light, a picture-perfect scene,
+Enveloped in the comfort of your jacket’s textured sheen.
+The world was busy moving by, but we were happily still,
+Just watching as the afternoon began to catch its chill.
+But of all the gentle moments in the corner where we sat,
+The laughter that we shared together, this little bit of chat—
+My favorite part was reaching out and finding, just like this,
+Your fingers finding mine, a small and quiet piece of bliss.</p>
+        </div>
+
+        <!-- Hibiscus, Pill & Bunnies Row -->
+        <div class="w-full flex flex-col items-center space-y-4 pt-1">
+          <div class="flex items-center justify-center gap-4">
+            <div
+              class="reveal-item reveal-from-right die-cut-sticker w-24"
+              style="--final-rot: 6deg; transition-delay: 140ms;"
+              onclick="sparkleElement(this)"
+            >
+              <svg viewBox="0 0 180 180" class="w-full h-auto">
+                <defs>
+                  <radialGradient id="hibiscusGrad" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#b91c48" />
+                    <stop offset="35%" stop-color="#e8799a" />
+                    <stop offset="100%" stop-color="#fad2df" />
+                  </radialGradient>
+                </defs>
+                <g transform="translate(90,90)">
+                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(0)" />
+                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(72)" />
+                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(144)" />
+                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(216)" />
+                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(288)" />
+                  <path d="M 0 0 Q 12 -28 24 -48" stroke="#d43f6b" stroke-width="4" stroke-linecap="round" fill="none" />
+                  <circle cx="24" cy="-48" r="4" fill="#ffd966" />
+                  <circle cx="20" cy="-52" r="3" fill="#ffd966" />
+                  <circle cx="28" cy="-44" r="3" fill="#ffd966" />
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="reveal-item reveal-from-bottom die-cut-sticker w-32"
+              style="--final-rot: 2deg; transition-delay: 240ms;"
+              onclick="sparkleElement(this)"
+            >
+              <svg viewBox="0 0 220 170" class="w-full h-auto">
+                <g>
+                  <path d="M 42 150 C 36 110, 48 75, 72 72 C 92 70, 104 102, 100 150 Z" fill="#efe6dc" />
+                  <circle cx="72" cy="58" r="24" fill="#f5ede4" />
+                  <polygon points="52,44 56,22 70,38" fill="#d9c6b8" />
+                  <polygon points="92,44 88,22 74,38" fill="#d9c6b8" />
+                  <path d="M 60 56 Q 64 52 68 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <path d="M 76 56 Q 80 52 84 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <circle cx="72" cy="62" r="2.5" fill="#e598ab" />
+                </g>
+                <g>
+                  <path d="M 105 150 C 102 105, 114 72, 138 72 C 162 72, 174 108, 168 150 Z" fill="#c7834e" />
+                  <circle cx="134" cy="56" r="24" fill="#d48e57" />
+                  <polygon points="114,42 118,20 132,36" fill="#b56e3a" />
+                  <polygon points="154,42 150,20 136,36" fill="#b56e3a" />
+                  <path d="M 122 54 Q 126 50 130 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <path d="M 138 54 Q 142 50 146 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <circle cx="134" cy="60" r="2.5" fill="#e598ab" />
+                </g>
+                <path d="M 103 24 C 103 18, 95 18, 95 24 C 95 30, 103 35, 103 35 C 103 35, 111 30, 111 24 C 111 18, 103 18, 103 24 Z" fill="#e26d8f" />
+              </svg>
+            </div>
+          </div>
+
+          <div
+            class="reveal-item reveal-from-right bg-[#f8f5ef] px-7 py-2.5 shadow-[0_10px_22px_rgba(92,41,58,0.16)] border border-[#e7e0d6] text-center"
+            style="--final-rot: -2deg; transition-delay: 200ms;"
+          >
+            <p class="font-handwriting text-3xl text-[#4a353b] leading-none">
+              my favourite person
             </p>
           </div>
-        </button>
-
-        <!-- Secondary Actions -->
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
-          <button
-            id="burst-love-btn"
-            class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
-          >
-            🌸 Shower Confetti
-          </button>
-          <button
-            id="rewrap-gift-btn"
-            class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
-          >
-            🎀 Re-wrap Cover
-          </button>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- ===================================================================== -->
-  <!-- CHAPTER 2: CLEAN VELVETY ROSE-CRIMSON STAGE + JAN–DEC SINGLE-PHOTO   -->
-  <!-- MILESTONES WITH MUSIC + INTERACTIVE FOLDED ENVELOPE LOVE LETTER       -->
-  <!-- ===================================================================== -->
-  <main id="memory-stage" class="hidden">
-    <!-- Floating Ambient Rose-Gold Dust Motes -->
-    <canvas id="dust-canvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
+      <!-- SECTION 4: 3RD PIC (DURGA MA) + WORD-BY-WORD PROMISE LETTER + SURPRISE BOX -->
+      <section class="relative mt-12 flex flex-col items-center">
+        <div class="relative w-full flex items-center justify-center mb-12">
+          <div
+            class="reveal-item reveal-from-bottom gingham-frame p-3.5 pb-7 shadow-[0_20px_40px_rgba(92,41,58,0.24)] border border-pink-200 w-[86%] relative"
+            style="--final-rot: -1.5deg;"
+          >
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
+              <img
+                src="https://file.garden/axZcKIr-dmSH0R7p/3rd.jpeg"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=Blessed+Together+%E2%99%A5'"
+                alt="Beneath Durga Ma's Golden Light"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <p class="font-handwriting text-2xl text-center text-[#5c434a] mt-3">
+              beneath Ma's warm golden light 🙏♥
+            </p>
+          </div>
+        </div>
 
-    <!-- Mobile-Centered Stage Container -->
-    <div class="relative z-10 w-full max-w-[430px] mx-auto px-4">
+        <!-- Cream Stationery Card (Word-by-Word Sacred Promise Letter) -->
+        <div class="relative w-full mt-2">
+          <div
+            class="reveal-item reveal-from-left die-cut-sticker absolute -top-10 -left-3 z-20 w-24"
+            style="--final-rot: -12deg; transition-delay: 200ms;"
+            onclick="sparkleElement(this)"
+          >
+            <svg viewBox="0 0 180 180" class="w-full h-auto">
+              <g transform="translate(90,90)">
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(15)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(75)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(135)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(195)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(255)" />
+                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(315)" />
+                <circle cx="0" cy="0" r="8" fill="#d8e39e" />
+              </g>
+            </svg>
+          </div>
 
-      <!-- HERO: CLEAN VELVETY CRIMSON STAGE + ALPHABET-BY-ALPHABET CALLIGRAPHY -->
-      <section class="relative min-h-[88vh] flex flex-col items-center justify-center text-center py-12">
-        <p class="text-[10px] tracking-[0.36em] uppercase text-[#ffb3c6]/80 font-medium mb-4">
-          FOREVER &amp; ALWAYS
-        </p>
+          <div
+            class="reveal-item reveal-from-right die-cut-sticker absolute -top-7 -right-2 z-20 w-20"
+            style="--final-rot: 10deg; transition-delay: 260ms;"
+            onclick="sparkleElement(this)"
+          >
+            <svg viewBox="0 0 160 160" class="w-full h-auto">
+              <g transform="translate(80, 82)">
+                <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
+                <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
+                <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
+                <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
+                <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
+                <circle cx="0" cy="0" r="9" fill="#a83256" />
+              </g>
+            </svg>
+          </div>
 
-        <h1
-          id="hero-script-container"
-          class="hero-script-text text-6xl sm:text-7xl text-center select-none px-2"
-          aria-label="I love you babe"
-        ></h1>
+          <div
+            class="reveal-item reveal-from-bottom relative z-10 bg-[#f7f4ee] px-6 pt-10 pb-8 shadow-[0_20px_45px_rgba(92,41,58,0.22)] border border-[#e6dfd4]"
+            style="--final-rot: 0.5deg; transition-delay: 140ms;"
+          >
+            <h2 class="font-serif-editorial italic font-semibold text-3xl text-[#3b292e]">
+              My love,
+            </h2>
 
-        <p class="font-handwriting text-2xl text-[#ffd6e0]/90 mt-5">
-          Twelve months of loving you, one memory at a time
-        </p>
+            <div class="flex items-center gap-3 my-3.5">
+              <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
+              <span class="text-[#c95b79] text-xs">♥</span>
+              <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
+            </div>
 
-        <!-- Pulsing SCROLL Cue -->
+            <p
+              id="letter-body-text"
+              data-word-reveal
+              class="font-handwriting text-[22px] leading-relaxed text-[#4b363c] my-3 whitespace-pre-line"
+            >Standing right here with you in front of Durga Ma, looking at this photo of us beneath Her warm, golden light, everything feels quiet, sacred, and completely real. There is no place I would rather speak my heart than here—with You beside me and Ma watching over us both.
+
+I am truly sorry for my past mistakes. I hate knowing that my actions, words, or carelessness ever hurt you, made you feel unheard, or weighed heavily on your heart. You deserve patience, gentleness, and someone who shows up with thoughtfulness every single day—not excuses.
+
+Here, in front of Durga Ma, I am making a solemn promise to you: I will not repeat those mistakes. I will listen better, love you more carefully, and prove through my actions—not just my words—that your heart is safe with me.
+
+Thank you for standing beside me, for your grace, and for giving me the chance to be the partner you deserve.</p>
+
+            <div class="text-right mt-5">
+              <span class="font-handwriting text-2xl font-semibold text-[#8c475c]">
+                Forever Yours
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRAND SURPRISE BOX BRIDGE -> LAUNCHES CHAPTER 2 ON TAP! -->
+        <div class="reveal-item reveal-from-bottom mt-16 w-full flex flex-col items-center text-center">
+          <div class="flex items-center gap-3 w-full max-w-xs mb-5">
+            <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
+            <span class="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8f435b]">
+              ONE MORE SURPRISE
+            </span>
+            <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
+          </div>
+
+          <button
+            type="button"
+            id="big-surprise-box-btn"
+            aria-label="Tap to open your final anniversary surprise"
+            class="surprise-box-float group relative w-full rounded-3xl bg-gradient-to-br from-[#fff8fa] via-[#fce4ec] to-[#f8c6d6] p-7 shadow-[0_24px_55px_rgba(125,32,62,0.28)] border-2 border-white/95 cursor-pointer transition-all duration-300 focus:outline-none"
+          >
+            <div class="surprise-glow-ring absolute -inset-2 rounded-[28px] bg-gradient-to-r from-[#ff8fab]/35 via-[#ffd6ba]/45 to-[#e11d63]/35 blur-md pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center">
+              <svg viewBox="0 0 220 200" class="w-36 h-32 drop-shadow-[0_14px_24px_rgba(128,15,47,0.28)] transition-transform duration-500 group-active:scale-95">
+                <defs>
+                  <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff758f" />
+                    <stop offset="55%" stop-color="#e11d63" />
+                    <stop offset="100%" stop-color="#9d174d" />
+                  </linearGradient>
+                  <linearGradient id="boxLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff8fab" />
+                    <stop offset="100%" stop-color="#c9184a" />
+                  </linearGradient>
+                  <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f3c68f" />
+                    <stop offset="45%" stop-color="#fff0d4" />
+                    <stop offset="100%" stop-color="#dfa362" />
+                  </linearGradient>
+                </defs>
+
+                <circle cx="34" cy="48" r="3.5" fill="#e11d63" opacity="0.65" />
+                <circle cx="188" cy="42" r="4" fill="#d99b52" opacity="0.75" />
+                <circle cx="195" cy="94" r="2.8" fill="#e11d63" opacity="0.55" />
+                <circle cx="24" cy="102" r="2.8" fill="#d99b52" opacity="0.65" />
+
+                <rect x="42" y="86" width="136" height="96" rx="12" fill="url(#boxBodyGrad)" />
+                <rect x="42" y="86" width="136" height="10" fill="rgba(56, 7, 23, 0.32)" />
+                <rect x="97" y="86" width="26" height="96" fill="url(#goldRibbonGrad)" />
+
+                <g class="transition-transform duration-500 origin-center group-hover:-translate-y-2.5 group-hover:-rotate-2">
+                  <rect x="34" y="62" width="152" height="28" rx="8" fill="url(#boxLidGrad)" stroke="#ffb3c6" stroke-width="1" />
+                  <rect x="97" y="62" width="26" height="28" fill="url(#goldRibbonGrad)" />
+                  <path d="M 108 62 C 74 22, 42 36, 54 58 C 60 68, 86 64, 108 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
+                  <path d="M 112 62 C 146 22, 178 36, 166 58 C 160 68, 134 64, 112 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
+                  <rect x="100" y="48" width="20" height="18" rx="7" fill="#fff0d4" stroke="#c98b49" stroke-width="1" />
+                </g>
+              </svg>
+
+              <span class="mt-2 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#e11d63] to-[#be185d] text-white text-xs font-semibold tracking-[0.2em] uppercase shadow-md transition">
+                <span>🎁</span>
+                <span>Tap to Open Surprise</span>
+              </span>
+
+              <p class="font-handwriting text-xl text-[#6e3547] mt-2.5">
+                Twelve months of songs &amp; memories await inside...
+              </p>
+            </div>
+          </button>
+
+          <!-- Secondary Actions -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              id="burst-love-btn"
+              class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
+            >
+              🌸 Shower Confetti
+            </button>
+            <button
+              id="rewrap-gift-btn"
+              class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
+            >
+              🎀 Re-wrap Cover
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 2: VELVETY ROSE-CRIMSON STAGE -> CALLIGRAPHY ->               -->
+    <!-- SINGLE-PHOTO JAN-DEC MILESTONES WITH MUSIC -> FOLDED ENVELOPE LETTER  -->
+    <!-- ===================================================================== -->
+    <main id="memory-stage" class="hidden">
+      <canvas id="dust-canvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
+
+      <!-- HERO SECTION: ALPHABET-BY-ALPHABET CALLIGRAPHY ("I love you babe") -->
+      <section class="relative z-10 w-full min-h-[78vh] flex flex-col items-center justify-center px-5 pt-16 pb-8 text-center">
+        <div class="my-auto flex flex-col items-center justify-center">
+          <p class="text-[10px] tracking-[0.35em] uppercase text-[#ffb3c6]/80 font-medium mb-4">
+            8TH DECEMBER • HAPPY ANNIVERSARY
+          </p>
+          <h1
+            id="hero-script-container"
+            class="hero-script-text text-6xl sm:text-7xl text-center select-none px-2"
+            aria-label="I love you babe"
+          ></h1>
+          <p class="font-serif-editorial italic text-lg text-[#ffe3ea]/85 mt-4 max-w-[300px]">
+            Every month with you, Kaushiki, has its own melody and a memory I never want to forget.
+          </p>
+        </div>
+
         <a
-          href="#jan-dec-milestones"
-          class="scroll-cue mt-14 flex flex-col items-center gap-1.5 text-[#ffb3c6]/95 hover:text-white transition"
+          href="#milestones-section"
+          class="scroll-cue relative z-20 mt-6 flex flex-col items-center gap-1 text-[#ffb3c6]/95 hover:text-white transition"
         >
           <span class="text-[10px] font-medium tracking-[0.34em] uppercase">
             SCROLL OUR YEAR
@@ -1207,65 +1117,60 @@
         </a>
       </section>
 
-      <!-- SINGLE-COLUMN VERTICAL SCROLL MILESTONES (JANUARY TO DECEMBER) -->
-      <section id="jan-dec-milestones" class="pt-4 pb-12 space-y-12">
-        <div class="scroll-reveal text-center space-y-1.5 mb-6">
-          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-semibold">
-            CHAPTER BY CHAPTER
+      <!-- SECTION 2: JANUARY TO DECEMBER SINGLE-PHOTO & MUSIC MILESTONES -->
+      <section
+        id="milestones-section"
+        class="relative z-10 w-full px-4 pt-4 pb-16 space-y-12"
+      >
+        <div class="scroll-reveal text-center space-y-1.5">
+          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
+            JANUARY — DECEMBER
           </p>
           <h2 class="font-serif-editorial text-3xl font-semibold text-[#fff5f7]">
-            January to December
+            Twelve Months of Us
           </h2>
           <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-[#ff8fab] to-transparent mx-auto mt-2"></div>
         </div>
 
-        <!-- Dynamically Rendered Single-Photo + Message + Music Player Cards (Jan -> Dec) -->
         <div id="monthly-milestones-list" class="space-y-14"></div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- INTERACTIVE FOLDED ENVELOPE / LOVE LETTER AT THE END OF SCROLL      -->
-      <!-- =================================================================== -->
-      <section class="pt-6 pb-28">
-        <div class="scroll-reveal text-center mb-5">
-          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-semibold">
-            ONE LAST SECRET FOR YOU
+      <!-- SECTION 3: INTERACTIVE FOLDED ENVELOPE LOVE LETTER AT THE END OF DECEMBER -->
+      <section class="relative z-10 w-full px-4 pt-4 pb-24">
+        <div class="scroll-reveal text-center mb-6">
+          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
+            FOR YOU, KAUSHIKI
           </p>
-          <h3 class="font-serif-editorial text-3xl font-semibold text-[#fff5f7] mt-1">
+          <h2 class="font-serif-editorial text-3xl font-semibold text-[#fff5f7] mt-1">
             A Folded Letter
-          </h3>
+          </h2>
         </div>
 
-        <!-- 3D Folded Stationery Envelope Container -->
-        <div id="folded-envelope-wrapper" class="envelope-stage w-full mx-auto">
-          <!-- Clickable Envelope Body -->
+        <div id="folded-envelope-wrapper" class="scroll-reveal envelope-stage w-full">
           <div
             id="envelope-card"
             role="button"
             tabindex="0"
-            aria-label="Tap to open folded anniversary letter"
-            class="relative w-full h-56 rounded-2xl bg-gradient-to-br from-[#f8efe6] via-[#f2e2d4] to-[#e6cfc0] shadow-[0_24px_55px_rgba(14,2,6,0.82)] border border-[#ffe5ec]/70 cursor-pointer overflow-hidden select-none transition-transform duration-300 active:scale-[0.99]"
+            aria-label="Tap to unfold your anniversary letter"
+            class="relative w-full h-52 rounded-2xl bg-gradient-to-br from-[#f9efe6] via-[#f3e2d5] to-[#e9d1c0] shadow-[0_24px_55px_rgba(14,1,6,0.82)] border border-[#ffe4ec]/70 cursor-pointer overflow-hidden select-none transition-transform duration-300 active:scale-[0.99]"
           >
-            <!-- Subtle Envelope Crease Lines -->
-            <svg viewBox="0 0 400 230" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
-              <!-- Bottom Pocket Fold -->
-              <polygon points="0,230 200,112 400,230" fill="#ebd6c7" stroke="#d5baa8" stroke-width="1.2" />
-              <!-- Left & Right Side Flaps -->
-              <polygon points="0,0 185,118 0,230" fill="#f3e3d6" stroke="#d9bfb0" stroke-width="1" />
-              <polygon points="400,0 215,118 400,230" fill="#efe0d2" stroke="#d9bfb0" stroke-width="1" />
+            <div class="absolute inset-0 opacity-25 pointer-events-none bg-[radial-gradient(#b56576_0.75px,transparent_0.75px)] [background-size:14px_14px]"></div>
+
+            <svg viewBox="0 0 400 220" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10">
+              <polygon points="0,0 195,118 0,220" fill="#ecd7c8" opacity="0.72" />
+              <polygon points="400,0 205,118 400,220" fill="#e6cebd" opacity="0.78" />
+              <polygon points="0,220 200,104 400,220" fill="#f5e6da" stroke="#d8baa6" stroke-width="1.5" />
             </svg>
 
-            <!-- Top Triangular Folded Flap -->
-            <div class="envelope-flap absolute inset-x-0 top-0 h-[58%] z-20 pointer-events-none">
-              <svg viewBox="0 0 400 135" preserveAspectRatio="none" class="w-full h-full drop-shadow-[0_6px_12px_rgba(56,12,26,0.22)]">
-                <polygon points="0,0 400,0 200,132" fill="#faefe6" stroke="#d4b8a6" stroke-width="1.4" />
+            <div class="envelope-flap absolute top-0 inset-x-0 h-32 z-20 pointer-events-none">
+              <svg viewBox="0 0 400 135" preserveAspectRatio="none" class="w-full h-full drop-shadow-md">
+                <polygon points="0,0 400,0 200,126" fill="#f7ebe1" stroke="#d8baa6" stroke-width="1.5" />
               </svg>
             </div>
 
-            <!-- Center Crimson Wax Seal -->
             <div class="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none">
-              <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center">
-                <svg viewBox="0 0 32 30" class="w-7 h-7">
+              <div class="wax-seal w-14 h-14 rounded-full flex items-center justify-center mb-2">
+                <svg viewBox="0 0 32 30" class="w-6 h-6">
                   <path
                     d="M16 27.5C16 27.5 2 18.6 2 9.1C2 4.9 5.3 1.7 9.4 1.7C12.1 1.7 14.5 3.1 16 5.3C17.5 3.1 19.9 1.7 22.6 1.7C26.7 1.7 30 4.9 30 9.1C30 18.6 16 27.5 16 27.5Z"
                     fill="#fff0f3"
@@ -1273,212 +1178,69 @@
                 </svg>
               </div>
               <span
-                id="envelope-prompt-pill"
-                class="mt-3 px-4 py-1 rounded-full bg-[#4a0e22]/85 text-[#fff5f7] text-[10px] font-semibold tracking-[0.24em] uppercase shadow-md"
+                id="envelope-tap-hint"
+                class="px-3.5 py-1 rounded-full bg-[#470b1e]/85 text-[#fff5f7] text-[10px] font-semibold tracking-[0.24em] uppercase shadow"
               >
                 Tap to Open Letter
               </span>
             </div>
           </div>
 
-          <!-- Unfolding Cream Paper Sheet Inside the Envelope -->
-          <div
-            id="unfolded-letter-paper"
-            class="folded-letter-sheet relative z-20 mx-2 bg-[#fffafc] text-[#4a0e22] rounded-xl p-6 sm:p-7 shadow-[0_26px_60px_rgba(14,2,6,0.85)] border border-[#ffb3c6]/70"
-          >
-            <div class="flex items-center justify-between border-b border-[#f7dce4] pb-3 mb-4">
-              <span class="text-[10px] tracking-[0.28em] uppercase text-[#c9184a] font-semibold">
-                HAPPY ANNIVERSARY
-              </span>
-              <span id="letter-recipient-badge" class="font-serif-editorial italic text-sm text-[#9d174d]">
-                For My Love
-              </span>
-            </div>
+          <!-- Unfolding Letter Sheet Revealed Inside -->
+          <div class="folded-letter-sheet relative z-20 px-2">
+            <div class="bg-[#fffafc] text-[#4a0e22] rounded-b-xl rounded-t-md p-6 sm:p-7 shadow-[0_26px_60px_rgba(18,2,8,0.85)] border border-[#ffb3c6]/70">
+              <div class="flex items-center justify-between border-b border-[#f7dce4] pb-3 mb-4">
+                <span class="text-[10px] tracking-[0.28em] uppercase text-[#c9184a] font-semibold">
+                  8TH DECEMBER
+                </span>
+                <span class="font-serif-editorial italic text-sm text-[#9d174d]">
+                  For Kaushiki
+                </span>
+              </div>
 
-            <p
-              id="love-letter-content"
-              class="font-handwriting text-2xl leading-relaxed text-[#59132b]"
-            >
-              From January's first sparks to December's cozy nights, every single month with you has been the greatest gift of my life. Thank you for every laugh, every late-night chat, and every "I love you." Happy Anniversary, babe—here's to forever with you.
-            </p>
+              <p class="font-handwriting text-2xl leading-relaxed text-[#59132b] whitespace-pre-line">Kaushiki,
 
-            <div class="mt-7 pt-4 border-t border-[#f9e5ec] flex items-center justify-between gap-3">
-              <button
-                type="button"
-                id="fold-letter-back-btn"
-                class="text-[11px] font-semibold text-[#9d174d] underline underline-offset-4 hover:text-[#e11d63] transition"
-              >
-                Fold Letter Back
-              </button>
+Looking back at every month we just walked through, I realize my favorite place in the world isn’t on a map—it’s wherever you are. You turned an ordinary year into the happiest chapter of my life, and loving you is the easiest, truest thing I have ever done.
 
-              <span id="letter-signature" class="font-great-vibes text-4xl text-[#c9184a]">
-                Forever Yours
-              </span>
+Happy Anniversary, my love. Here is to today, tomorrow, and every 8th of December still waiting for us.</p>
+
+              <div class="mt-6 pt-4 border-t border-[#f9e5ec] flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  id="fold-letter-btn"
+                  class="text-[11px] font-semibold text-[#9d174d] underline underline-offset-4 hover:text-[#e11d63] transition cursor-pointer"
+                >
+                  Fold Letter
+                </button>
+
+                <span class="font-great-vibes text-3xl text-[#c9184a]">
+                  Forever Yours
+                </span>
+              </div>
             </div>
           </div>
 
-          <div class="mt-6 text-center">
+          <div class="mt-8 flex items-center justify-center gap-4 text-xs">
+            <button
+              type="button"
+              onclick="replaySpiralSequence()"
+              class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
+            >
+              Replay Floral Spiral
+            </button>
+            <span class="text-[#ff8fab]/40">•</span>
             <button
               type="button"
               onclick="returnToPartOneScrapbook()"
-              class="text-[11px] font-semibold tracking-wider uppercase text-[#ffb3c6]/85 underline underline-offset-4 hover:text-white transition"
+              class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
             >
-              ← Back to Scrapbook
+              Back to Scrapbook
             </button>
           </div>
         </div>
       </section>
+    </main>
 
-    </div>
-  </main>
-
-  </div>
-
-  <!-- Hidden File Inputs -->
-  <input type="file" id="hidden-photo-input" accept="image/*" class="hidden" />
-  <input type="file" id="milestone-photo-input" accept="image/*" class="hidden" />
-
-  <!-- ===================================================================== -->
-  <!-- UNIFIED PERSONALIZE GIFT MODAL                                        -->
-  <!-- ===================================================================== -->
-  <div
-    id="editor-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4"
-  >
-    <div class="bg-[#fff9fb] border border-pink-200 rounded-3xl max-w-[400px] w-full p-5 shadow-2xl max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif-editorial text-2xl font-bold text-[#4a2b35]">
-          Personalize Your Gift 🎀
-        </h3>
-        <button
-          id="close-editor-btn"
-          class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-[#7e3b50] flex items-center justify-center font-bold transition"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="space-y-3.5 text-sm">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-              Partner's Name
-            </label>
-            <input
-              id="input-recipient"
-              type="text"
-              value="My Love"
-              maxlength="28"
-              class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-            />
-          </div>
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-              Your Signature
-            </label>
-            <input
-              id="input-sender"
-              type="text"
-              value="Yours Forever"
-              maxlength="28"
-              class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-              Chat Count Target
-            </label>
-            <input
-              id="input-chat-count"
-              type="number"
-              value="19752445"
-              class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-            />
-          </div>
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-              "I Love You" Count
-            </label>
-            <input
-              id="input-ily-count"
-              type="number"
-              value="77981"
-              class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-            Surprise Reveal Calligraphy Phrase
-          </label>
-          <input
-            id="input-hero-phrase"
-            type="text"
-            value="I love you babe"
-            maxlength="40"
-            class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-          />
-        </div>
-
-        <div>
-          <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-            Scrapbook Love Letter
-          </label>
-          <textarea
-            id="input-scrapbook-letter"
-            rows="2"
-            class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-          >Happy Anniversary! Every single day with you is my favorite chapter. Thank you for being my best friend, my safe place, and my greatest adventure. I love you so much ❤️</textarea>
-        </div>
-
-        <div>
-          <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1">
-            Folded Final Love Letter
-          </label>
-          <textarea
-            id="input-folded-letter"
-            rows="3"
-            class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-[#4a353b]"
-          >From January's first sparks to December's cozy nights, every single month with you has been the greatest gift of my life. Thank you for every laugh, every late-night chat, and every "I love you." Happy Anniversary, babe—here's to forever with you.</textarea>
-        </div>
-
-        <div>
-          <label class="block text-[10px] font-semibold uppercase tracking-wider text-[#7e4a5b] mb-1.5">
-            Replace Part 1 Scrapbook Photos
-          </label>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="triggerPhotoUpload(1)" class="py-1.5 px-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#7e3b50] text-[11px] font-semibold transition">
-              📷 Photo 1
-            </button>
-            <button type="button" onclick="triggerPhotoUpload(2)" class="py-1.5 px-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#7e3b50] text-[11px] font-semibold transition">
-              📷 Photo 2
-            </button>
-            <button type="button" onclick="triggerPhotoUpload(3)" class="py-1.5 px-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#7e3b50] text-[11px] font-semibold transition">
-              📷 Photo 3
-            </button>
-            <button type="button" onclick="triggerPhotoUpload(4)" class="py-1.5 px-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#7e3b50] text-[11px] font-semibold transition">
-              📷 Photo 4
-            </button>
-            <button type="button" onclick="triggerPhotoUpload(5)" class="col-span-2 py-1.5 px-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#7e3b50] text-[11px] font-semibold transition">
-              📷 Photo 5 (Big Gingham Polaroid)
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-5">
-        <button
-          id="save-editor-btn"
-          class="w-full py-3 rounded-full bg-gradient-to-r from-[#e27295] to-[#bd486c] text-white font-semibold text-xs uppercase tracking-widest shadow-md hover:opacity-95 transition"
-        >
-          Apply Changes ✨
-        </button>
-      </div>
-    </div>
   </div>
 
   <!-- Toast Feedback Banner -->
@@ -1486,159 +1248,245 @@
     id="toast-banner"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#4a2b35] text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"
   >
-    Updated your anniversary gift! ✨
+    Updated! ✨
   </div>
 
   <script>
     /**
      * =========================================================================
-     * CENTRALIZED MEDIA_CONFIG (SWAP IN CLIENT PHOTOS, VIDEOS & 16 SONGS HERE)
-     * - Supports both photos (.jpg/.png) and looping videos (.mp4/.webm)
-     * - Set `mediaType: 'video'` and `mediaUrl: './assets/clip.mp4'` for videos
-     * - Set `audioUrl: './assets/song.mp3'` for real MP3s (empty '' plays chime)
+     * 0. CENTRALIZED MEDIA & CONTENT CONFIGURATION (KAUSHIKI — 8TH DECEMBER)
      * =========================================================================
      */
     const MEDIA_CONFIG = {
+      recipientName: 'Kaushiki',
+      senderName: 'Forever Yours',
+      anniversaryDateLabel: '8th December',
+      heroCalligraphy: 'I love you babe',
       stats: {
-        chatCountStart: 100,
         chatCountTarget: 19752445,
-        ilyCountStart: 100,
-        ilyCountTarget: 77981
+        loveYouCountTarget: 77981
       },
-      // 12 Monthly Milestones (January -> December) + Tracks 1-12
-      monthlyMilestones: [
+      months: [
         {
-          month: 'JANUARY',
-          title: 'January',
-          message: `A quiet frost upon the windowpane,\nA world of silver hushed in winter’s grace,\nYet every cold and shadow slips away\nThe instant that I turn to see your face.\nYou are the warmth inside the darkest hour,\nThe steady pulse beneath the drifting snow,\nA quiet promise of a brighter spring\nIn every gentle word you let me know.`,
+          month: 'January',
+          title: 'Quiet Frost & Warmth',
+          message: `A quiet frost upon the windowpane,
+A world of silver hushed in winter’s grace,
+Yet every cold and shadow slips away
+The instant that I turn to see your face.
+You are the warmth inside the darkest hour,
+The steady pulse beneath the drifting snow,
+A quiet promise of a brighter spring
+In every gentle word you let me know.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/jan%20pic.jpeg',
-          songTitle: 'January — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/jan%20pic.jpeg',
+          songTitle: 'January Melody',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/Jan%20song.mp3',
-          notes: [523.25, 659.25, 783.99, 659.25, 880.0, 783.99]
+          melodyNotes: [523.25, 659.25, 783.99, 659.25, 880.0, 783.99]
         },
         {
-          month: 'FEBRUARY',
-          title: 'February',
-          message: `Beneath a pale and hesitant blue sky,\nThe earliest of whispered hopes awake,\nLike tender shoots that reach toward the sun\nFor nothing more than love and beauty's sake.\nMy heart has found its favorite refrain\nIn every laugh you scatter on the air,\nA sweet devotion woven through the days,\nAs constant as the breath I breathe and share.`,
+          month: 'February',
+          title: 'Whispered Hopes',
+          message: `Beneath a pale and hesitant blue sky,
+The earliest of whispered hopes awake,
+Like tender shoots that reach toward the sun
+For nothing more than love and beauty's sake.
+My heart has found its favorite refrain
+In every laugh you scatter on the air,
+A sweet devotion woven through the days,
+As constant as the breath I breathe and share.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/feb%20pic.jpeg',
-          songTitle: 'February — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/feb%20pic.jpeg',
+          songTitle: 'February Serenade',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/Feb%20song.mp3',
-          notes: [587.33, 739.99, 880.0, 987.77, 880.0, 739.99]
+          melodyNotes: [587.33, 739.99, 880.0, 987.77, 880.0, 739.99]
         },
         {
-          month: 'MARCH',
-          title: 'March',
-          message: `The wind turns brisk and carries hints of green,\nWaking the earth from months of patient sleep,\nWhile restless breezes tug against the trees\nAnd stir the quiet currents running deep.\nWith you beside me, change feels like a song,\nA sudden burst of color and of light,\nWhere every shift of weather only brings\nA richer reason to hold close and tight.`,
+          month: 'March',
+          title: 'Hints of Spring',
+          message: `The wind turns brisk and carries hints of green,
+Waking the earth from months of patient sleep,
+While restless breezes tug against the trees
+And stir the quiet currents running deep.
+With you beside me, change feels like a song,
+A sudden burst of color and of light,
+Where every shift of weather only brings
+A richer reason to hold close and tight.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/march.jpeg',
-          songTitle: 'March — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/march.jpeg',
+          songTitle: 'March Breeze',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/march%20song.mp3',
-          notes: [659.25, 783.99, 987.77, 1046.5, 987.77, 783.99]
+          melodyNotes: [659.25, 783.99, 987.77, 1174.66, 987.77, 783.99]
         },
         {
-          month: 'APRIL',
-          title: 'April',
-          message: `Soft silver showers tap against the glass,\nWashing the world in freshness, clear and new,\nWhile hidden buds uncurl their folded leaves\nTo greet the morning underneath the dew.\nEven on days when clouds obscure the sun,\nYour presence turns the gray to tender gold,\nA gentle rain that makes my spirit bloom\nWith stories that have barely just been told.`,
+          month: 'April',
+          title: 'Silver Showers & Gold',
+          message: `Soft silver showers tap against the glass,
+Washing the world in freshness, clear and new,
+While hidden buds uncurl their folded leaves
+To greet the morning underneath the dew.
+Even on days when clouds obscure the sun,
+Your presence turns the gray to tender gold,
+A gentle rain that makes my spirit bloom
+With stories that have barely just been told.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/april.jpeg',
-          songTitle: 'April — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/april.jpeg',
+          songTitle: 'April Rain',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/April%20song.mp3',
-          notes: [493.88, 659.25, 783.99, 987.77, 783.99, 659.25]
+          melodyNotes: [523.25, 698.46, 880.0, 1046.5, 880.0, 698.46]
         },
         {
-          month: 'MAY',
-          title: 'May',
-          message: `Warm afternoons stretch out in golden ease,\nWith blossoms heavy on the boughs above,\nAnd evening settles in with sweet perfume\nThat lingers like the memory of love.\nI watch the way the sunlight meets your hair\nAnd marvel that the world could be so kind,\nTo give me someone whose mere quiet grace\nCan quiet every worry in my mind.`,
+          month: 'May',
+          title: 'Golden Ease',
+          message: `Warm afternoons stretch out in golden ease,
+With blossoms heavy on the boughs above,
+And evening settles in with sweet perfume
+That lingers like the memory of love.
+I watch the way the sunlight meets your hair
+And marvel that the world could be so kind,
+To give me someone whose mere quiet grace
+Can quiet every worry in my mind.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/may.jpeg',
-          songTitle: 'May — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/may.jpeg',
+          songTitle: 'May Blossoms',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/may%20song.mp3',
-          notes: [523.25, 659.25, 880.0, 1046.5, 880.0, 659.25]
+          melodyNotes: [587.33, 698.46, 880.0, 1046.5, 1174.66, 880.0]
         },
         {
-          month: 'JUNE',
-          title: 'June',
-          message: `Long twilight lingers on the edge of night,\nWith fireflies like lanterns in the grass,\nAnd summer hums a slow and dreamy tune\nThrough warm, unhurried hours as they pass.\nWe chase the fading colors of the west,\nHand intertwined and careless of the clock,\nFinding a whole and effortless delight\nIn every simple moment we unlock.`,
+          month: 'June',
+          title: 'Fireflies & Twilight',
+          message: `Long twilight lingers on the edge of night,
+With fireflies like lanterns in the grass,
+And summer hums a slow and dreamy tune
+Through warm, unhurried hours as they pass.
+We chase the fading colors of the west,
+Hand intertwined and careless of the clock,
+Finding a whole and effortless delight
+In every simple moment we unlock.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/june.jpeg',
-          songTitle: 'June — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/june.jpeg',
+          songTitle: 'June Twilight',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/june%20song.mp3',
-          notes: [587.33, 698.46, 880.0, 1046.5, 880.0, 698.46]
+          melodyNotes: [659.25, 830.61, 987.77, 1318.51, 987.77, 830.61]
         },
         {
-          month: 'JULY',
-          title: 'July',
-          message: `Bright mid-day brilliance spills across the street,\nRich with the heat and radiance of noon,\nWhile cicadas keep time in rising waves\nBeneath the high and steady summer moon.\nMy love for you is wide as open skies\nAnd bright as sunlight dancing on the sea,\nA steady warmth that never dims or tires,\nIlluminating everything in me.`,
+          month: 'July',
+          title: 'Wide as Open Skies',
+          message: `Bright mid-day brilliance spills across the street,
+Rich with the heat and radiance of noon,
+While cicadas keep time in rising waves
+Beneath the high and steady summer moon.
+My love for you is wide as open skies
+And bright as sunlight dancing on the sea,
+A steady warmth that never dims or tires,
+Illuminating everything in me.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/july.jpeg',
-          songTitle: 'July — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/july.jpeg',
+          songTitle: 'July Radiance',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/july%20song.mp3',
-          notes: [659.25, 880.0, 987.77, 1174.66, 987.77, 880.0]
+          melodyNotes: [523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5]
         },
         {
-          month: 'AUGUST',
-          title: 'August',
-          message: `The late-summer air grows golden, slow, and deep,\nRipe with the sweetness of the season's prime,\nAs shadows lengthen across quiet fields\nAnd hold their breath within the hush of time.\nIn every glance that passes between us,\nThere is a comfort words can scarcely name—\nA quiet certainty that through it all,\nMy heart turns home to you, always the same.`,
+          month: 'August',
+          title: 'Home to You',
+          message: `The late-summer air grows golden, slow, and deep,
+Ripe with the sweetness of the season's prime,
+As shadows lengthen across quiet fields
+And hold their breath within the hush of time.
+In every glance that passes between us,
+There is a comfort words can scarcely name—
+A quiet certainty that through it all,
+My heart turns home to you, always the same.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/august.jpeg',
-          songTitle: 'August — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/august.jpeg',
+          songTitle: 'August Reverie',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/august%20aong.mp3',
-          notes: [523.25, 783.99, 987.77, 1174.66, 987.77, 783.99]
+          melodyNotes: [493.88, 659.25, 783.99, 987.77, 1174.66, 987.77]
         },
         {
-          month: 'SEPTEMBER',
-          title: 'September',
-          message: `A crispness slips into the morning air,\nAnd amber edges touch the turning leaf,\nWhile golden light slants gently through the boughs\nWith tender warmth and quiet, sweet relief.\nThe season shifts, yet nothing essential fades;\nOur shared affection deepens, calm and true,\nLike harvest gathered from a faithful field\nThat grew from every seed I planted with you.`,
+          month: 'September',
+          title: 'Golden Light',
+          message: `A crispness slips into the morning air,
+And amber edges touch the turning leaf,
+While golden light slants gently through the boughs
+With tender warmth and quiet, sweet relief.
+The season shifts, yet nothing essential fades;
+Our shared affection deepens, calm and true,
+Like harvest gathered from a faithful field
+That grew from every seed I planted with you.`,
           mediaType: 'video',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/september.mp4',
-          songTitle: 'September — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/september.mp4',
+          songTitle: 'September Amber',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/september%20song.mp3',
-          notes: [440.0, 523.25, 659.25, 783.99, 659.25, 523.25]
+          melodyNotes: [587.33, 739.99, 880.0, 1174.66, 880.0, 739.99]
         },
         {
-          month: 'OCTOBER',
-          title: 'October',
-          message: `Crimson and russet drift upon the breeze,\nPainting the paths in shades of rich farewell,\nWhile hearth-fires flicker through the early dusk\nAnd cast a soft, inviting, amber spell.\nWrapped in the hush of autumn’s cool embrace,\nYour voice becomes my shelter and my guide,\nA steady glow against the gathering dark,\nWith all the sweetest parts of life inside.`,
+          month: 'October',
+          title: 'Autumn’s Embrace',
+          message: `Crimson and russet drift upon the breeze,
+Painting the paths in shades of rich farewell,
+While hearth-fires flicker through the early dusk
+And cast a soft, inviting, amber spell.
+Wrapped in the hush of autumn’s cool embrace,
+Your voice becomes my shelter and my guide,
+A steady glow against the gathering dark,
+With all the sweetest parts of life inside.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/october%20.jpeg',
-          songTitle: 'October — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/october%20.jpeg',
+          songTitle: 'October Hearth',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/october%20song.mp3',
-          notes: [493.88, 587.33, 739.99, 880.0, 739.99, 587.33]
+          melodyNotes: [523.25, 659.25, 880.0, 987.77, 880.0, 659.25]
         },
         {
-          month: 'NOVEMBER',
-          title: 'November',
-          message: `Bare branches trace the pale and quiet sky,\nAnd mist rolls softly over field and lane,\nInviting grateful hearts to draw more close\nAnd cherish every blessing that remains.\nAmid the stillness of the waning year,\nI count the ways you make my life complete,\nGrateful for every shared and simple grace,\nFor every touch, and every soft heartbeat.`,
+          month: 'November',
+          title: 'Every Soft Heartbeat',
+          message: `Bare branches trace the pale and quiet sky,
+And mist rolls softly over field and lane,
+Inviting grateful hearts to draw more close
+And cherish every blessing that remains.
+Amid the stillness of the waning year,
+I count the ways you make my life complete,
+Grateful for every shared and simple grace,
+For every touch, and every soft heartbeat.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/nov.jpeg',
-          songTitle: 'November — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/nov.jpeg',
+          songTitle: 'November Stillness',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/november%20song.mp3',
-          notes: [523.25, 659.25, 783.99, 987.77, 1046.5, 987.77]
+          melodyNotes: [440.0, 523.25, 659.25, 880.0, 783.99, 659.25]
         },
         {
-          month: 'DECEMBER',
-          title: 'December',
-          message: `Long nights settle in with starry calm,\nAnd candlelight glows warm against the chill,\nAs one more turning of the year draws near\nAnd time seems poised, expectant, and still.\nLooking back across the months that passed,\nThrough every season’s shifting shade and hue,\nThe truest gift the whole year ever gave\nWas walking every step of it with you.`,
+          month: 'December',
+          title: 'The Truest Gift',
+          message: `Long nights settle in with starry calm,
+And candlelight glows warm against the chill,
+As one more turning of the year draws near
+And time seems poised, expectant, and still.
+Looking back across the months that passed,
+Through every season’s shifting shade and hue,
+The truest gift the whole year ever gave
+Was walking every step of it with you.`,
           mediaType: 'image',
-          photoUrl: 'https://file.garden/axZcKIr-dmSH0R7p/dec.jpeg',
-          songTitle: 'December — Our Song',
+          mediaUrl: 'https://file.garden/axZcKIr-dmSH0R7p/dec.jpeg',
+          songTitle: 'December Candlelight',
           audioUrl: 'https://file.garden/axZcKIr-dmSH0R7p/december%20song.mp3',
-          notes: [523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5]
+          melodyNotes: [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51]
         }
       ]
     };
 
     /**
      * =========================================================================
-     * 1. SHARED AUDIO SYNTHESIZER & MONTHLY MINI-PLAYER ENGINE
+     * 1. SHARED AUDIO SYNTHESIZER & MONTHLY LOOPING MUSIC PLAYER
      * =========================================================================
      */
     let soundEnabled = true;
     let audioCtx = null;
-    let heroPhrase = 'I love you babe';
+    let heroPhrase = MEDIA_CONFIG.heroCalligraphy;
     let isTransitioning = false;
+
+    let currentlyPlayingMonth = null;
+    let activeAudioElement = null;
+    let activeSynthInterval = null;
 
     function initAudio() {
       if (!audioCtx) {
@@ -1670,12 +1518,68 @@
 
     function playMusicBoxChime() {
       const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51];
-      notes.forEach((freq, idx) => playTone(freq, 1.2, 0.09, idx * 0.11));
+      notes.forEach((freq, idx) => playTone(freq, 1.2, 0.1, idx * 0.11));
     }
 
     function playSpiralChimes() {
       const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98, 1975.53];
-      notes.forEach((f, i) => playTone(f, 1.45, 0.05, i * 0.14));
+      notes.forEach((f, i) => playTone(f, 1.45, 0.052, i * 0.14));
+    }
+
+    function stopAllMonthMusic() {
+      if (activeAudioElement) {
+        activeAudioElement.pause();
+        activeAudioElement.currentTime = 0;
+        activeAudioElement = null;
+      }
+      if (activeSynthInterval) {
+        clearInterval(activeSynthInterval);
+        activeSynthInterval = null;
+      }
+      if (currentlyPlayingMonth !== null) {
+        const prevBtn = document.getElementById(`music-btn-${currentlyPlayingMonth}`);
+        const prevIcon = document.getElementById(`music-icon-${currentlyPlayingMonth}`);
+        const prevStatus = document.getElementById(`music-status-${currentlyPlayingMonth}`);
+        if (prevBtn) prevBtn.classList.remove('is-playing', 'ring-2', 'ring-[#ff8fab]');
+        if (prevIcon) prevIcon.textContent = '▶';
+        if (prevStatus) prevStatus.textContent = 'Tap to play';
+        currentlyPlayingMonth = null;
+      }
+    }
+
+    function toggleMonthMusic(idx) {
+      const wasSame = currentlyPlayingMonth === idx;
+      stopAllMonthMusic();
+      if (wasSame) return;
+
+      currentlyPlayingMonth = idx;
+      const item = MEDIA_CONFIG.months[idx];
+      const btn = document.getElementById(`music-btn-${idx}`);
+      const icon = document.getElementById(`music-icon-${idx}`);
+      const status = document.getElementById(`music-status-${idx}`);
+
+      if (btn) btn.classList.add('is-playing', 'ring-2', 'ring-[#ff8fab]');
+      if (icon) icon.textContent = '⏸';
+      if (status) status.textContent = 'Playing on loop...';
+
+      if (item.audioUrl) {
+        activeAudioElement = new Audio(item.audioUrl);
+        activeAudioElement.loop = true;
+        activeAudioElement.preload = 'auto';
+        activeAudioElement.muted = !soundEnabled;
+        activeAudioElement.play().catch(() => {
+          showToast('Tap again to start audio playback 🎵');
+        });
+      } else {
+        let step = 0;
+        const notes = item.melodyNotes;
+        playTone(notes[0], 0.85, 0.075, 0);
+        activeSynthInterval = setInterval(() => {
+          if (currentlyPlayingMonth !== idx) return;
+          step = (step + 1) % notes.length;
+          playTone(notes[step], 0.85, 0.075, 0);
+        }, 520);
+      }
     }
 
     const soundToggleBtn = document.getElementById('sound-toggle-btn');
@@ -1686,16 +1590,234 @@
       soundEnabled = !soundEnabled;
       soundIcon.textContent = soundEnabled ? '🎵' : '🔇';
       soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
-      if (!soundEnabled) {
-        stopAllMonthlyAudio();
-      } else {
+      if (activeAudioElement) {
+        activeAudioElement.muted = !soundEnabled;
+      }
+      if (soundEnabled && currentlyPlayingMonth === null) {
         playMusicBoxChime();
       }
     });
 
     /**
      * =========================================================================
-     * 2. PART 1 CONFETTI & PETAL BURST ENGINE
+     * 2. WORD-BY-WORD ANIMATION ENGINE FOR CHAPTER 1 LETTERS & POEMS
+     * =========================================================================
+     */
+    function prepareWordRevealElements() {
+      const targets = document.querySelectorAll('[data-word-reveal]');
+      targets.forEach((el) => {
+        if (el.dataset.wordsPrepared === 'true') return;
+        const rawText = el.textContent.trim();
+        el.innerHTML = '';
+        el.dataset.wordsPrepared = 'true';
+
+        const lines = rawText.split('\n');
+        lines.forEach((line, lineIdx) => {
+          if (line.trim() === '') {
+            el.appendChild(document.createElement('br'));
+            return;
+          }
+          const words = line.split(/(\s+)/);
+          words.forEach((part) => {
+            if (/^\s+$/.test(part)) {
+              el.appendChild(document.createTextNode(' '));
+            } else if (part.length > 0) {
+              const span = document.createElement('span');
+              span.className = 'word-token';
+              span.textContent = part;
+              el.appendChild(span);
+            }
+          });
+          if (lineIdx < lines.length - 1) {
+            el.appendChild(document.createElement('br'));
+          }
+        });
+      });
+    }
+
+    function triggerWordByWordReveal(el) {
+      if (!el || el.dataset.wordsRevealed === 'true') return;
+      el.dataset.wordsRevealed = 'true';
+      const tokens = el.querySelectorAll('.word-token');
+      const stepMs = Math.min(42, Math.max(24, Math.floor(3800 / Math.max(1, tokens.length))));
+      tokens.forEach((tok, idx) => {
+        setTimeout(() => {
+          tok.classList.add('word-shown');
+        }, idx * stepMs);
+      });
+    }
+
+    prepareWordRevealElements();
+
+    /**
+     * =========================================================================
+     * 3. RENDER CHAPTER 2 MONTHLY MILESTONES + PARALLEL BACKGROUND PRELOADER
+     * =========================================================================
+     */
+    function renderMonthlyMilestones() {
+      const container = document.getElementById('monthly-milestones-list');
+      if (!container) return;
+
+      container.innerHTML = MEDIA_CONFIG.months
+        .map(
+          (item, idx) => `
+          <article class="scroll-reveal w-full">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span class="px-3.5 py-1 rounded-full bg-[#ff8fab]/20 border border-[#ff8fab]/40 text-[11px] font-semibold tracking-[0.26em] uppercase text-[#ffd6e0]">
+                ${item.month}
+              </span>
+              <span class="text-xs font-serif-editorial italic text-[#ffb3c6]/80">
+                ${String(idx + 1).padStart(2, '0')} / 12
+              </span>
+            </div>
+
+            <div class="milestone-polaroid text-[#4a0e22]">
+              <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[3px] bg-[#330816] media-skeleton">
+                ${
+                  item.mediaType === 'video'
+                    ? `<video
+                        src="${item.mediaUrl}"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        onloadeddata="this.parentElement.classList.remove('media-skeleton'); this.classList.remove('opacity-0');"
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-500"
+                      ></video>`
+                    : `<img
+                        src="${item.mediaUrl}"
+                        alt="${item.month} — ${item.title}"
+                        decoding="async"
+                        ${idx < 4 ? 'fetchpriority="high"' : ''}
+                        onload="this.parentElement.classList.remove('media-skeleton'); this.classList.remove('opacity-0');"
+                        onerror="this.parentElement.classList.remove('media-skeleton'); this.classList.remove('opacity-0'); this.src='https://placehold.co/600x750/590d22/ffd6e0?text=${encodeURIComponent(item.month)}+%E2%99%A5';"
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-500"
+                      />`
+                }
+              </div>
+
+              <div class="pt-4 px-1.5">
+                <h3 class="font-serif-editorial font-semibold text-2xl text-[#590d22]">
+                  ${item.title}
+                </h3>
+                <p class="font-handwriting text-xl leading-relaxed text-[#6b2138] mt-1.5 whitespace-pre-line">
+                  ${item.message}
+                </p>
+
+                <button
+                  type="button"
+                  id="music-btn-${idx}"
+                  onclick="toggleMonthMusic(${idx})"
+                  class="mt-4 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#fce4ec] to-[#f8bbd0]/75 hover:from-[#f8bbd0] hover:to-[#f48fb1]/70 border border-[#f48fb1]/60 text-left transition active:scale-[0.98]"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span
+                      id="music-icon-${idx}"
+                      class="w-8 h-8 rounded-full bg-gradient-to-br from-[#e11d63] to-[#9d174d] text-white flex items-center justify-center text-xs shadow shrink-0"
+                    >
+                      ▶
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-[#590d22] truncate">
+                        ${item.songTitle}
+                      </p>
+                      <p id="music-status-${idx}" class="text-[10px] text-[#881337]/80">
+                        Tap to play
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-end gap-[3px] h-4 pr-1 shrink-0" aria-hidden="true">
+                    <span class="eq-bar eq-bar-1 w-[3px] h-full bg-[#c9184a] rounded-full"></span>
+                    <span class="eq-bar eq-bar-2 w-[3px] h-full bg-[#e11d63] rounded-full"></span>
+                    <span class="eq-bar eq-bar-3 w-[3px] h-full bg-[#c9184a] rounded-full"></span>
+                    <span class="eq-bar eq-bar-4 w-[3px] h-full bg-[#e11d63] rounded-full"></span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    renderMonthlyMilestones();
+
+    const preloadedImages = [];
+    function warmUpAllMedia() {
+      const chapter1Urls = [
+        'https://file.garden/axZcKIr-dmSH0R7p/1st%20pic.jpeg',
+        'https://file.garden/axZcKIr-dmSH0R7p/2nd%20pic.jpeg',
+        'https://file.garden/axZcKIr-dmSH0R7p/3rd.jpeg'
+      ];
+      chapter1Urls.forEach((url) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        preloadedImages.push(img);
+      });
+
+      MEDIA_CONFIG.months.forEach((item) => {
+        if (item.mediaType === 'image' && item.mediaUrl) {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = item.mediaUrl;
+          preloadedImages.push(img);
+        }
+      });
+    }
+    warmUpAllMedia();
+
+    /**
+     * =========================================================================
+     * 4. ANIMATED COUNT-UP FOR CUTE SLIDING STAT BOXES (100 -> TARGET)
+     * =========================================================================
+     */
+    let statsAnimated = false;
+
+    function animateCounter(el, startVal, endVal, durationMs = 2400) {
+      if (!el) return;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(startVal + (endVal - startVal) * eased);
+        el.textContent = current.toLocaleString('en-US');
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = endVal.toLocaleString('en-US');
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function triggerStatsCountUp() {
+      if (statsAnimated) return;
+      statsAnimated = true;
+      animateCounter(
+        document.getElementById('chat-count-number'),
+        100,
+        MEDIA_CONFIG.stats.chatCountTarget,
+        2500
+      );
+      animateCounter(
+        document.getElementById('love-count-number'),
+        100,
+        MEDIA_CONFIG.stats.loveYouCountTarget,
+        2300
+      );
+    }
+
+    /**
+     * =========================================================================
+     * 5. PART 1 CONFETTI & PETAL BURST ENGINE
      * =========================================================================
      */
     const canvas = document.getElementById('confetti-canvas');
@@ -1777,7 +1899,7 @@
 
     /**
      * =========================================================================
-     * 3. PART 1 PULL-TO-UNTIE RIBBON INTERACTION
+     * 6. PART 1 PULL-TO-UNTIE RIBBON INTERACTION
      * =========================================================================
      */
     const giftCover = document.getElementById('gift-cover');
@@ -1890,53 +2012,7 @@
 
     /**
      * =========================================================================
-     * 4. ANIMATED STAT COUNTERS (RISING FROM 100 -> TARGET ON SCROLL)
-     * =========================================================================
-     */
-    let countersAnimated = false;
-
-    function animateCounterValue(el, startVal, endVal, duration = 2200) {
-      const startTime = performance.now();
-      function step(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        // Smooth easeOutQuart curve
-        const eased = 1 - Math.pow(1 - progress, 4);
-        const current = Math.floor(startVal + (endVal - startVal) * eased);
-        el.textContent = current.toLocaleString('en-US');
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          el.textContent = endVal.toLocaleString('en-US');
-        }
-      }
-      requestAnimationFrame(step);
-    }
-
-    function runStatCounters(force = false) {
-      if (countersAnimated && !force) return;
-      countersAnimated = true;
-      const chatEl = document.getElementById('chat-count-display');
-      const ilyEl = document.getElementById('ily-count-display');
-      animateCounterValue(chatEl, MEDIA_CONFIG.stats.chatCountStart, MEDIA_CONFIG.stats.chatCountTarget, 2400);
-      animateCounterValue(ilyEl, MEDIA_CONFIG.stats.ilyCountStart, MEDIA_CONFIG.stats.ilyCountTarget, 2200);
-    }
-
-    const countersObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && isGiftOpened) {
-            runStatCounters(false);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    countersObserver.observe(document.getElementById('love-counters-wrapper'));
-
-    /**
-     * =========================================================================
-     * 5. PART 1 SCROLL-TRIGGERED DIRECTIONAL ANIMATIONS
+     * 7. PART 1 SCROLL-TRIGGERED DIRECTIONAL ANIMATIONS & WORD-BY-WORD REVEAL
      * =========================================================================
      */
     const revealItems = document.querySelectorAll('.reveal-item');
@@ -1946,10 +2022,17 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting && isGiftOpened) {
             entry.target.classList.add('is-visible');
+            if (entry.target.id === 'stat-box-chats' || entry.target.id === 'stat-box-love') {
+              triggerStatsCountUp();
+            }
+            const wordTarget = entry.target.querySelector('[data-word-reveal]');
+            if (wordTarget) {
+              triggerWordByWordReveal(wordTarget);
+            }
           }
         });
       },
-      { threshold: 0.14, rootMargin: '0px 0px -25px 0px' }
+      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
     );
 
     revealItems.forEach((el) => revealObserver1.observe(el));
@@ -1959,6 +2042,13 @@
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.92) {
           el.classList.add('is-visible');
+          if (el.id === 'stat-box-chats' || el.id === 'stat-box-love') {
+            triggerStatsCountUp();
+          }
+          const wordTarget = el.querySelector('[data-word-reveal]');
+          if (wordTarget) {
+            triggerWordByWordReveal(wordTarget);
+          }
         }
       });
     }
@@ -1966,7 +2056,7 @@
     function sparkleElement(el) {
       playMusicBoxChime();
       launchConfettiBurst(35);
-      el.style.transform = 'scale(1.16) rotate(8deg)';
+      el.style.transform = 'scale(1.18) rotate(8deg)';
       setTimeout(() => {
         el.style.transform = '';
       }, 320);
@@ -1981,7 +2071,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(() => {
         isGiftOpened = false;
-        countersAnimated = false;
         currentX = 0;
         pullKnob.style.transform = 'translateX(0px)';
         pullProgress.style.width = '0%';
@@ -2008,7 +2097,7 @@
 
     /**
      * =========================================================================
-     * 6. PROCEDURAL WATERCOLOR BLOSSOMS (SPIRAL & SCALLOPED CURTAINS)
+     * 8. PROCEDURAL WATERCOLOR BLOSSOM SPRITES FOR PART 2 SPIRAL
      * =========================================================================
      */
     const PINK_BOTANICAL_PALETTES = [
@@ -2122,6 +2211,22 @@
           c.arc(0, 0, 15, 0, Math.PI * 2);
           c.fillStyle = pal.center;
           c.fill();
+
+          for (let s = 0; s < 22; s++) {
+            const sa = (s / 22) * Math.PI * 2;
+            const sr = 18 + (s % 3) * 3;
+            c.beginPath();
+            c.moveTo(Math.cos(sa) * 12, Math.sin(sa) * 12);
+            c.lineTo(Math.cos(sa) * sr, Math.sin(sa) * sr);
+            c.strokeStyle = 'rgba(89, 13, 43, 0.52)';
+            c.lineWidth = 1.2;
+            c.stroke();
+
+            c.beginPath();
+            c.arc(Math.cos(sa) * sr, Math.sin(sa) * sr, 2.2, 0, Math.PI * 2);
+            c.fillStyle = pal.stamen;
+            c.fill();
+          }
         } else {
           for (let layer = 0; layer < 2; layer++) {
             const count = layer === 0 ? 10 : 8;
@@ -2143,6 +2248,11 @@
           c.arc(0, 0, 16, 0, Math.PI * 2);
           c.fillStyle = pal.center;
           c.fill();
+
+          c.beginPath();
+          c.arc(0, 0, 8, 0, Math.PI * 2);
+          c.fillStyle = pal.stamen;
+          c.fill();
         }
 
         c.restore();
@@ -2154,7 +2264,7 @@
 
     /**
      * =========================================================================
-     * 7. BIG SURPRISE BOX TRIGGER -> CENTER-OUTWARD SPIRAL & SCALLOPED CURTAINS
+     * 9. BIG SURPRISE BOX TRIGGER -> CENTER-OUTWARD SPIRAL & SCALLOPED CURTAINS
      * =========================================================================
      */
     const botanicalCanvas = document.getElementById('botanical-canvas');
@@ -2170,7 +2280,9 @@
       botanicalCanvas.width = window.innerWidth;
       botanicalCanvas.height = window.innerHeight;
     }
+
     window.addEventListener('resize', resizeBotanicalCanvas);
+    window.addEventListener('DOMContentLoaded', resizeBotanicalCanvas);
     resizeBotanicalCanvas();
 
     function easeOutCubic(t) {
@@ -2329,7 +2441,7 @@
 
     /**
      * =========================================================================
-     * 8. ALPHABET-BY-ALPHABET CALLIGRAPHY ("I love you babe")
+     * 10. PART 2 ALPHABET-BY-ALPHABET CALLIGRAPHY ("I love you babe")
      * =========================================================================
      */
     let calligraphyTimers = [];
@@ -2368,14 +2480,14 @@
         const timer = setTimeout(() => {
           span.classList.add('char-visible');
           playTone(783.99 + idx * 38, 0.28, 0.025);
-        }, 420 + idx * 105);
+        }, 380 + idx * 100);
         calligraphyTimers.push(timer);
       });
     }
 
     function replaySpiralSequence() {
       if (isTransitioning) return;
-      stopAllMonthlyAudio();
+      stopAllMonthMusic();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       clearCalligraphyTimers();
       document.getElementById('hero-script-container').innerHTML = '';
@@ -2386,7 +2498,7 @@
 
     function returnToPartOneScrapbook() {
       if (isTransitioning) return;
-      stopAllMonthlyAudio();
+      stopAllMonthMusic();
       if (animFrameId) cancelAnimationFrame(animFrameId);
       clearCalligraphyTimers();
       bCtx.clearRect(0, 0, botanicalCanvas.width, botanicalCanvas.height);
@@ -2405,208 +2517,25 @@
 
     /**
      * =========================================================================
-     * 9. JANUARY–DECEMBER SINGLE-PHOTO MILESTONE FEED + MINI MUSIC PLAYERS
+     * 11. INTERACTIVE FOLDED ENVELOPE LOVE LETTER AT THE END OF DECEMBER
      * =========================================================================
      */
-    let activePlayingMonthIndex = null;
-    let activeSynthInterval = null;
-    let activeProgressInterval = null;
-    let activeAudioElement = null;
-
-    function stopAllMonthlyAudio() {
-      if (activeSynthInterval) {
-        clearInterval(activeSynthInterval);
-        activeSynthInterval = null;
-      }
-      if (activeProgressInterval) {
-        clearInterval(activeProgressInterval);
-        activeProgressInterval = null;
-      }
-      if (activeAudioElement) {
-        activeAudioElement.pause();
-        activeAudioElement.currentTime = 0;
-        activeAudioElement = null;
-      }
-      if (activePlayingMonthIndex !== null) {
-        const prevCard = document.getElementById(`month-player-${activePlayingMonthIndex}`);
-        const prevBtn = document.getElementById(`month-play-btn-${activePlayingMonthIndex}`);
-        const prevBar = document.getElementById(`month-progress-${activePlayingMonthIndex}`);
-        if (prevCard) prevCard.classList.remove('is-playing');
-        if (prevBtn) prevBtn.innerHTML = '▶';
-        if (prevBar) prevBar.style.width = '0%';
-        activePlayingMonthIndex = null;
-      }
-    }
-
-    function toggleMonthMusic(idx) {
-      if (activePlayingMonthIndex === idx) {
-        stopAllMonthlyAudio();
-        return;
-      }
-
-      stopAllMonthlyAudio();
-      initAudio();
-
-      const item = MEDIA_CONFIG.monthlyMilestones[idx];
-      const playerBox = document.getElementById(`month-player-${idx}`);
-      const playBtn = document.getElementById(`month-play-btn-${idx}`);
-      const progressBar = document.getElementById(`month-progress-${idx}`);
-
-      activePlayingMonthIndex = idx;
-      playerBox.classList.add('is-playing');
-      playBtn.innerHTML = '❚❚';
-
-      // Play real MP3 on continuous loop until paused or another month is tapped
-      if (item.audioUrl) {
-        activeAudioElement = new Audio(item.audioUrl);
-        activeAudioElement.loop = true;
-        activeAudioElement.preload = 'auto';
-        activeAudioElement.play().catch(() => {});
-        activeProgressInterval = setInterval(() => {
-          if (activeAudioElement && activeAudioElement.duration) {
-            const pct = (activeAudioElement.currentTime / activeAudioElement.duration) * 100;
-            progressBar.style.width = `${pct}%`;
-          }
-        }, 120);
-        return;
-      }
-
-      // Fallback looping melody if audioUrl is empty
-      let step = 0;
-      const totalSteps = 24;
-      const playStep = () => {
-        if (activePlayingMonthIndex !== idx) return;
-        const noteFreq = item.notes[step % item.notes.length];
-        playTone(noteFreq, 0.75, 0.055, 0);
-        if (step % 3 === 0) {
-          playTone(noteFreq * 0.5, 1.1, 0.035, 0);
-        }
-        step = (step + 1) % totalSteps;
-        progressBar.style.width = `${Math.min(100, ((step || totalSteps) / totalSteps) * 100)}%`;
-      };
-
-      playStep();
-      activeSynthInterval = setInterval(playStep, 480);
-    }
-
-    function renderMonthlyMilestones() {
-      const container = document.getElementById('monthly-milestones-list');
-      container.innerHTML = '';
-
-      MEDIA_CONFIG.monthlyMilestones.forEach((m, idx) => {
-        const tiltDeg = idx % 2 === 0 ? '-1deg' : '1deg';
-        const card = document.createElement('article');
-        card.className = 'scroll-reveal flex flex-col items-center';
-        const fetchPriorityAttr = idx < 3 ? 'fetchpriority="high"' : 'fetchpriority="low"';
-        const mediaHtml = m.mediaType === 'video'
-          ? `<video
-              id="milestone-photo-${idx}"
-              src="${m.photoUrl}"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="none"
-              class="w-full h-full object-cover"
-            ></video>`
-          : `<img
-              id="milestone-photo-${idx}"
-              src="${m.photoUrl}"
-              ${fetchPriorityAttr}
-              decoding="async"
-              onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('media-skeleton');"
-              onerror="this.src='https://placehold.co/600x750/470b1e/ffd6e0?text=${m.month}+Memory+%E2%99%A5'; this.classList.remove('opacity-0');"
-              alt="${m.month} Memory"
-              class="w-full h-full object-cover opacity-0 transition-opacity duration-500"
-            />`;
-
-        card.innerHTML = `
-          <!-- Month Header Pill -->
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#380717]/90 border border-[#ff8fab]/35 mb-3 shadow-md">
-            <span class="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#ffb3c6]">
-              ${m.month}
-            </span>
-          </div>
-
-          <!-- Single Picture / Muted Video Polaroid Card -->
-          <div class="milestone-polaroid w-full" style="transform: rotate(${tiltDeg});">
-            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm media-skeleton group">
-              ${mediaHtml}
-            </div>
-
-            <!-- Attached Poetic Stanza Below Media -->
-            <div class="pt-4 px-2 text-center">
-              <h3 class="font-serif-editorial text-2xl font-semibold text-[#4a0e22] leading-tight">
-                ${m.title}
-              </h3>
-              <p class="font-handwriting text-[21px] leading-snug text-[#6e243c] mt-2 whitespace-pre-line">
-                ${m.message}
-              </p>
-            </div>
-
-            <!-- Attached Looping Mini Music Player Pill -->
-            <div
-              id="month-player-${idx}"
-              class="mt-4 rounded-2xl bg-gradient-to-r from-[#fce7ef] to-[#fae1e8] border border-[#f2bfd0] p-2.5 flex items-center gap-3 shadow-inner"
-            >
-              <button
-                type="button"
-                id="month-play-btn-${idx}"
-                onclick="toggleMonthMusic(${idx})"
-                aria-label="Play ${m.month} song"
-                class="w-9 h-9 rounded-full bg-gradient-to-br from-[#e11d63] to-[#9d174d] text-white text-xs flex items-center justify-center shadow-md shrink-0 transition active:scale-90"
-              >
-                ▶
-              </button>
-
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-semibold text-[#59132b] truncate">
-                    ${m.songTitle}
-                  </p>
-                  <!-- Animated Equalizer Bars -->
-                  <div class="flex items-end gap-[2px] h-3 shrink-0">
-                    <span class="eq-bar eq-bar-1 w-[2.5px] h-full bg-[#e11d63] rounded-full"></span>
-                    <span class="eq-bar eq-bar-2 w-[2.5px] h-full bg-[#e11d63] rounded-full"></span>
-                    <span class="eq-bar eq-bar-3 w-[2.5px] h-full bg-[#e11d63] rounded-full"></span>
-                    <span class="eq-bar eq-bar-4 w-[2.5px] h-full bg-[#e11d63] rounded-full"></span>
-                  </div>
-                </div>
-
-                <!-- Song Progress Track -->
-                <div class="w-full h-1.5 bg-white/85 rounded-full overflow-hidden mt-1.5">
-                  <div
-                    id="month-progress-${idx}"
-                    class="h-full w-0 bg-gradient-to-r from-[#fb6f92] to-[#c9184a] rounded-full transition-all duration-150"
-                  ></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-        revealObserver2.observe(card);
-      });
-    }
-
-    /**
-     * =========================================================================
-     * 10. INTERACTIVE FOLDED ENVELOPE / LOVE LETTER AT END OF SCROLL
-     * =========================================================================
-     */
-    const foldedEnvelopeWrapper = document.getElementById('folded-envelope-wrapper');
+    const envelopeWrapper = document.getElementById('folded-envelope-wrapper');
     const envelopeCard = document.getElementById('envelope-card');
-    const foldLetterBackBtn = document.getElementById('fold-letter-back-btn');
+    const foldLetterBtn = document.getElementById('fold-letter-btn');
+    const envelopeTapHint = document.getElementById('envelope-tap-hint');
 
     function openFoldedLetter() {
-      if (foldedEnvelopeWrapper.classList.contains('envelope-open')) return;
-      initAudio();
+      if (envelopeWrapper.classList.contains('envelope-open')) return;
+      envelopeWrapper.classList.add('envelope-open');
+      envelopeTapHint.textContent = 'Opened with Love ♥';
       playMusicBoxChime();
-      foldedEnvelopeWrapper.classList.add('envelope-open');
     }
 
-    function closeFoldedLetter() {
-      foldedEnvelopeWrapper.classList.remove('envelope-open');
+    function closeFoldedLetter(e) {
+      if (e) e.stopPropagation();
+      envelopeWrapper.classList.remove('envelope-open');
+      envelopeTapHint.textContent = 'Tap to Open Letter';
     }
 
     envelopeCard.addEventListener('click', openFoldedLetter);
@@ -2616,11 +2545,11 @@
         openFoldedLetter();
       }
     });
-    foldLetterBackBtn.addEventListener('click', closeFoldedLetter);
+    foldLetterBtn.addEventListener('click', closeFoldedLetter);
 
     /**
      * =========================================================================
-     * 11. AMBIENT DUST MOTES & PART 2 SCROLL REVEAL
+     * 12. AMBIENT DUST MOTES & PART 2 SCROLL REVEAL
      * =========================================================================
      */
     const dustCanvas = document.getElementById('dust-canvas');
@@ -2631,13 +2560,13 @@
       dustCanvas.width = window.innerWidth;
       dustCanvas.height = window.innerHeight;
 
-      const motes = Array.from({ length: 42 }, () => ({
+      const motes = Array.from({ length: 45 }, () => ({
         x: Math.random() * dustCanvas.width,
         y: Math.random() * dustCanvas.height,
         r: 0.9 + Math.random() * 2.1,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: -0.14 - Math.random() * 0.26,
-        alpha: 0.24 + Math.random() * 0.54
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: -0.14 - Math.random() * 0.28,
+        alpha: 0.24 + Math.random() * 0.56
       }));
 
       function loopDust() {
@@ -2676,121 +2605,10 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12 }
     );
 
     document.querySelectorAll('.scroll-reveal').forEach((el) => revealObserver2.observe(el));
-    renderMonthlyMilestones();
-
-    // Background image warm-up queue so all 11 photos are cached in memory before Chapter 2 opens
-    function warmUpMonthlyMedia() {
-      MEDIA_CONFIG.monthlyMilestones.forEach((m, idx) => {
-        if (m.mediaType === 'image') {
-          const preloader = new Image();
-          preloader.decoding = 'async';
-          preloader.src = m.photoUrl;
-        } else if (m.mediaType === 'video') {
-          // Defer video buffering slightly so images get full bandwidth first
-          setTimeout(() => {
-            const vid = document.getElementById(`milestone-photo-${idx}`);
-            if (vid) vid.preload = 'metadata';
-          }, 2200);
-        }
-      });
-    }
-    window.addEventListener('load', warmUpMonthlyMedia);
-
-    /**
-     * =========================================================================
-     * 12. PHOTO UPLOADS & UNIFIED PERSONALIZE MODAL
-     * =========================================================================
-     */
-    let activePhotoSlot = 1;
-    const hiddenPhotoInput = document.getElementById('hidden-photo-input');
-
-    function triggerPhotoUpload(slotNumber) {
-      activePhotoSlot = slotNumber;
-      hiddenPhotoInput.click();
-    }
-
-    hiddenPhotoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const imgEl = document.getElementById(`photo-slot-${activePhotoSlot}`);
-        if (imgEl) {
-          imgEl.src = event.target.result;
-          showToast(`Scrapbook photo ${activePhotoSlot} updated! 📷`);
-        }
-      };
-      reader.readAsDataURL(file);
-      hiddenPhotoInput.value = '';
-    });
-
-    const editorModal = document.getElementById('editor-modal');
-    document.getElementById('open-editor-btn').addEventListener('click', () => {
-      editorModal.classList.remove('hidden');
-      editorModal.classList.add('flex');
-    });
-
-    document.getElementById('close-editor-btn').addEventListener('click', () => {
-      editorModal.classList.add('hidden');
-      editorModal.classList.remove('flex');
-    });
-
-    editorModal.addEventListener('click', (e) => {
-      if (e.target === editorModal) {
-        editorModal.classList.add('hidden');
-        editorModal.classList.remove('flex');
-      }
-    });
-
-    document.getElementById('save-editor-btn').addEventListener('click', () => {
-      const recipient = document.getElementById('input-recipient').value.trim() || 'My Love';
-      const sender = document.getElementById('input-sender').value.trim() || 'Yours Forever';
-      const phrase = document.getElementById('input-hero-phrase').value.trim() || 'I love you babe';
-      const scrapbookLetter = document.getElementById('input-scrapbook-letter').value.trim();
-      const foldedLetter = document.getElementById('input-folded-letter').value.trim();
-      const chatTarget = parseInt(document.getElementById('input-chat-count').value, 10);
-      const ilyTarget = parseInt(document.getElementById('input-ily-count').value, 10);
-
-      heroPhrase = phrase;
-      if (!isNaN(chatTarget) && chatTarget >= 100) {
-        MEDIA_CONFIG.stats.chatCountTarget = chatTarget;
-      }
-      if (!isNaN(ilyTarget) && ilyTarget >= 100) {
-        MEDIA_CONFIG.stats.ilyCountTarget = ilyTarget;
-      }
-
-      document.getElementById('cover-recipient-name').textContent = recipient;
-      document.getElementById('cover-sender-name').textContent = sender;
-      document.getElementById('hero-recipient-name').textContent = recipient;
-      document.getElementById('polaroid-name-tag').textContent = recipient;
-      document.getElementById('letter-recipient-name').textContent = recipient;
-      document.getElementById('letter-sender-name').textContent = sender;
-      document.getElementById('letter-recipient-badge').textContent = `For ${recipient}`;
-      document.getElementById('letter-signature').textContent = sender;
-
-      if (scrapbookLetter) {
-        document.getElementById('letter-body-text').textContent = scrapbookLetter;
-      }
-      if (foldedLetter) {
-        document.getElementById('love-letter-content').textContent = foldedLetter;
-      }
-
-      if (isGiftOpened) {
-        runStatCounters(true);
-      }
-
-      editorModal.classList.add('hidden');
-      editorModal.classList.remove('flex');
-      showToast('Anniversary gift personalized! ✨');
-
-      if (!memoryStage.classList.contains('hidden') && !isTransitioning) {
-        replaySpiralSequence();
-      }
-    });
 
     function showToast(msg) {
       const toast = document.getElementById('toast-banner');
