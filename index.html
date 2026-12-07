@@ -2699,3 +2699,109 @@
       });
     }
     window.addEventListener('load', warmUpMonthlyMedia);
+
+    /**
+     * =========================================================================
+     * 12. PHOTO UPLOADS & UNIFIED PERSONALIZE MODAL
+     * =========================================================================
+     */
+    let activePhotoSlot = 1;
+    const hiddenPhotoInput = document.getElementById('hidden-photo-input');
+
+    function triggerPhotoUpload(slotNumber) {
+      activePhotoSlot = slotNumber;
+      hiddenPhotoInput.click();
+    }
+
+    hiddenPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const imgEl = document.getElementById(`photo-slot-${activePhotoSlot}`);
+        if (imgEl) {
+          imgEl.src = event.target.result;
+          showToast(`Scrapbook photo ${activePhotoSlot} updated! 📷`);
+        }
+      };
+      reader.readAsDataURL(file);
+      hiddenPhotoInput.value = '';
+    });
+
+    const editorModal = document.getElementById('editor-modal');
+    document.getElementById('open-editor-btn').addEventListener('click', () => {
+      editorModal.classList.remove('hidden');
+      editorModal.classList.add('flex');
+    });
+
+    document.getElementById('close-editor-btn').addEventListener('click', () => {
+      editorModal.classList.add('hidden');
+      editorModal.classList.remove('flex');
+    });
+
+    editorModal.addEventListener('click', (e) => {
+      if (e.target === editorModal) {
+        editorModal.classList.add('hidden');
+        editorModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('save-editor-btn').addEventListener('click', () => {
+      const recipient = document.getElementById('input-recipient').value.trim() || 'My Love';
+      const sender = document.getElementById('input-sender').value.trim() || 'Yours Forever';
+      const phrase = document.getElementById('input-hero-phrase').value.trim() || 'I love you babe';
+      const scrapbookLetter = document.getElementById('input-scrapbook-letter').value.trim();
+      const foldedLetter = document.getElementById('input-folded-letter').value.trim();
+      const chatTarget = parseInt(document.getElementById('input-chat-count').value, 10);
+      const ilyTarget = parseInt(document.getElementById('input-ily-count').value, 10);
+
+      heroPhrase = phrase;
+      if (!isNaN(chatTarget) && chatTarget >= 100) {
+        MEDIA_CONFIG.stats.chatCountTarget = chatTarget;
+      }
+      if (!isNaN(ilyTarget) && ilyTarget >= 100) {
+        MEDIA_CONFIG.stats.ilyCountTarget = ilyTarget;
+      }
+
+      document.getElementById('cover-recipient-name').textContent = recipient;
+      document.getElementById('cover-sender-name').textContent = sender;
+      document.getElementById('hero-recipient-name').textContent = recipient;
+      document.getElementById('polaroid-name-tag').textContent = recipient;
+      document.getElementById('letter-recipient-name').textContent = recipient;
+      document.getElementById('letter-sender-name').textContent = sender;
+      document.getElementById('letter-recipient-badge').textContent = `For ${recipient}`;
+      document.getElementById('letter-signature').textContent = sender;
+
+      if (scrapbookLetter) {
+        document.getElementById('letter-body-text').textContent = scrapbookLetter;
+      }
+      if (foldedLetter) {
+        document.getElementById('love-letter-content').textContent = foldedLetter;
+      }
+
+      if (isGiftOpened) {
+        runStatCounters(true);
+      }
+
+      editorModal.classList.add('hidden');
+      editorModal.classList.remove('flex');
+      showToast('Anniversary gift personalized! ✨');
+
+      if (!memoryStage.classList.contains('hidden') && !isTransitioning) {
+        replaySpiralSequence();
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
