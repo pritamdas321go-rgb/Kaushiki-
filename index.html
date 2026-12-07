@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Anniversary Kaushiki — 8th December</title>
+  <!-- Preconnect to file.garden for instant image & audio loading -->
   <link rel="preconnect" href="https://file.garden" crossorigin />
   <link rel="dns-prefetch" href="https://file.garden" />
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
@@ -32,17 +35,13 @@
       padding: 0;
       font-family: 'Inter', sans-serif;
       color: var(--ink-brown);
-      background: #2b0713;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .mobile-app-shell {
       background-color: var(--gingham-base);
       background-image:
         linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
         linear-gradient(var(--gingham-stripe) 50%, transparent 50%);
-      background-size: 52px 52px;
+      background-size: 56px 56px;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
     .font-calligraphy { font-family: 'Alex Brush', 'Great Vibes', cursive; }
@@ -77,11 +76,11 @@
     .bow-wrapper {
       transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.75s ease;
     }
-    .bow-untied .bow-left { transform: translate(-180px, -60px) rotate(-35deg) scale(0.7); opacity: 0; }
-    .bow-untied .bow-right { transform: translate(180px, -60px) rotate(35deg) scale(0.7); opacity: 0; }
+    .bow-untied .bow-left { transform: translate(-220px, -70px) rotate(-35deg) scale(0.7); opacity: 0; }
+    .bow-untied .bow-right { transform: translate(220px, -70px) rotate(35deg) scale(0.7); opacity: 0; }
     .bow-untied .bow-knot { transform: scale(0.2) rotate(90deg); opacity: 0; }
-    .bow-untied .bow-tail-left { transform: translate(-120px, 220px) rotate(-25deg); opacity: 0; }
-    .bow-untied .bow-tail-right { transform: translate(120px, 220px) rotate(25deg); opacity: 0; }
+    .bow-untied .bow-tail-left { transform: translate(-140px, 240px) rotate(-25deg); opacity: 0; }
+    .bow-untied .bow-tail-right { transform: translate(140px, 240px) rotate(25deg); opacity: 0; }
 
     .torn-paper-top-bottom {
       clip-path: polygon(
@@ -111,6 +110,9 @@
         drop-shadow(0 8px 14px rgba(95, 42, 60, 0.22));
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
+    }
+    .die-cut-sticker:hover {
+      transform: scale(1.06) rotate(2deg);
     }
     .die-cut-sticker:active {
       transform: scale(0.95) rotate(-3deg);
@@ -308,7 +310,7 @@
       transform: translateY(-10px) scaleY(1);
     }
 
-    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #380717; }
     ::-webkit-scrollbar-thumb { background: #c95b79; border-radius: 9999px; }
   </style>
@@ -319,328 +321,325 @@
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
   <canvas id="botanical-canvas" class="fixed inset-0 z-[45] pointer-events-none block"></canvas>
 
-  <!-- Centered Mobile Shell -->
-  <div class="mobile-app-shell w-full max-w-[430px] mx-auto shadow-[0_0_60px_rgba(0,0,0,0.65)] min-h-screen relative overflow-x-hidden">
-
-    <!-- Top Controls (Sound Toggle & Replay Spiral) -->
-    <div class="fixed top-3 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-3.5 z-40 flex items-center justify-end gap-1.5 pointer-events-none">
-      <button
-        id="sound-toggle-btn"
-        title="Toggle Audio"
-        class="pointer-events-auto bg-white/90 hover:bg-white text-[#7e3b50] backdrop-blur-md px-3 py-1.5 rounded-full shadow-md border border-pink-200/80 text-[11px] font-medium flex items-center gap-1 transition active:scale-95"
-      >
-        <span id="sound-icon">🎵</span>
-        <span id="sound-label">Sound On</span>
-      </button>
-      <button
-        id="replay-spiral-btn"
-        class="pointer-events-auto hidden bg-white/90 hover:bg-white text-[#be185d] backdrop-blur-md px-3 py-1.5 rounded-full shadow-md border border-pink-200/80 text-[11px] font-semibold items-center gap-1 transition active:scale-95"
-      >
-        <span>↻</span>
-        <span>Replay</span>
-      </button>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- CHAPTER 1 — STEP A: PINK GINGHAM GIFT BOX COVER (ENTRY STATE)         -->
-    <!-- ===================================================================== -->
-    <section
-      id="gift-cover"
-      class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 flex items-center justify-center overflow-hidden select-none transition-opacity duration-700"
-      style="
-        background-color: #fae1e8;
-        background-image:
-          linear-gradient(90deg, rgba(235, 165, 187, 0.48) 50%, transparent 50%),
-          linear-gradient(rgba(235, 165, 187, 0.48) 50%, transparent 50%);
-        background-size: 52px 52px;
-      "
+  <!-- Top Controls (Sound Toggle & Replay Spiral) -->
+  <div class="fixed top-4 right-4 z-40 flex items-center gap-2 pointer-events-none">
+    <button
+      id="sound-toggle-btn"
+      title="Toggle Audio"
+      class="pointer-events-auto bg-white/90 hover:bg-white text-[#7e3b50] backdrop-blur-md px-3.5 py-2 rounded-full shadow-md border border-pink-200/80 text-xs font-medium flex items-center gap-1.5 transition active:scale-95"
     >
-      <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_35%,rgba(168,78,107,0.18)_100%)]"></div>
+      <span id="sound-icon">🎵</span>
+      <span id="sound-label">Sound On</span>
+    </button>
+    <button
+      id="replay-spiral-btn"
+      class="pointer-events-auto hidden bg-white/90 hover:bg-white text-[#be185d] backdrop-blur-md px-3.5 py-2 rounded-full shadow-md border border-pink-200/80 text-xs font-semibold items-center gap-1.5 transition active:scale-95"
+    >
+      <span>↻</span>
+      <span>Replay</span>
+    </button>
+  </div>
 
-        <!-- Vertical & Horizontal Satin Ribbons -->
-        <div id="ribbon-top" class="ribbon-vertical absolute top-0 left-1/2 -translate-x-1/2 w-16 h-[44%] z-10"></div>
-        <div id="ribbon-bottom" class="ribbon-vertical absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-[56%] z-10"></div>
-        <div id="ribbon-left" class="ribbon-horizontal absolute left-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
-        <div id="ribbon-right" class="ribbon-horizontal absolute right-0 top-[43%] -translate-y-1/2 h-16 w-1/2 z-10"></div>
+  <!-- ===================================================================== -->
+  <!-- CHAPTER 1 — STEP A: PINK GINGHAM GIFT BOX COVER (ENTRY STATE)         -->
+  <!-- ===================================================================== -->
+  <section
+    id="gift-cover"
+    class="fixed inset-0 z-30 flex items-center justify-center overflow-hidden select-none transition-opacity duration-700"
+    style="
+      background-color: #fae1e8;
+      background-image:
+        linear-gradient(90deg, rgba(235, 165, 187, 0.48) 50%, transparent 50%),
+        linear-gradient(rgba(235, 165, 187, 0.48) 50%, transparent 50%);
+      background-size: 56px 56px;
+    "
+  >
+    <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_35%,rgba(168,78,107,0.2)_100%)]"></div>
 
-        <!-- Center Satin Bow + Dangling Gift Tag -->
-        <div
-          id="center-bow-container"
-          class="bow-wrapper relative z-20 flex flex-col items-center justify-center -mt-14 cursor-pointer"
-          title="Tap or pull to untie the bow!"
+      <!-- Vertical & Horizontal Satin Ribbons (Full Viewport on Desktop & Mobile) -->
+      <div id="ribbon-top" class="ribbon-vertical absolute top-0 left-1/2 -translate-x-1/2 w-16 sm:w-20 h-[44%] z-10"></div>
+      <div id="ribbon-bottom" class="ribbon-vertical absolute bottom-0 left-1/2 -translate-x-1/2 w-16 sm:w-20 h-[56%] z-10"></div>
+      <div id="ribbon-left" class="ribbon-horizontal absolute left-0 top-[43%] -translate-y-1/2 h-16 sm:h-20 w-1/2 z-10"></div>
+      <div id="ribbon-right" class="ribbon-horizontal absolute right-0 top-[43%] -translate-y-1/2 h-16 sm:h-20 w-1/2 z-10"></div>
+
+      <!-- Center Satin Bow + Dangling Gift Tag -->
+      <div
+        id="center-bow-container"
+        class="bow-wrapper relative z-20 flex flex-col items-center justify-center -mt-14 sm:-mt-16 cursor-pointer"
+        title="Tap or pull to untie the bow!"
+      >
+        <svg
+          viewBox="0 0 420 260"
+          class="w-[310px] sm:w-[390px] md:w-[440px] h-auto drop-shadow-[0_14px_22px_rgba(120,35,65,0.34)] overflow-visible"
         >
-          <svg
-            viewBox="0 0 420 260"
-            class="w-[310px] h-auto drop-shadow-[0_14px_22px_rgba(120,35,65,0.34)] overflow-visible"
-          >
-            <defs>
-              <linearGradient id="bowLoopGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f7c2d3" />
-                <stop offset="35%" stop-color="#df7395" />
-                <stop offset="85%" stop-color="#b54368" />
-                <stop offset="100%" stop-color="#8b2949" />
-              </linearGradient>
-              <linearGradient id="bowLoopGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f7c2d3" />
-                <stop offset="35%" stop-color="#df7395" />
-                <stop offset="85%" stop-color="#b54368" />
-                <stop offset="100%" stop-color="#8b2949" />
-              </linearGradient>
-              <linearGradient id="bowInnerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#7c2140" />
-                <stop offset="100%" stop-color="#b84a6e" />
-              </linearGradient>
-              <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#c45075" />
-                <stop offset="45%" stop-color="#f5bdd0" />
-                <stop offset="100%" stop-color="#d5678a" />
-              </linearGradient>
-              <radialGradient id="knotGrad" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#fbd2df" />
-                <stop offset="50%" stop-color="#d96a8d" />
-                <stop offset="100%" stop-color="#963052" />
-              </radialGradient>
-            </defs>
+          <defs>
+            <linearGradient id="bowLoopGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7c2d3" />
+              <stop offset="35%" stop-color="#df7395" />
+              <stop offset="85%" stop-color="#b54368" />
+              <stop offset="100%" stop-color="#8b2949" />
+            </linearGradient>
+            <linearGradient id="bowLoopGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7c2d3" />
+              <stop offset="35%" stop-color="#df7395" />
+              <stop offset="85%" stop-color="#b54368" />
+              <stop offset="100%" stop-color="#8b2949" />
+            </linearGradient>
+            <linearGradient id="bowInnerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7c2140" />
+              <stop offset="100%" stop-color="#b84a6e" />
+            </linearGradient>
+            <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c45075" />
+              <stop offset="45%" stop-color="#f5bdd0" />
+              <stop offset="100%" stop-color="#d5678a" />
+            </linearGradient>
+            <radialGradient id="knotGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fbd2df" />
+              <stop offset="50%" stop-color="#d96a8d" />
+              <stop offset="100%" stop-color="#963052" />
+            </radialGradient>
+          </defs>
 
-            <g class="bow-tail-left transition-all duration-1000">
-              <path d="M 195 110 L 125 235 L 156 222 L 172 248 L 208 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
-            </g>
-            <g class="bow-tail-right transition-all duration-1000">
-              <path d="M 225 110 L 295 235 L 264 222 L 248 248 L 212 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
-            </g>
-            <g class="bow-left transition-all duration-1000">
-              <path d="M 198 92 C 130 22, 42 36, 44 98 C 46 154, 132 152, 198 112 Z" fill="url(#bowLoopGradLeft)" stroke="#9f3759" stroke-width="1.2" />
-              <path d="M 188 98 C 142 64, 86 72, 86 100 C 86 126, 142 124, 188 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
-              <path d="M 64 78 C 85 45, 145 48, 178 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
-            </g>
-            <g class="bow-right transition-all duration-1000">
-              <path d="M 222 92 C 290 22, 378 36, 376 98 C 374 154, 288 152, 222 112 Z" fill="url(#bowLoopGradRight)" stroke="#9f3759" stroke-width="1.2" />
-              <path d="M 232 98 C 278 64, 334 72, 334 100 C 334 126, 278 124, 232 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
-              <path d="M 356 78 C 335 45, 275 48, 242 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
-            </g>
-            <g class="bow-knot transition-all duration-700">
-              <rect x="186" y="78" width="48" height="46" rx="16" fill="url(#knotGrad)" stroke="#983254" stroke-width="1.2" />
-              <path d="M 196 86 Q 210 82 224 86" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round" />
-            </g>
-          </svg>
+          <g class="bow-tail-left transition-all duration-1000">
+            <path d="M 195 110 L 125 235 L 156 222 L 172 248 L 208 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
+          </g>
+          <g class="bow-tail-right transition-all duration-1000">
+            <path d="M 225 110 L 295 235 L 264 222 L 248 248 L 212 122 Z" fill="url(#tailGrad)" stroke="#a2395b" stroke-width="1" />
+          </g>
+          <g class="bow-left transition-all duration-1000">
+            <path d="M 198 92 C 130 22, 42 36, 44 98 C 46 154, 132 152, 198 112 Z" fill="url(#bowLoopGradLeft)" stroke="#9f3759" stroke-width="1.2" />
+            <path d="M 188 98 C 142 64, 86 72, 86 100 C 86 126, 142 124, 188 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
+            <path d="M 64 78 C 85 45, 145 48, 178 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <g class="bow-right transition-all duration-1000">
+            <path d="M 222 92 C 290 22, 378 36, 376 98 C 374 154, 288 152, 222 112 Z" fill="url(#bowLoopGradRight)" stroke="#9f3759" stroke-width="1.2" />
+            <path d="M 232 98 C 278 64, 334 72, 334 100 C 334 126, 278 124, 232 106 Z" fill="url(#bowInnerShadow)" opacity="0.72" />
+            <path d="M 356 78 C 335 45, 275 48, 242 78" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <g class="bow-knot transition-all duration-700">
+            <rect x="186" y="78" width="48" height="46" rx="16" fill="url(#knotGrad)" stroke="#983254" stroke-width="1.2" />
+            <path d="M 196 86 Q 210 82 224 86" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
 
-          <!-- Dangling Gift Tag -->
-          <div id="gift-tag" class="gift-tag-sway relative -mt-12 ml-24 flex flex-col items-center">
-            <div class="w-[1.5px] h-10 bg-[#8f5b6c]/80"></div>
-            <div
-              class="relative w-44 bg-[#f7f4ee] px-5 pt-4 pb-3.5 shadow-[0_12px_25px_rgba(95,38,57,0.25)] border border-[#e5ddd0] text-center"
-              style="
-                clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 96%, 96% 100%, 4% 100%, 0% 96%, 0% 18%);
-                transform: rotate(5deg);
-              "
-            >
-              <div class="w-3 h-3 rounded-full bg-[#e6b3c3] border-2 border-[#c78a9d] mx-auto mb-1.5 shadow-inner"></div>
-              <p class="text-[10px] tracking-[0.25em] uppercase text-[#7a6369] font-semibold">FOR</p>
-              <p class="font-calligraphy text-4xl text-[#3f2c32] leading-none my-1 truncate">
-                Kaushiki
-              </p>
-              <p class="font-handwriting text-base text-[#6e565d] mt-1">
-                8th December ♥
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pull-to-Untie Bar -->
-        <div class="absolute bottom-9 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 w-[88%] max-w-xs">
+        <!-- Dangling Gift Tag -->
+        <div id="gift-tag" class="gift-tag-sway relative -mt-12 sm:-mt-14 ml-24 sm:ml-32 flex flex-col items-center">
+          <div class="w-[1.5px] h-10 sm:h-12 bg-[#8f5b6c]/80"></div>
           <div
-            id="pull-track"
-            class="pull-pill relative w-full h-13 bg-white/85 backdrop-blur-md rounded-full p-1.5 border border-white shadow-lg flex items-center justify-between cursor-pointer overflow-hidden"
+            class="relative w-44 sm:w-52 bg-[#f7f4ee] px-5 pt-4 pb-3.5 shadow-[0_12px_25px_rgba(95,38,57,0.25)] border border-[#e5ddd0] text-center"
+            style="
+              clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 96%, 96% 100%, 4% 100%, 0% 96%, 0% 18%);
+              transform: rotate(5deg);
+            "
           >
-            <div
-              id="pull-progress"
-              class="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-200/80 to-pink-300/80 w-0 rounded-full pointer-events-none transition-none"
-            ></div>
-            <div
-              id="pull-knob"
-              class="relative z-10 w-10 h-10 rounded-full bg-gradient-to-br from-[#e77b9d] to-[#b44367] text-white flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing select-none touch-none"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-              </svg>
-            </div>
-            <span
-              id="pull-text"
-              class="relative z-10 flex-1 text-center text-[11px] font-semibold tracking-[0.22em] uppercase text-[#6e3b4b] pr-4 pointer-events-none"
-            >
-              PULL OR TAP TO UNTIE
-            </span>
+            <div class="w-3 h-3 rounded-full bg-[#e6b3c3] border-2 border-[#c78a9d] mx-auto mb-1.5 shadow-inner"></div>
+            <p class="text-[10px] tracking-[0.25em] uppercase text-[#7a6369] font-semibold">FOR</p>
+            <p class="font-calligraphy text-4xl sm:text-5xl text-[#3f2c32] leading-none my-1 truncate">
+              Kaushiki
+            </p>
+            <p class="font-handwriting text-base sm:text-lg text-[#6e565d] mt-1">
+              8th December ♥
+            </p>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- CHAPTER 1 — STEP B: MOBILE PASTEL GINGHAM SCRAPBOOK                   -->
-    <!-- ===================================================================== -->
-    <main
-      id="scrapbook-main"
-      class="relative z-10 w-full px-4 pt-12 pb-24 opacity-0 pointer-events-none transition-opacity duration-700 overflow-hidden"
-    >
-      <!-- SECTION 1: TORN CURSIVE NOTES & "HAPPY ANNIVERSARY" BANNER -->
-      <section class="relative min-h-[280px] flex flex-col items-center justify-center mb-10">
+      <!-- Pull-to-Untie Bar -->
+      <div class="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 w-[88%] max-w-xs sm:max-w-sm">
         <div
-          class="reveal-item reveal-from-left torn-note-scrap self-start -ml-2 w-56 p-4 shadow-lg pointer-events-none select-none"
-          style="--final-rot: -2deg; transition-delay: 100ms;"
+          id="pull-track"
+          class="pull-pill relative w-full h-13 bg-white/85 backdrop-blur-md rounded-full p-1.5 border border-white shadow-lg flex items-center justify-between cursor-pointer overflow-hidden"
         >
-          <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
-            kept every little thing, the late night talks, the way you laugh, my dearest Kaushiki, every single moment with you feels like home. with love, always &amp; forever...
-          </p>
-        </div>
-
-        <div
-          class="reveal-item reveal-from-top relative z-10 bg-[#f8f5ef] torn-paper-top-bottom px-6 py-4 shadow-[0_12px_26px_rgba(92,41,58,0.18)] my-5 text-center w-[95%]"
-          style="--final-rot: -1.5deg; transition-delay: 220ms;"
-        >
-          <p class="text-[10px] tracking-[0.32em] uppercase text-[#8b636f] font-semibold mb-0.5">
-            8TH DECEMBER • CELEBRATING US
-          </p>
-          <h1 class="font-calligraphy text-5xl text-[#3f2c32] leading-none">
-            Happy Anniversary
-          </h1>
-          <p class="font-handwriting text-lg text-[#8d5265] mt-1">
-            To Kaushiki — Every day with you is my favorite
-          </p>
-        </div>
-
-        <div
-          class="reveal-item reveal-from-right torn-note-scrap self-end -mr-2 w-56 p-4 shadow-lg pointer-events-none select-none"
-          style="--final-rot: 1.5deg; transition-delay: 350ms;"
-        >
-          <p class="font-handwriting text-base leading-snug text-[#6c3c4c]/85">
-            the first time i saw you, i knew my heart had found its favorite place. i love you so much ❤️ happy anniversary Kaushiki...
-          </p>
-        </div>
-      </section>
-
-      <!-- SECTION 2: FIRST PIC + WORD-BY-WORD POEM + TICKET TO HAPPINESS -->
-      <section class="relative my-10 flex flex-col items-center">
-        <div
-          class="reveal-item reveal-from-top relative z-20 bg-[#f8f5ef] torn-paper-top-bottom px-9 py-2 shadow-md -mb-3.5"
-          style="--final-rot: -1deg;"
-        >
-          <span class="font-calligraphy text-4xl text-[#453137]">
-            Kaushiki
+          <div
+            id="pull-progress"
+            class="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-200/80 to-pink-300/80 w-0 rounded-full pointer-events-none transition-none"
+          ></div>
+          <div
+            id="pull-knob"
+            class="relative z-10 w-10 h-10 rounded-full bg-gradient-to-br from-[#e77b9d] to-[#b44367] text-white flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing select-none touch-none"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
+          </div>
+          <span
+            id="pull-text"
+            class="relative z-10 flex-1 text-center text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#6e3b4b] pr-4 pointer-events-none"
+          >
+            PULL OR TAP TO UNTIE
           </span>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="relative w-full flex flex-col items-center">
-          <div
-            class="reveal-item reveal-from-top w-24 h-5 bg-pink-300/75 z-30 -mb-2.5 shadow-xs border-x border-dashed border-white/80"
-            style="--final-rot: -2deg; transition-delay: 120ms;"
-          ></div>
+  <!-- ===================================================================== -->
+  <!-- CHAPTER 1 — STEP B: RESPONSIVE PASTEL GINGHAM SCRAPBOOK               -->
+  <!-- ===================================================================== -->
+  <main
+    id="scrapbook-main"
+    class="relative z-10 w-full max-w-md md:max-w-3xl mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-24 sm:pb-32 opacity-0 pointer-events-none transition-opacity duration-700 overflow-hidden md:overflow-visible"
+  >
+    <!-- SECTION 1: TORN CURSIVE NOTES & "HAPPY ANNIVERSARY" BANNER -->
+    <section class="relative min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center mb-10 sm:mb-16">
+      <div
+        class="reveal-item reveal-from-left torn-note-scrap self-start -ml-2 sm:ml-0 w-56 sm:w-72 p-4 sm:p-5 shadow-lg pointer-events-none select-none"
+        style="--final-rot: -2deg; transition-delay: 100ms;"
+      >
+        <p class="font-handwriting text-base sm:text-xl leading-snug text-[#6c3c4c]/85">
+          kept every little thing, the late night talks, the way you laugh, my dearest Kaushiki, every single moment with you feels like home. with love, always &amp; forever...
+        </p>
+      </div>
 
-          <!-- 1st Pic Polaroid (Landscape Frame) -->
-          <div
-            class="reveal-item reveal-from-bottom relative z-10 bg-[#faf8f5] p-3 pb-6 shadow-[0_18px_38px_rgba(92,41,58,0.22)] border border-[#ebe5dc] w-[92%]"
-            style="--final-rot: -1.5deg; transition-delay: 160ms;"
-          >
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100">
-              <img
-                src="https://file.garden/axZcKIr-dmSH0R7p/1st%20pic.jpeg"
-                decoding="async"
-                fetchpriority="high"
-                onerror="this.src='https://placehold.co/800x600/f7c8d6/6e3547?text=Kaushiki+%E2%99%A5'"
-                alt="First Anniversary Memory"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-handwriting text-xl text-center text-[#5c434a] mt-3">
-              us against the world ✨
-            </p>
+      <div
+        class="reveal-item reveal-from-top relative z-10 bg-[#f8f5ef] torn-paper-top-bottom px-6 sm:px-14 py-4 sm:py-6 shadow-[0_12px_26px_rgba(92,41,58,0.18)] my-5 sm:my-6 text-center w-[95%] sm:w-auto sm:min-w-[460px]"
+        style="--final-rot: -1.5deg; transition-delay: 220ms;"
+      >
+        <p class="text-[10px] sm:text-xs tracking-[0.32em] uppercase text-[#8b636f] font-semibold mb-0.5">
+          8TH DECEMBER • CELEBRATING US
+        </p>
+        <h1 class="font-calligraphy text-5xl sm:text-6xl md:text-7xl text-[#3f2c32] leading-none">
+          Happy Anniversary
+        </h1>
+        <p class="font-handwriting text-lg sm:text-2xl text-[#8d5265] mt-1">
+          To Kaushiki — Every day with you is my favorite
+        </p>
+      </div>
+
+      <div
+        class="reveal-item reveal-from-right torn-note-scrap self-end -mr-2 sm:mr-0 w-56 sm:w-72 p-4 sm:p-5 shadow-lg pointer-events-none select-none"
+        style="--final-rot: 1.5deg; transition-delay: 350ms;"
+      >
+        <p class="font-handwriting text-base sm:text-xl leading-snug text-[#6c3c4c]/85">
+          the first time i saw you, i knew my heart had found its favorite place. i love you so much ❤️ happy anniversary Kaushiki...
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FIRST PIC + WORD-BY-WORD POEM + TICKET TO HAPPINESS -->
+    <section class="relative my-10 sm:my-16 flex flex-col items-center">
+      <div
+        class="reveal-item reveal-from-top relative z-20 bg-[#f8f5ef] torn-paper-top-bottom px-9 sm:px-12 py-2 sm:py-2.5 shadow-md -mb-3.5"
+        style="--final-rot: -1deg;"
+      >
+        <span class="font-calligraphy text-4xl sm:text-5xl text-[#453137]">
+          Kaushiki
+        </span>
+      </div>
+
+      <div class="relative w-full max-w-lg mx-auto flex flex-col items-center">
+        <div
+          class="reveal-item reveal-from-top w-24 sm:w-28 h-5 sm:h-6 bg-pink-300/75 z-30 -mb-2.5 shadow-xs border-x border-dashed border-white/80"
+          style="--final-rot: -2deg; transition-delay: 120ms;"
+        ></div>
+
+        <!-- 1st Pic Polaroid (Landscape Frame) -->
+        <div
+          class="reveal-item reveal-from-bottom relative z-10 bg-[#faf8f5] p-3 sm:p-4 pb-6 sm:pb-8 shadow-[0_18px_38px_rgba(92,41,58,0.22)] border border-[#ebe5dc] w-[92%] sm:w-[440px]"
+          style="--final-rot: -1.5deg; transition-delay: 160ms;"
+        >
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-pink-100">
+            <img
+              src="https://file.garden/axZcKIr-dmSH0R7p/1st%20pic.jpeg"
+              decoding="async"
+              fetchpriority="high"
+              onerror="this.src='https://placehold.co/800x600/f7c8d6/6e3547?text=Kaushiki+%E2%99%A5'"
+              alt="First Anniversary Memory"
+              class="w-full h-full object-cover"
+            />
           </div>
-
-          <!-- Gingham Bow Sticker -->
-          <div
-            class="reveal-item reveal-from-right die-cut-sticker absolute -top-2 right-1 z-30 w-20"
-            style="--final-rot: 14deg; transition-delay: 260ms;"
-            onclick="sparkleElement(this)"
-          >
-            <svg viewBox="0 0 140 110" class="w-full h-auto">
-              <defs>
-                <pattern id="miniGingham" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <rect width="12" height="12" fill="#fff5f7" />
-                  <rect width="6" height="6" fill="#c95b79" />
-                  <rect x="6" y="6" width="6" height="6" fill="#c95b79" />
-                  <rect x="6" y="0" width="6" height="6" fill="#e59bb0" />
-                  <rect x="0" y="6" width="6" height="6" fill="#e59bb0" />
-                </pattern>
-              </defs>
-              <path d="M 65 48 L 32 95 L 48 88 L 56 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-              <path d="M 75 48 L 108 95 L 92 88 L 84 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-              <path d="M 66 44 C 36 12, 12 24, 18 52 C 22 72, 48 64, 66 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-              <path d="M 74 44 C 104 12, 128 24, 122 52 C 118 72, 92 64, 74 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-              <rect x="62" y="38" width="16" height="18" rx="5" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
-            </svg>
-          </div>
-
-          <!-- Pastel Butterfly Sticker -->
-          <div
-            class="reveal-item reveal-from-right die-cut-sticker absolute top-32 -right-1 z-30 w-14"
-            style="--final-rot: 12deg; transition-delay: 340ms;"
-            onclick="sparkleElement(this)"
-          >
-            <svg viewBox="0 0 100 90" class="w-full h-auto">
-              <path d="M 48 45 C 20 12, 5 30, 18 50 C 26 60, 42 52, 48 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
-              <path d="M 52 45 C 80 12, 95 30, 82 50 C 74 60, 58 52, 52 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
-              <path d="M 48 48 C 24 52, 18 76, 36 78 C 46 78, 48 60, 48 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
-              <path d="M 52 48 C 76 52, 82 76, 64 78 C 54 78, 52 60, 52 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
-              <rect x="48" y="28" width="4" height="44" rx="2" fill="#6f7f9e" />
-            </svg>
-          </div>
-
-          <!-- Cherry Blossom Sticker -->
-          <div
-            class="reveal-item reveal-from-left die-cut-sticker absolute top-24 -left-3 z-30 w-24"
-            style="--final-rot: -8deg; transition-delay: 280ms;"
-            onclick="sparkleElement(this)"
-          >
-            <svg viewBox="0 0 160 160" class="w-full h-auto">
-              <defs>
-                <radialGradient id="blossomGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#c95074" />
-                  <stop offset="35%" stop-color="#f5b8ca" />
-                  <stop offset="100%" stop-color="#fff4f7" />
-                </radialGradient>
-              </defs>
-              <g transform="translate(80, 82)">
-                <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
-                <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
-                <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
-                <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
-                <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
-                <circle cx="0" cy="0" r="10" fill="#a83256" />
-                <circle cx="-4" cy="-5" r="2.2" fill="#ffe17d" />
-                <circle cx="5" cy="-4" r="2.2" fill="#ffe17d" />
-                <circle cx="0" cy="6" r="2.2" fill="#ffe17d" />
-                <circle cx="6" cy="3" r="2.2" fill="#ffe17d" />
-                <circle cx="-6" cy="3" r="2.2" fill="#ffe17d" />
-              </g>
-            </svg>
-          </div>
+          <p class="font-handwriting text-xl sm:text-2xl text-center text-[#5c434a] mt-3">
+            us against the world ✨
+          </p>
         </div>
 
-        <!-- First Pic Word-by-Word Poem Note Card -->
+        <!-- Gingham Bow Sticker -->
         <div
-          class="reveal-item reveal-from-bottom relative z-20 mt-6 bg-[#f8f5ef] w-[93%] p-5 sm:p-6 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
-          style="--final-rot: 0.8deg; transition-delay: 200ms;"
+          class="reveal-item reveal-from-right die-cut-sticker absolute -top-2 right-1 sm:right-2 z-30 w-20 sm:w-28"
+          style="--final-rot: 14deg; transition-delay: 260ms;"
+          onclick="sparkleElement(this)"
         >
-          <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#e5dcd2]">
-            <span class="text-[10px] tracking-[0.26em] uppercase text-[#9c5a6e] font-semibold">
-              365 DAYS OF US
-            </span>
-            <span class="text-xs text-[#c95b79]">♥</span>
-          </div>
-          <p
-            data-word-reveal
-            class="font-handwriting text-[21px] leading-relaxed text-[#4b363c] whitespace-pre-line"
-          >Three hundred sixty-five quiet mornings,
+          <svg viewBox="0 0 140 110" class="w-full h-auto">
+            <defs>
+              <pattern id="miniGingham" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#fff5f7" />
+                <rect width="6" height="6" fill="#c95b79" />
+                <rect x="6" y="6" width="6" height="6" fill="#c95b79" />
+                <rect x="6" y="0" width="6" height="6" fill="#e59bb0" />
+                <rect x="0" y="6" width="6" height="6" fill="#e59bb0" />
+              </pattern>
+            </defs>
+            <path d="M 65 48 L 32 95 L 48 88 L 56 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+            <path d="M 75 48 L 108 95 L 92 88 L 84 102 L 70 54 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+            <path d="M 66 44 C 36 12, 12 24, 18 52 C 22 72, 48 64, 66 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+            <path d="M 74 44 C 104 12, 128 24, 122 52 C 118 72, 92 64, 74 52 Z" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+            <rect x="62" y="38" width="16" height="18" rx="5" fill="url(#miniGingham)" stroke="#a84360" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Pastel Butterfly Sticker -->
+        <div
+          class="reveal-item reveal-from-right die-cut-sticker absolute top-32 -right-1 sm:right-0 z-30 w-14 sm:w-20"
+          style="--final-rot: 12deg; transition-delay: 340ms;"
+          onclick="sparkleElement(this)"
+        >
+          <svg viewBox="0 0 100 90" class="w-full h-auto">
+            <path d="M 48 45 C 20 12, 5 30, 18 50 C 26 60, 42 52, 48 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
+            <path d="M 52 45 C 80 12, 95 30, 82 50 C 74 60, 58 52, 52 48 Z" fill="#d9e4f5" stroke="#99b0d4" stroke-width="1.5" />
+            <path d="M 48 48 C 24 52, 18 76, 36 78 C 46 78, 48 60, 48 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
+            <path d="M 52 48 C 76 52, 82 76, 64 78 C 54 78, 52 60, 52 48 Z" fill="#e6ecf8" stroke="#99b0d4" stroke-width="1.5" />
+            <rect x="48" y="28" width="4" height="44" rx="2" fill="#6f7f9e" />
+          </svg>
+        </div>
+
+        <!-- Cherry Blossom Sticker -->
+        <div
+          class="reveal-item reveal-from-left die-cut-sticker absolute top-24 -left-3 sm:-left-6 z-30 w-24 sm:w-32"
+          style="--final-rot: -8deg; transition-delay: 280ms;"
+          onclick="sparkleElement(this)"
+        >
+          <svg viewBox="0 0 160 160" class="w-full h-auto">
+            <defs>
+              <radialGradient id="blossomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c95074" />
+                <stop offset="35%" stop-color="#f5b8ca" />
+                <stop offset="100%" stop-color="#fff4f7" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(80, 82)">
+              <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
+              <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
+              <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
+              <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
+              <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
+              <circle cx="0" cy="0" r="10" fill="#a83256" />
+              <circle cx="-4" cy="-5" r="2.2" fill="#ffe17d" />
+              <circle cx="5" cy="-4" r="2.2" fill="#ffe17d" />
+              <circle cx="0" cy="6" r="2.2" fill="#ffe17d" />
+              <circle cx="6" cy="3" r="2.2" fill="#ffe17d" />
+              <circle cx="-6" cy="3" r="2.2" fill="#ffe17d" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- First Pic Word-by-Word Poem Note Card -->
+      <div
+        class="reveal-item reveal-from-bottom relative z-20 mt-6 sm:mt-8 bg-[#f8f5ef] w-[93%] max-w-xl p-5 sm:p-8 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
+        style="--final-rot: 0.8deg; transition-delay: 200ms;"
+      >
+        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#e5dcd2]">
+          <span class="text-[10px] sm:text-xs tracking-[0.26em] uppercase text-[#9c5a6e] font-semibold">
+            365 DAYS OF US
+          </span>
+          <span class="text-xs text-[#c95b79]">♥</span>
+        </div>
+        <p
+          data-word-reveal
+          class="font-handwriting text-[21px] sm:text-[26px] leading-relaxed text-[#4b363c] whitespace-pre-line"
+        >Three hundred sixty-five quiet mornings,
 And every single one begins with you—
 The gentle gravity that pulls my world
 Into a softer, steadier kind of blue.
@@ -652,173 +651,174 @@ One year of learning how your silence speaks,
 Of holding closeness like a sacred art—
 Still falling, just as helplessly as day one,
 Into the quiet shelter of your heart.</p>
-        </div>
+      </div>
 
-        <!-- Ticket to Happiness + Postcard + Lily -->
-        <div class="relative w-full mt-7 flex flex-col items-center">
-          <div
-            class="reveal-item reveal-from-left ticket-stub self-start ml-1 z-20 rounded-md px-4 py-3 border-2 border-[#c87d96] flex items-center gap-3 text-[#4a2632]"
-            style="--final-rot: -8deg; transition-delay: 180ms;"
-          >
-            <div class="border border-[#b56680] px-2.5 py-1 text-center">
-              <p class="font-serif-editorial font-bold text-xs tracking-wider leading-tight">
-                TICKET TO<br />HAPPINESS
-              </p>
-            </div>
-            <div class="border-l-2 border-dashed border-[#a95872] pl-2.5 py-1">
-              <span class="font-mono text-[11px] font-bold tracking-widest block rotate-90">
-                081225
-              </span>
-            </div>
+      <!-- Ticket to Happiness + Postcard + Lily -->
+      <div class="relative w-full max-w-xl mx-auto mt-7 sm:mt-10 flex flex-col items-center">
+        <div
+          class="reveal-item reveal-from-left ticket-stub self-start ml-1 sm:ml-4 z-20 rounded-md px-4 sm:px-5 py-3 sm:py-3.5 border-2 border-[#c87d96] flex items-center gap-3 text-[#4a2632]"
+          style="--final-rot: -8deg; transition-delay: 180ms;"
+        >
+          <div class="border border-[#b56680] px-2.5 py-1 text-center">
+            <p class="font-serif-editorial font-bold text-xs sm:text-sm tracking-wider leading-tight">
+              TICKET TO<br />HAPPINESS
+            </p>
           </div>
-
-          <div
-            class="reveal-item reveal-from-bottom relative z-10 -mt-4 bg-[#f7f4ee] w-[94%] p-5 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] grid grid-cols-12 gap-3 items-center"
-            style="--final-rot: -1.5deg; transition-delay: 240ms;"
-          >
-            <div class="col-span-8 pr-2 border-r border-[#d6cfc4]">
-              <p class="font-handwriting text-xl leading-snug text-[#49343a]">
-                every good day i've had since has you somewhere in it
-              </p>
-            </div>
-            <div class="col-span-4 flex flex-col justify-between h-full pl-1">
-              <div class="self-end w-10 h-11 bg-white p-1 shadow-sm border border-dashed border-pink-300 flex items-center justify-center">
-                <div class="w-full h-full bg-gradient-to-br from-[#ea8aa8] to-[#c75276] flex items-center justify-center text-white text-xs shadow-inner">
-                  ♥
-                </div>
-              </div>
-              <div class="mt-4 space-y-2">
-                <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
-                <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
-                <div class="h-[1px] bg-[#cfc7bc] w-4/5"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pink Lily Sticker -->
-          <div
-            class="reveal-item reveal-from-right die-cut-sticker absolute -bottom-7 -right-2 z-30 w-24"
-            style="--final-rot: 8deg; transition-delay: 320ms;"
-            onclick="sparkleElement(this)"
-          >
-            <svg viewBox="0 0 180 180" class="w-full h-auto">
-              <defs>
-                <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#fff4f7" />
-                  <stop offset="45%" stop-color="#ee90ae" />
-                  <stop offset="100%" stop-color="#b43960" />
-                </linearGradient>
-              </defs>
-              <g transform="translate(90,90)">
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(0)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(60)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(120)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(180)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(240)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(300)" />
-                <circle cx="0" cy="0" r="8" fill="#d8e39e" />
-                <line x1="0" y1="0" x2="-12" y2="-22" stroke="#b93e64" stroke-width="2" />
-                <line x1="0" y1="0" x2="14" y2="-18" stroke="#b93e64" stroke-width="2" />
-                <line x1="0" y1="0" x2="4" y2="-26" stroke="#b93e64" stroke-width="2" />
-                <circle cx="-12" cy="-22" r="3" fill="#8b2645" />
-                <circle cx="14" cy="-18" r="3" fill="#8b2645" />
-                <circle cx="4" cy="-26" r="3" fill="#8b2645" />
-              </g>
-            </svg>
+          <div class="border-l-2 border-dashed border-[#a95872] pl-2.5 py-1">
+            <span class="font-mono text-[11px] sm:text-xs font-bold tracking-widest block rotate-90">
+              081225
+            </span>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 3: TWO CUTE SLIDING STAT BOXES + SINGLE MIDDLE PHOTO & FIRST DATE POEM -->
-      <section class="relative my-14 flex flex-col items-center space-y-6">
-        <div class="w-full space-y-3.5 px-1">
-          <!-- Box 1: Slides in from Left -->
-          <div
-            id="stat-box-chats"
-            class="reveal-item reveal-from-left stat-scrap-box rounded-2xl px-5 py-3.5 flex items-center justify-between"
-            style="--final-rot: -1.4deg; transition-delay: 80ms;"
-          >
+        <div
+          class="reveal-item reveal-from-bottom relative z-10 -mt-4 bg-[#f7f4ee] w-[94%] p-5 sm:p-7 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] grid grid-cols-12 gap-3 items-center"
+          style="--final-rot: -1.5deg; transition-delay: 240ms;"
+        >
+          <div class="col-span-8 pr-2 sm:pr-4 border-r border-[#d6cfc4]">
+            <p class="font-handwriting text-xl sm:text-2xl leading-snug text-[#49343a]">
+              every good day i've had since has you somewhere in it
+            </p>
+          </div>
+          <div class="col-span-4 flex flex-col justify-between h-full pl-1 sm:pl-2">
+            <div class="self-end w-10 h-11 sm:w-12 sm:h-14 bg-white p-1 shadow-sm border border-dashed border-pink-300 flex items-center justify-center">
+              <div class="w-full h-full bg-gradient-to-br from-[#ea8aa8] to-[#c75276] flex items-center justify-center text-white text-xs sm:text-sm shadow-inner">
+                ♥
+              </div>
+            </div>
+            <div class="mt-4 space-y-2">
+              <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
+              <div class="h-[1px] bg-[#cfc7bc] w-full"></div>
+              <div class="h-[1px] bg-[#cfc7bc] w-4/5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pink Lily Sticker -->
+        <div
+          class="reveal-item reveal-from-right die-cut-sticker absolute -bottom-7 -right-2 sm:right-0 z-30 w-24 sm:w-32"
+          style="--final-rot: 8deg; transition-delay: 320ms;"
+          onclick="sparkleElement(this)"
+        >
+          <svg viewBox="0 0 180 180" class="w-full h-auto">
+            <defs>
+              <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff4f7" />
+                <stop offset="45%" stop-color="#ee90ae" />
+                <stop offset="100%" stop-color="#b43960" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(90,90)">
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(0)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(60)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(120)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(180)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(240)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(300)" />
+              <circle cx="0" cy="0" r="8" fill="#d8e39e" />
+              <line x1="0" y1="0" x2="-12" y2="-22" stroke="#b93e64" stroke-width="2" />
+              <line x1="0" y1="0" x2="14" y2="-18" stroke="#b93e64" stroke-width="2" />
+              <line x1="0" y1="0" x2="4" y2="-26" stroke="#b93e64" stroke-width="2" />
+              <circle cx="-12" cy="-22" r="3" fill="#8b2645" />
+              <circle cx="14" cy="-18" r="3" fill="#8b2645" />
+              <circle cx="4" cy="-26" r="3" fill="#8b2645" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TWO CUTE SLIDING STAT BOXES + SINGLE MIDDLE PHOTO & FIRST DATE POEM -->
+    <section class="relative my-14 sm:my-20 flex flex-col items-center space-y-6 sm:space-y-8">
+      <!-- Stat Boxes: Stacked on Mobile, Side-by-Side on Desktop -->
+      <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 px-1">
+        <!-- Box 1: Slides in from Left -->
+        <div
+          id="stat-box-chats"
+          class="reveal-item reveal-from-left stat-scrap-box rounded-2xl px-5 py-4 flex items-center justify-between"
+          style="--final-rot: -1.4deg; transition-delay: 80ms;"
+        >
+          <div>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#8d475e] leading-none">
+              Chat count 💬
+            </p>
+            <p
+              id="chat-count-number"
+              class="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#4a2632] tracking-wide mt-1"
+            >
+              100
+            </p>
+          </div>
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-xl shadow-inner">
+            💌
+          </div>
+        </div>
+
+        <!-- Box 2: Slides in from Right -->
+        <div
+          id="stat-box-love"
+          class="reveal-item reveal-from-right stat-scrap-box rounded-2xl px-5 py-4 flex items-center justify-between"
+          style="--final-rot: 1.4deg; transition-delay: 200ms;"
+        >
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center text-xl shadow-inner shrink-0">
+              ❤️
+            </div>
             <div>
-              <p class="font-handwriting text-xl text-[#8d475e] leading-none">
-                Chat count 💬
+              <p class="font-handwriting text-xl sm:text-2xl text-[#8d475e] leading-none">
+                I love you said
               </p>
               <p
-                id="chat-count-number"
-                class="font-serif-editorial font-bold text-3xl text-[#4a2632] tracking-wide mt-1"
+                id="love-count-number"
+                class="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#4a2632] tracking-wide mt-1"
               >
                 100
               </p>
             </div>
-            <div class="w-11 h-11 rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-xl shadow-inner">
-              💌
-            </div>
           </div>
-
-          <!-- Box 2: Slides in from Right -->
-          <div
-            id="stat-box-love"
-            class="reveal-item reveal-from-right stat-scrap-box rounded-2xl px-5 py-3.5 flex items-center justify-between"
-            style="--final-rot: 1.4deg; transition-delay: 200ms;"
-          >
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center text-xl shadow-inner shrink-0">
-                ❤️
-              </div>
-              <div>
-                <p class="font-handwriting text-xl text-[#8d475e] leading-none">
-                  I love you said
-                </p>
-                <p
-                  id="love-count-number"
-                  class="font-serif-editorial font-bold text-3xl text-[#4a2632] tracking-wide mt-1"
-                >
-                  100
-                </p>
-              </div>
-            </div>
-            <span class="text-[10px] font-semibold tracking-widest uppercase text-[#b85a77] bg-white/80 px-2.5 py-1 rounded-full border border-pink-200">
-              &amp; counting
-            </span>
-          </div>
+          <span class="text-[10px] font-semibold tracking-widest uppercase text-[#b85a77] bg-white/80 px-2.5 py-1 rounded-full border border-pink-200">
+            &amp; counting
+          </span>
         </div>
+      </div>
 
-        <!-- Single Gingham-Framed Middle Photo (2nd Pic — First Date) -->
-        <div
-          class="reveal-item reveal-from-left gingham-frame p-3.5 pb-6 shadow-[0_18px_36px_rgba(92,41,58,0.22)] border border-pink-200 w-[86%] relative"
-          style="--final-rot: -1.2deg;"
-        >
-          <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
-            <img
-              src="https://file.garden/axZcKIr-dmSH0R7p/2nd%20pic.jpeg"
-              decoding="async"
-              fetchpriority="high"
-              onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=First+Date+%E2%99%A5'"
-              alt="First Date Memory"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <p class="font-handwriting text-2xl text-center text-[#5c434a] mt-2.5">
-            our very first date ☕🌹
-          </p>
+      <!-- Single Gingham-Framed Middle Photo (2nd Pic — First Date) -->
+      <div
+        class="reveal-item reveal-from-left gingham-frame p-3.5 sm:p-4 pb-6 sm:pb-8 shadow-[0_18px_36px_rgba(92,41,58,0.22)] border border-pink-200 w-[86%] max-w-[360px] sm:max-w-[400px] relative"
+        style="--final-rot: -1.2deg;"
+      >
+        <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
+          <img
+            src="https://file.garden/axZcKIr-dmSH0R7p/2nd%20pic.jpeg"
+            decoding="async"
+            fetchpriority="high"
+            onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=First+Date+%E2%99%A5'"
+            alt="First Date Memory"
+            class="w-full h-full object-cover"
+          />
         </div>
+        <p class="font-handwriting text-2xl sm:text-3xl text-center text-[#5c434a] mt-2.5">
+          our very first date ☕🌹
+        </p>
+      </div>
 
-        <!-- Second Pic Word-by-Word Poem Note Card ("First date") -->
-        <div
-          class="reveal-item reveal-from-bottom relative z-20 bg-[#f8f5ef] w-[93%] p-5 sm:p-6 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
-          style="--final-rot: -0.8deg; transition-delay: 140ms;"
-        >
-          <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#e5dcd2]">
-            <span class="font-serif-editorial italic font-semibold text-xl text-[#8d475e]">
-              First date
-            </span>
-            <span class="text-[10px] tracking-[0.22em] uppercase text-[#9c5a6e] font-semibold">
-              WHERE IT BEGAN
-            </span>
-          </div>
-          <p
-            data-word-reveal
-            class="font-handwriting text-[21px] leading-relaxed text-[#4b363c] whitespace-pre-line"
-          >The first of many, a quiet cafe space,
+      <!-- Second Pic Word-by-Word Poem Note Card ("First date") -->
+      <div
+        class="reveal-item reveal-from-bottom relative z-20 bg-[#f8f5ef] w-[93%] max-w-xl p-5 sm:p-8 shadow-[0_14px_30px_rgba(92,41,58,0.18)] border border-[#e5dfd5] rounded-md"
+        style="--final-rot: -0.8deg; transition-delay: 140ms;"
+      >
+        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#e5dcd2]">
+          <span class="font-serif-editorial italic font-semibold text-xl sm:text-2xl text-[#8d475e]">
+            First date
+          </span>
+          <span class="text-[10px] sm:text-xs tracking-[0.22em] uppercase text-[#9c5a6e] font-semibold">
+            WHERE IT BEGAN
+          </span>
+        </div>
+        <p
+          data-word-reveal
+          class="font-handwriting text-[21px] sm:text-[26px] leading-relaxed text-[#4b363c] whitespace-pre-line"
+        >The first of many, a quiet cafe space,
 I look across the marble to your gentle, lovely face.
 A touch of dark and golden brew, the chatter faded slow,
 While roses on the table seemed to catch a softer glow.
@@ -830,157 +830,157 @@ But of all the gentle moments in the corner where we sat,
 The laughter that we shared together, this little bit of chat—
 My favorite part was reaching out and finding, just like this,
 Your fingers finding mine, a small and quiet piece of bliss.</p>
-        </div>
+      </div>
 
-        <!-- Hibiscus, Pill & Bunnies Row -->
-        <div class="w-full flex flex-col items-center space-y-4 pt-1">
-          <div class="flex items-center justify-center gap-4">
-            <div
-              class="reveal-item reveal-from-right die-cut-sticker w-24"
-              style="--final-rot: 6deg; transition-delay: 140ms;"
-              onclick="sparkleElement(this)"
-            >
-              <svg viewBox="0 0 180 180" class="w-full h-auto">
-                <defs>
-                  <radialGradient id="hibiscusGrad" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stop-color="#b91c48" />
-                    <stop offset="35%" stop-color="#e8799a" />
-                    <stop offset="100%" stop-color="#fad2df" />
-                  </radialGradient>
-                </defs>
-                <g transform="translate(90,90)">
-                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(0)" />
-                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(72)" />
-                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(144)" />
-                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(216)" />
-                  <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(288)" />
-                  <path d="M 0 0 Q 12 -28 24 -48" stroke="#d43f6b" stroke-width="4" stroke-linecap="round" fill="none" />
-                  <circle cx="24" cy="-48" r="4" fill="#ffd966" />
-                  <circle cx="20" cy="-52" r="3" fill="#ffd966" />
-                  <circle cx="28" cy="-44" r="3" fill="#ffd966" />
-                </g>
-              </svg>
-            </div>
-
-            <div
-              class="reveal-item reveal-from-bottom die-cut-sticker w-32"
-              style="--final-rot: 2deg; transition-delay: 240ms;"
-              onclick="sparkleElement(this)"
-            >
-              <svg viewBox="0 0 220 170" class="w-full h-auto">
-                <g>
-                  <path d="M 42 150 C 36 110, 48 75, 72 72 C 92 70, 104 102, 100 150 Z" fill="#efe6dc" />
-                  <circle cx="72" cy="58" r="24" fill="#f5ede4" />
-                  <polygon points="52,44 56,22 70,38" fill="#d9c6b8" />
-                  <polygon points="92,44 88,22 74,38" fill="#d9c6b8" />
-                  <path d="M 60 56 Q 64 52 68 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
-                  <path d="M 76 56 Q 80 52 84 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
-                  <circle cx="72" cy="62" r="2.5" fill="#e598ab" />
-                </g>
-                <g>
-                  <path d="M 105 150 C 102 105, 114 72, 138 72 C 162 72, 174 108, 168 150 Z" fill="#c7834e" />
-                  <circle cx="134" cy="56" r="24" fill="#d48e57" />
-                  <polygon points="114,42 118,20 132,36" fill="#b56e3a" />
-                  <polygon points="154,42 150,20 136,36" fill="#b56e3a" />
-                  <path d="M 122 54 Q 126 50 130 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
-                  <path d="M 138 54 Q 142 50 146 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
-                  <circle cx="134" cy="60" r="2.5" fill="#e598ab" />
-                </g>
-                <path d="M 103 24 C 103 18, 95 18, 95 24 C 95 30, 103 35, 103 35 C 103 35, 111 30, 111 24 C 111 18, 103 18, 103 24 Z" fill="#e26d8f" />
-              </svg>
-            </div>
-          </div>
-
+      <!-- Hibiscus, Pill & Bunnies Row -->
+      <div class="w-full flex flex-col items-center space-y-4 pt-1">
+        <div class="flex items-center justify-center gap-4 sm:gap-8">
           <div
-            class="reveal-item reveal-from-right bg-[#f8f5ef] px-7 py-2.5 shadow-[0_10px_22px_rgba(92,41,58,0.16)] border border-[#e7e0d6] text-center"
-            style="--final-rot: -2deg; transition-delay: 200ms;"
-          >
-            <p class="font-handwriting text-3xl text-[#4a353b] leading-none">
-              my favourite person
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: 3RD PIC (DURGA MA) + WORD-BY-WORD PROMISE LETTER + SURPRISE BOX -->
-      <section class="relative mt-12 flex flex-col items-center">
-        <div class="relative w-full flex items-center justify-center mb-12">
-          <div
-            class="reveal-item reveal-from-bottom gingham-frame p-3.5 pb-7 shadow-[0_20px_40px_rgba(92,41,58,0.24)] border border-pink-200 w-[86%] relative"
-            style="--final-rot: -1.5deg;"
-          >
-            <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
-              <img
-                src="https://file.garden/axZcKIr-dmSH0R7p/3rd.jpeg"
-                decoding="async"
-                fetchpriority="high"
-                onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=Blessed+Together+%E2%99%A5'"
-                alt="Beneath Durga Ma's Golden Light"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-handwriting text-2xl text-center text-[#5c434a] mt-3">
-              beneath Ma's warm golden light 🙏♥
-            </p>
-          </div>
-        </div>
-
-        <!-- Cream Stationery Card (Word-by-Word Sacred Promise Letter) -->
-        <div class="relative w-full mt-2">
-          <div
-            class="reveal-item reveal-from-left die-cut-sticker absolute -top-10 -left-3 z-20 w-24"
-            style="--final-rot: -12deg; transition-delay: 200ms;"
+            class="reveal-item reveal-from-right die-cut-sticker w-24 sm:w-32"
+            style="--final-rot: 6deg; transition-delay: 140ms;"
             onclick="sparkleElement(this)"
           >
             <svg viewBox="0 0 180 180" class="w-full h-auto">
+              <defs>
+                <radialGradient id="hibiscusGrad" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#b91c48" />
+                  <stop offset="35%" stop-color="#e8799a" />
+                  <stop offset="100%" stop-color="#fad2df" />
+                </radialGradient>
+              </defs>
               <g transform="translate(90,90)">
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(15)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(75)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(135)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(195)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(255)" />
-                <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(315)" />
-                <circle cx="0" cy="0" r="8" fill="#d8e39e" />
+                <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(0)" />
+                <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(72)" />
+                <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(144)" />
+                <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(216)" />
+                <path d="M 0 0 C -36 -25, -44 -70, 0 -76 C 44 -70, 36 -25, 0 0 Z" fill="url(#hibiscusGrad)" transform="rotate(288)" />
+                <path d="M 0 0 Q 12 -28 24 -48" stroke="#d43f6b" stroke-width="4" stroke-linecap="round" fill="none" />
+                <circle cx="24" cy="-48" r="4" fill="#ffd966" />
+                <circle cx="20" cy="-52" r="3" fill="#ffd966" />
+                <circle cx="28" cy="-44" r="3" fill="#ffd966" />
               </g>
             </svg>
           </div>
 
           <div
-            class="reveal-item reveal-from-right die-cut-sticker absolute -top-7 -right-2 z-20 w-20"
-            style="--final-rot: 10deg; transition-delay: 260ms;"
+            class="reveal-item reveal-from-bottom die-cut-sticker w-32 sm:w-44"
+            style="--final-rot: 2deg; transition-delay: 240ms;"
             onclick="sparkleElement(this)"
           >
-            <svg viewBox="0 0 160 160" class="w-full h-auto">
-              <g transform="translate(80, 82)">
-                <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
-                <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
-                <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
-                <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
-                <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
-                <circle cx="0" cy="0" r="9" fill="#a83256" />
+            <svg viewBox="0 0 220 170" class="w-full h-auto">
+              <g>
+                <path d="M 42 150 C 36 110, 48 75, 72 72 C 92 70, 104 102, 100 150 Z" fill="#efe6dc" />
+                <circle cx="72" cy="58" r="24" fill="#f5ede4" />
+                <polygon points="52,44 56,22 70,38" fill="#d9c6b8" />
+                <polygon points="92,44 88,22 74,38" fill="#d9c6b8" />
+                <path d="M 60 56 Q 64 52 68 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M 76 56 Q 80 52 84 56" stroke="#6e5852" stroke-width="2" fill="none" stroke-linecap="round" />
+                <circle cx="72" cy="62" r="2.5" fill="#e598ab" />
               </g>
+              <g>
+                <path d="M 105 150 C 102 105, 114 72, 138 72 C 162 72, 174 108, 168 150 Z" fill="#c7834e" />
+                <circle cx="134" cy="56" r="24" fill="#d48e57" />
+                <polygon points="114,42 118,20 132,36" fill="#b56e3a" />
+                <polygon points="154,42 150,20 136,36" fill="#b56e3a" />
+                <path d="M 122 54 Q 126 50 130 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M 138 54 Q 142 50 146 54" stroke="#593822" stroke-width="2" fill="none" stroke-linecap="round" />
+                <circle cx="134" cy="60" r="2.5" fill="#e598ab" />
+              </g>
+              <path d="M 103 24 C 103 18, 95 18, 95 24 C 95 30, 103 35, 103 35 C 103 35, 111 30, 111 24 C 111 18, 103 18, 103 24 Z" fill="#e26d8f" />
             </svg>
           </div>
+        </div>
 
-          <div
-            class="reveal-item reveal-from-bottom relative z-10 bg-[#f7f4ee] px-6 pt-10 pb-8 shadow-[0_20px_45px_rgba(92,41,58,0.22)] border border-[#e6dfd4]"
-            style="--final-rot: 0.5deg; transition-delay: 140ms;"
-          >
-            <h2 class="font-serif-editorial italic font-semibold text-3xl text-[#3b292e]">
-              My love,
-            </h2>
+        <div
+          class="reveal-item reveal-from-right bg-[#f8f5ef] px-7 sm:px-10 py-2.5 sm:py-3 shadow-[0_10px_22px_rgba(92,41,58,0.16)] border border-[#e7e0d6] text-center"
+          style="--final-rot: -2deg; transition-delay: 200ms;"
+        >
+          <p class="font-handwriting text-3xl sm:text-4xl text-[#4a353b] leading-none">
+            my favourite person
+          </p>
+        </div>
+      </div>
+    </section>
 
-            <div class="flex items-center gap-3 my-3.5">
-              <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
-              <span class="text-[#c95b79] text-xs">♥</span>
-              <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
-            </div>
+    <!-- SECTION 4: 3RD PIC (DURGA MA) + WORD-BY-WORD PROMISE LETTER + SURPRISE BOX -->
+    <section class="relative mt-12 sm:mt-20 flex flex-col items-center">
+      <div class="relative w-full flex items-center justify-center mb-12 sm:mb-16">
+        <div
+          class="reveal-item reveal-from-bottom gingham-frame p-3.5 sm:p-4 pb-7 sm:pb-9 shadow-[0_20px_40px_rgba(92,41,58,0.24)] border border-pink-200 w-[86%] max-w-[360px] sm:max-w-[400px] relative"
+          style="--final-rot: -1.5deg;"
+        >
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-pink-100">
+            <img
+              src="https://file.garden/axZcKIr-dmSH0R7p/3rd.jpeg"
+              decoding="async"
+              fetchpriority="high"
+              onerror="this.src='https://placehold.co/600x750/f7c8d6/6e3547?text=Blessed+Together+%E2%99%A5'"
+              alt="Beneath Durga Ma's Golden Light"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-handwriting text-2xl sm:text-3xl text-center text-[#5c434a] mt-3">
+            beneath Ma's warm golden light 🙏♥
+          </p>
+        </div>
+      </div>
 
-            <p
-              id="letter-body-text"
-              data-word-reveal
-              class="font-handwriting text-[22px] leading-relaxed text-[#4b363c] my-3 whitespace-pre-line"
-            >Standing right here with you in front of Durga Ma, looking at this photo of us beneath Her warm, golden light, everything feels quiet, sacred, and completely real. There is no place I would rather speak my heart than here—with You beside me and Ma watching over us both.
+      <!-- Cream Stationery Card (Word-by-Word Sacred Promise Letter) -->
+      <div class="relative w-full max-w-xl mx-auto mt-2">
+        <div
+          class="reveal-item reveal-from-left die-cut-sticker absolute -top-10 -left-3 sm:-left-8 z-20 w-24 sm:w-32"
+          style="--final-rot: -12deg; transition-delay: 200ms;"
+          onclick="sparkleElement(this)"
+        >
+          <svg viewBox="0 0 180 180" class="w-full h-auto">
+            <g transform="translate(90,90)">
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(15)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(75)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(135)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(195)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(255)" />
+              <path d="M 0 0 C -18 -35, -14 -72, 0 -82 C 14 -72, 18 -35, 0 0 Z" fill="url(#lilyPetal)" transform="rotate(315)" />
+              <circle cx="0" cy="0" r="8" fill="#d8e39e" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          class="reveal-item reveal-from-right die-cut-sticker absolute -top-7 -right-2 sm:-right-6 z-20 w-20 sm:w-28"
+          style="--final-rot: 10deg; transition-delay: 260ms;"
+          onclick="sparkleElement(this)"
+        >
+          <svg viewBox="0 0 160 160" class="w-full h-auto">
+            <g transform="translate(80, 82)">
+              <circle cx="0" cy="-34" r="24" fill="url(#blossomGrad)" />
+              <circle cx="32" cy="-10" r="24" fill="url(#blossomGrad)" />
+              <circle cx="20" cy="28" r="24" fill="url(#blossomGrad)" />
+              <circle cx="-20" cy="28" r="24" fill="url(#blossomGrad)" />
+              <circle cx="-32" cy="-10" r="24" fill="url(#blossomGrad)" />
+              <circle cx="0" cy="0" r="9" fill="#a83256" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          class="reveal-item reveal-from-bottom relative z-10 bg-[#f7f4ee] px-6 sm:px-10 pt-10 sm:pt-12 pb-8 sm:pb-10 shadow-[0_20px_45px_rgba(92,41,58,0.22)] border border-[#e6dfd4]"
+          style="--final-rot: 0.5deg; transition-delay: 140ms;"
+        >
+          <h2 class="font-serif-editorial italic font-semibold text-3xl sm:text-4xl text-[#3b292e]">
+            My love,
+          </h2>
+
+          <div class="flex items-center gap-3 my-3.5 sm:my-4">
+            <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
+            <span class="text-[#c95b79] text-xs">♥</span>
+            <div class="h-[1px] bg-[#d4cbc0] flex-1"></div>
+          </div>
+
+          <p
+            id="letter-body-text"
+            data-word-reveal
+            class="font-handwriting text-[22px] sm:text-[27px] leading-relaxed text-[#4b363c] my-3 whitespace-pre-line"
+          >Standing right here with you in front of Durga Ma, looking at this photo of us beneath Her warm, golden light, everything feels quiet, sacred, and completely real. There is no place I would rather speak my heart than here—with You beside me and Ma watching over us both.
 
 I am truly sorry for my past mistakes. I hate knowing that my actions, words, or carelessness ever hurt you, made you feel unheard, or weighed heavily on your heart. You deserve patience, gentleness, and someone who shows up with thoughtfulness every single day—not excuses.
 
@@ -988,260 +988,259 @@ Here, in front of Durga Ma, I am making a solemn promise to you: I will not repe
 
 Thank you for standing beside me, for your grace, and for giving me the chance to be the partner you deserve.</p>
 
-            <div class="text-right mt-5">
-              <span class="font-handwriting text-2xl font-semibold text-[#8c475c]">
+          <div class="text-right mt-5">
+            <span class="font-handwriting text-2xl sm:text-3xl font-semibold text-[#8c475c]">
+              Forever Yours
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAND SURPRISE BOX BRIDGE -> LAUNCHES CHAPTER 2 ON TAP! -->
+      <div class="reveal-item reveal-from-bottom mt-16 sm:mt-20 w-full max-w-md mx-auto flex flex-col items-center text-center">
+        <div class="flex items-center gap-3 w-full max-w-xs mb-5">
+          <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#8f435b]">
+            ONE MORE SURPRISE
+          </span>
+          <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
+        </div>
+
+        <button
+          type="button"
+          id="big-surprise-box-btn"
+          aria-label="Tap to open your final anniversary surprise"
+          class="surprise-box-float group relative w-full rounded-3xl bg-gradient-to-br from-[#fff8fa] via-[#fce4ec] to-[#f8c6d6] p-7 sm:p-9 shadow-[0_24px_55px_rgba(125,32,62,0.28)] border-2 border-white/95 cursor-pointer transition-all duration-300 focus:outline-none"
+        >
+          <div class="surprise-glow-ring absolute -inset-2 rounded-[28px] bg-gradient-to-r from-[#ff8fab]/35 via-[#ffd6ba]/45 to-[#e11d63]/35 blur-md pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <svg viewBox="0 0 220 200" class="w-36 h-32 sm:w-44 sm:h-40 drop-shadow-[0_14px_24px_rgba(128,15,47,0.28)] transition-transform duration-500 group-hover:scale-105 group-active:scale-95">
+              <defs>
+                <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff758f" />
+                  <stop offset="55%" stop-color="#e11d63" />
+                  <stop offset="100%" stop-color="#9d174d" />
+                </linearGradient>
+                <linearGradient id="boxLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff8fab" />
+                  <stop offset="100%" stop-color="#c9184a" />
+                </linearGradient>
+                <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f3c68f" />
+                  <stop offset="45%" stop-color="#fff0d4" />
+                  <stop offset="100%" stop-color="#dfa362" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="34" cy="48" r="3.5" fill="#e11d63" opacity="0.65" />
+              <circle cx="188" cy="42" r="4" fill="#d99b52" opacity="0.75" />
+              <circle cx="195" cy="94" r="2.8" fill="#e11d63" opacity="0.55" />
+              <circle cx="24" cy="102" r="2.8" fill="#d99b52" opacity="0.65" />
+
+              <rect x="42" y="86" width="136" height="96" rx="12" fill="url(#boxBodyGrad)" />
+              <rect x="42" y="86" width="136" height="10" fill="rgba(56, 7, 23, 0.32)" />
+              <rect x="97" y="86" width="26" height="96" fill="url(#goldRibbonGrad)" />
+
+              <g class="transition-transform duration-500 origin-center group-hover:-translate-y-2.5 group-hover:-rotate-2">
+                <rect x="34" y="62" width="152" height="28" rx="8" fill="url(#boxLidGrad)" stroke="#ffb3c6" stroke-width="1" />
+                <rect x="97" y="62" width="26" height="28" fill="url(#goldRibbonGrad)" />
+                <path d="M 108 62 C 74 22, 42 36, 54 58 C 60 68, 86 64, 108 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
+                <path d="M 112 62 C 146 22, 178 36, 166 58 C 160 68, 134 64, 112 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
+                <rect x="100" y="48" width="20" height="18" rx="7" fill="#fff0d4" stroke="#c98b49" stroke-width="1" />
+              </g>
+            </svg>
+
+            <span class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#e11d63] to-[#be185d] text-white text-xs font-semibold tracking-[0.2em] uppercase shadow-md transition">
+              <span>🎁</span>
+              <span>Tap to Open Surprise</span>
+            </span>
+
+            <p class="font-handwriting text-xl sm:text-2xl text-[#6e3547] mt-2.5">
+              Twelve months of songs &amp; memories await inside...
+            </p>
+          </div>
+        </button>
+
+        <!-- Secondary Actions -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            id="burst-love-btn"
+            class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] sm:text-xs tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
+          >
+            🌸 Shower Confetti
+          </button>
+          <button
+            id="rewrap-gift-btn"
+            class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] sm:text-xs tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
+          >
+            🎀 Re-wrap Cover
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CHAPTER 2: VELVETY ROSE-CRIMSON STAGE -> CALLIGRAPHY ->               -->
+  <!-- SINGLE-PHOTO JAN-DEC MILESTONES WITH MUSIC -> FOLDED ENVELOPE LETTER  -->
+  <!-- ===================================================================== -->
+  <main id="memory-stage" class="hidden w-full">
+    <canvas id="dust-canvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
+
+    <!-- HERO SECTION: ALPHABET-BY-ALPHABET CALLIGRAPHY ("I love you babe") -->
+    <section class="relative z-10 w-full min-h-[78vh] sm:min-h-[85vh] flex flex-col items-center justify-center px-5 pt-16 pb-8 text-center">
+      <div class="my-auto flex flex-col items-center justify-center max-w-3xl mx-auto">
+        <p class="text-[10px] sm:text-xs tracking-[0.35em] uppercase text-[#ffb3c6]/80 font-medium mb-4">
+          8TH DECEMBER • HAPPY ANNIVERSARY
+        </p>
+        <h1
+          id="hero-script-container"
+          class="hero-script-text text-6xl sm:text-7xl md:text-8xl lg:text-[96px] text-center select-none px-2"
+          aria-label="I love you babe"
+        ></h1>
+        <p class="font-serif-editorial italic text-lg sm:text-2xl text-[#ffe3ea]/85 mt-4 max-w-[300px] sm:max-w-lg">
+          Every month with you, Kaushiki, has its own melody and a memory I never want to forget.
+        </p>
+      </div>
+
+      <a
+        href="#milestones-section"
+        class="scroll-cue relative z-20 mt-6 flex flex-col items-center gap-1 text-[#ffb3c6]/95 hover:text-white transition"
+      >
+        <span class="text-[10px] sm:text-xs font-medium tracking-[0.34em] uppercase">
+          SCROLL OUR YEAR
+        </span>
+        <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- SECTION 2: JANUARY TO DECEMBER SINGLE-PHOTO & MUSIC MILESTONES -->
+    <section
+      id="milestones-section"
+      class="relative z-10 w-full max-w-md md:max-w-5xl mx-auto px-4 sm:px-8 pt-4 pb-16 space-y-12"
+    >
+      <div class="scroll-reveal text-center space-y-1.5">
+        <p class="text-[10px] sm:text-xs tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
+          JANUARY — DECEMBER
+        </p>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#fff5f7]">
+          Twelve Months of Us
+        </h2>
+        <div class="w-14 sm:w-20 h-[1px] bg-gradient-to-r from-transparent via-[#ff8fab] to-transparent mx-auto mt-2"></div>
+      </div>
+
+      <!-- 1-Column on Mobile, Balanced 2-Column Editorial Grid on Desktop -->
+      <div id="monthly-milestones-list" class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-start"></div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE FOLDED ENVELOPE LOVE LETTER AT THE END OF DECEMBER -->
+    <section class="relative z-10 w-full max-w-md md:max-w-2xl mx-auto px-4 sm:px-8 pt-4 pb-24">
+      <div class="scroll-reveal text-center mb-6 sm:mb-8">
+        <p class="text-[10px] sm:text-xs tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
+          FOR YOU, KAUSHIKI
+        </p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#fff5f7] mt-1">
+          A Folded Letter
+        </h2>
+      </div>
+
+      <div id="folded-envelope-wrapper" class="scroll-reveal envelope-stage w-full">
+        <div
+          id="envelope-card"
+          role="button"
+          tabindex="0"
+          aria-label="Tap to unfold your anniversary letter"
+          class="relative w-full h-52 sm:h-64 rounded-2xl bg-gradient-to-br from-[#f9efe6] via-[#f3e2d5] to-[#e9d1c0] shadow-[0_24px_55px_rgba(14,1,6,0.82)] border border-[#ffe4ec]/70 cursor-pointer overflow-hidden select-none transition-transform duration-300 hover:scale-[1.01] active:scale-[0.99]"
+        >
+          <div class="absolute inset-0 opacity-25 pointer-events-none bg-[radial-gradient(#b56576_0.75px,transparent_0.75px)] [background-size:14px_14px]"></div>
+
+          <svg viewBox="0 0 400 220" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10">
+            <polygon points="0,0 195,118 0,220" fill="#ecd7c8" opacity="0.72" />
+            <polygon points="400,0 205,118 400,220" fill="#e6cebd" opacity="0.78" />
+            <polygon points="0,220 200,104 400,220" fill="#f5e6da" stroke="#d8baa6" stroke-width="1.5" />
+          </svg>
+
+          <div class="envelope-flap absolute top-0 inset-x-0 h-32 sm:h-40 z-20 pointer-events-none">
+            <svg viewBox="0 0 400 135" preserveAspectRatio="none" class="w-full h-full drop-shadow-md">
+              <polygon points="0,0 400,0 200,126" fill="#f7ebe1" stroke="#d8baa6" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none">
+            <div class="wax-seal w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mb-2">
+              <svg viewBox="0 0 32 30" class="w-6 h-6 sm:w-7 sm:h-7">
+                <path
+                  d="M16 27.5C16 27.5 2 18.6 2 9.1C2 4.9 5.3 1.7 9.4 1.7C12.1 1.7 14.5 3.1 16 5.3C17.5 3.1 19.9 1.7 22.6 1.7C26.7 1.7 30 4.9 30 9.1C30 18.6 16 27.5 16 27.5Z"
+                  fill="#fff0f3"
+                />
+              </svg>
+            </div>
+            <span
+              id="envelope-tap-hint"
+              class="px-3.5 py-1 rounded-full bg-[#470b1e]/85 text-[#fff5f7] text-[10px] sm:text-xs font-semibold tracking-[0.24em] uppercase shadow"
+            >
+              Tap to Open Letter
+            </span>
+          </div>
+        </div>
+
+        <!-- Unfolding Letter Sheet Revealed Inside -->
+        <div class="folded-letter-sheet relative z-20 px-2 sm:px-4">
+          <div class="bg-[#fffafc] text-[#4a0e22] rounded-b-xl rounded-t-md p-6 sm:p-10 shadow-[0_26px_60px_rgba(18,2,8,0.85)] border border-[#ffb3c6]/70">
+            <div class="flex items-center justify-between border-b border-[#f7dce4] pb-3 mb-4">
+              <span class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#c9184a] font-semibold">
+                8TH DECEMBER
+              </span>
+              <span class="font-serif-editorial italic text-sm sm:text-base text-[#9d174d]">
+                For Kaushiki
+              </span>
+            </div>
+
+            <p class="font-handwriting text-2xl sm:text-3xl leading-relaxed text-[#59132b] whitespace-pre-line">Kaushiki,
+
+Looking back at every month we just walked through, I realize my favorite place in the world isn’t on a map—it’s wherever you are. You turned an ordinary year into the happiest chapter of my life, and loving you is the easiest, truest thing I have ever done.
+
+Happy Anniversary, my love. Here is to today, tomorrow, and every 8th of December still waiting for us.</p>
+
+            <div class="mt-6 pt-4 border-t border-[#f9e5ec] flex items-center justify-between gap-3">
+              <button
+                type="button"
+                id="fold-letter-btn"
+                class="text-[11px] sm:text-xs font-semibold text-[#9d174d] underline underline-offset-4 hover:text-[#e11d63] transition cursor-pointer"
+              >
+                Fold Letter
+              </button>
+
+              <span class="font-great-vibes text-3xl sm:text-4xl text-[#c9184a]">
                 Forever Yours
               </span>
             </div>
           </div>
         </div>
 
-        <!-- GRAND SURPRISE BOX BRIDGE -> LAUNCHES CHAPTER 2 ON TAP! -->
-        <div class="reveal-item reveal-from-bottom mt-16 w-full flex flex-col items-center text-center">
-          <div class="flex items-center gap-3 w-full max-w-xs mb-5">
-            <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
-            <span class="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8f435b]">
-              ONE MORE SURPRISE
-            </span>
-            <div class="h-[1px] bg-[#c97c93]/45 flex-1"></div>
-          </div>
-
+        <div class="mt-8 flex items-center justify-center gap-4 text-xs sm:text-sm">
           <button
             type="button"
-            id="big-surprise-box-btn"
-            aria-label="Tap to open your final anniversary surprise"
-            class="surprise-box-float group relative w-full rounded-3xl bg-gradient-to-br from-[#fff8fa] via-[#fce4ec] to-[#f8c6d6] p-7 shadow-[0_24px_55px_rgba(125,32,62,0.28)] border-2 border-white/95 cursor-pointer transition-all duration-300 focus:outline-none"
+            onclick="replaySpiralSequence()"
+            class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
           >
-            <div class="surprise-glow-ring absolute -inset-2 rounded-[28px] bg-gradient-to-r from-[#ff8fab]/35 via-[#ffd6ba]/45 to-[#e11d63]/35 blur-md pointer-events-none"></div>
-
-            <div class="relative z-10 flex flex-col items-center">
-              <svg viewBox="0 0 220 200" class="w-36 h-32 drop-shadow-[0_14px_24px_rgba(128,15,47,0.28)] transition-transform duration-500 group-active:scale-95">
-                <defs>
-                  <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ff758f" />
-                    <stop offset="55%" stop-color="#e11d63" />
-                    <stop offset="100%" stop-color="#9d174d" />
-                  </linearGradient>
-                  <linearGradient id="boxLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ff8fab" />
-                    <stop offset="100%" stop-color="#c9184a" />
-                  </linearGradient>
-                  <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f3c68f" />
-                    <stop offset="45%" stop-color="#fff0d4" />
-                    <stop offset="100%" stop-color="#dfa362" />
-                  </linearGradient>
-                </defs>
-
-                <circle cx="34" cy="48" r="3.5" fill="#e11d63" opacity="0.65" />
-                <circle cx="188" cy="42" r="4" fill="#d99b52" opacity="0.75" />
-                <circle cx="195" cy="94" r="2.8" fill="#e11d63" opacity="0.55" />
-                <circle cx="24" cy="102" r="2.8" fill="#d99b52" opacity="0.65" />
-
-                <rect x="42" y="86" width="136" height="96" rx="12" fill="url(#boxBodyGrad)" />
-                <rect x="42" y="86" width="136" height="10" fill="rgba(56, 7, 23, 0.32)" />
-                <rect x="97" y="86" width="26" height="96" fill="url(#goldRibbonGrad)" />
-
-                <g class="transition-transform duration-500 origin-center group-hover:-translate-y-2.5 group-hover:-rotate-2">
-                  <rect x="34" y="62" width="152" height="28" rx="8" fill="url(#boxLidGrad)" stroke="#ffb3c6" stroke-width="1" />
-                  <rect x="97" y="62" width="26" height="28" fill="url(#goldRibbonGrad)" />
-                  <path d="M 108 62 C 74 22, 42 36, 54 58 C 60 68, 86 64, 108 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
-                  <path d="M 112 62 C 146 22, 178 36, 166 58 C 160 68, 134 64, 112 62 Z" fill="url(#goldRibbonGrad)" stroke="#c98b49" stroke-width="1" />
-                  <rect x="100" y="48" width="20" height="18" rx="7" fill="#fff0d4" stroke="#c98b49" stroke-width="1" />
-                </g>
-              </svg>
-
-              <span class="mt-2 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#e11d63] to-[#be185d] text-white text-xs font-semibold tracking-[0.2em] uppercase shadow-md transition">
-                <span>🎁</span>
-                <span>Tap to Open Surprise</span>
-              </span>
-
-              <p class="font-handwriting text-xl text-[#6e3547] mt-2.5">
-                Twelve months of songs &amp; memories await inside...
-              </p>
-            </div>
+            Replay Floral Spiral
           </button>
-
-          <!-- Secondary Actions -->
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              id="burst-love-btn"
-              class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
-            >
-              🌸 Shower Confetti
-            </button>
-            <button
-              id="rewrap-gift-btn"
-              class="bg-white/90 hover:bg-white text-[#7e3b50] font-semibold text-[11px] tracking-wider uppercase px-4 py-2 rounded-full shadow-sm border border-pink-200 transition active:scale-95"
-            >
-              🎀 Re-wrap Cover
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- CHAPTER 2: VELVETY ROSE-CRIMSON STAGE -> CALLIGRAPHY ->               -->
-    <!-- SINGLE-PHOTO JAN-DEC MILESTONES WITH MUSIC -> FOLDED ENVELOPE LETTER  -->
-    <!-- ===================================================================== -->
-    <main id="memory-stage" class="hidden">
-      <canvas id="dust-canvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
-
-      <!-- HERO SECTION: ALPHABET-BY-ALPHABET CALLIGRAPHY ("I love you babe") -->
-      <section class="relative z-10 w-full min-h-[78vh] flex flex-col items-center justify-center px-5 pt-16 pb-8 text-center">
-        <div class="my-auto flex flex-col items-center justify-center">
-          <p class="text-[10px] tracking-[0.35em] uppercase text-[#ffb3c6]/80 font-medium mb-4">
-            8TH DECEMBER • HAPPY ANNIVERSARY
-          </p>
-          <h1
-            id="hero-script-container"
-            class="hero-script-text text-6xl sm:text-7xl text-center select-none px-2"
-            aria-label="I love you babe"
-          ></h1>
-          <p class="font-serif-editorial italic text-lg text-[#ffe3ea]/85 mt-4 max-w-[300px]">
-            Every month with you, Kaushiki, has its own melody and a memory I never want to forget.
-          </p>
-        </div>
-
-        <a
-          href="#milestones-section"
-          class="scroll-cue relative z-20 mt-6 flex flex-col items-center gap-1 text-[#ffb3c6]/95 hover:text-white transition"
-        >
-          <span class="text-[10px] font-medium tracking-[0.34em] uppercase">
-            SCROLL OUR YEAR
-          </span>
-          <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </a>
-      </section>
-
-      <!-- SECTION 2: JANUARY TO DECEMBER SINGLE-PHOTO & MUSIC MILESTONES -->
-      <section
-        id="milestones-section"
-        class="relative z-10 w-full px-4 pt-4 pb-16 space-y-12"
-      >
-        <div class="scroll-reveal text-center space-y-1.5">
-          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
-            JANUARY — DECEMBER
-          </p>
-          <h2 class="font-serif-editorial text-3xl font-semibold text-[#fff5f7]">
-            Twelve Months of Us
-          </h2>
-          <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-[#ff8fab] to-transparent mx-auto mt-2"></div>
-        </div>
-
-        <div id="monthly-milestones-list" class="space-y-14"></div>
-      </section>
-
-      <!-- SECTION 3: INTERACTIVE FOLDED ENVELOPE LOVE LETTER AT THE END OF DECEMBER -->
-      <section class="relative z-10 w-full px-4 pt-4 pb-24">
-        <div class="scroll-reveal text-center mb-6">
-          <p class="text-[10px] tracking-[0.32em] uppercase text-[#ffb3c6]/85 font-medium">
-            FOR YOU, KAUSHIKI
-          </p>
-          <h2 class="font-serif-editorial text-3xl font-semibold text-[#fff5f7] mt-1">
-            A Folded Letter
-          </h2>
-        </div>
-
-        <div id="folded-envelope-wrapper" class="scroll-reveal envelope-stage w-full">
-          <div
-            id="envelope-card"
-            role="button"
-            tabindex="0"
-            aria-label="Tap to unfold your anniversary letter"
-            class="relative w-full h-52 rounded-2xl bg-gradient-to-br from-[#f9efe6] via-[#f3e2d5] to-[#e9d1c0] shadow-[0_24px_55px_rgba(14,1,6,0.82)] border border-[#ffe4ec]/70 cursor-pointer overflow-hidden select-none transition-transform duration-300 active:scale-[0.99]"
+          <span class="text-[#ff8fab]/40">•</span>
+          <button
+            type="button"
+            onclick="returnToPartOneScrapbook()"
+            class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
           >
-            <div class="absolute inset-0 opacity-25 pointer-events-none bg-[radial-gradient(#b56576_0.75px,transparent_0.75px)] [background-size:14px_14px]"></div>
-
-            <svg viewBox="0 0 400 220" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10">
-              <polygon points="0,0 195,118 0,220" fill="#ecd7c8" opacity="0.72" />
-              <polygon points="400,0 205,118 400,220" fill="#e6cebd" opacity="0.78" />
-              <polygon points="0,220 200,104 400,220" fill="#f5e6da" stroke="#d8baa6" stroke-width="1.5" />
-            </svg>
-
-            <div class="envelope-flap absolute top-0 inset-x-0 h-32 z-20 pointer-events-none">
-              <svg viewBox="0 0 400 135" preserveAspectRatio="none" class="w-full h-full drop-shadow-md">
-                <polygon points="0,0 400,0 200,126" fill="#f7ebe1" stroke="#d8baa6" stroke-width="1.5" />
-              </svg>
-            </div>
-
-            <div class="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none">
-              <div class="wax-seal w-14 h-14 rounded-full flex items-center justify-center mb-2">
-                <svg viewBox="0 0 32 30" class="w-6 h-6">
-                  <path
-                    d="M16 27.5C16 27.5 2 18.6 2 9.1C2 4.9 5.3 1.7 9.4 1.7C12.1 1.7 14.5 3.1 16 5.3C17.5 3.1 19.9 1.7 22.6 1.7C26.7 1.7 30 4.9 30 9.1C30 18.6 16 27.5 16 27.5Z"
-                    fill="#fff0f3"
-                  />
-                </svg>
-              </div>
-              <span
-                id="envelope-tap-hint"
-                class="px-3.5 py-1 rounded-full bg-[#470b1e]/85 text-[#fff5f7] text-[10px] font-semibold tracking-[0.24em] uppercase shadow"
-              >
-                Tap to Open Letter
-              </span>
-            </div>
-          </div>
-
-          <!-- Unfolding Letter Sheet Revealed Inside -->
-          <div class="folded-letter-sheet relative z-20 px-2">
-            <div class="bg-[#fffafc] text-[#4a0e22] rounded-b-xl rounded-t-md p-6 sm:p-7 shadow-[0_26px_60px_rgba(18,2,8,0.85)] border border-[#ffb3c6]/70">
-              <div class="flex items-center justify-between border-b border-[#f7dce4] pb-3 mb-4">
-                <span class="text-[10px] tracking-[0.28em] uppercase text-[#c9184a] font-semibold">
-                  8TH DECEMBER
-                </span>
-                <span class="font-serif-editorial italic text-sm text-[#9d174d]">
-                  For Kaushiki
-                </span>
-              </div>
-
-              <p class="font-handwriting text-2xl leading-relaxed text-[#59132b] whitespace-pre-line">Kaushiki,
-
-Looking back at every month we just walked through, I realize my favorite place in the world isn’t on a map—it’s wherever you are. You turned an ordinary year into the happiest chapter of my life, and loving you is the easiest, truest thing I have ever done.
-
-Happy Anniversary, my love. Here is to today, tomorrow, and every 8th of December still waiting for us.</p>
-
-              <div class="mt-6 pt-4 border-t border-[#f9e5ec] flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  id="fold-letter-btn"
-                  class="text-[11px] font-semibold text-[#9d174d] underline underline-offset-4 hover:text-[#e11d63] transition cursor-pointer"
-                >
-                  Fold Letter
-                </button>
-
-                <span class="font-great-vibes text-3xl text-[#c9184a]">
-                  Forever Yours
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-8 flex items-center justify-center gap-4 text-xs">
-            <button
-              type="button"
-              onclick="replaySpiralSequence()"
-              class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
-            >
-              Replay Floral Spiral
-            </button>
-            <span class="text-[#ff8fab]/40">•</span>
-            <button
-              type="button"
-              onclick="returnToPartOneScrapbook()"
-              class="text-[#ffb3c6] underline underline-offset-4 hover:text-white transition cursor-pointer"
-            >
-              Back to Scrapbook
-            </button>
-          </div>
+            Back to Scrapbook
+          </button>
         </div>
-      </section>
-    </main>
-
-  </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Toast Feedback Banner -->
   <div
@@ -1697,11 +1696,11 @@ Was walking every step of it with you.`,
                 }
               </div>
 
-              <div class="pt-4 px-1.5">
-                <h3 class="font-serif-editorial font-semibold text-2xl text-[#590d22]">
+              <div class="pt-4 px-1.5 sm:px-2.5">
+                <h3 class="font-serif-editorial font-semibold text-2xl sm:text-3xl text-[#590d22]">
                   ${item.title}
                 </h3>
-                <p class="font-handwriting text-xl leading-relaxed text-[#6b2138] mt-1.5 whitespace-pre-line">
+                <p class="font-handwriting text-xl sm:text-2xl leading-relaxed text-[#6b2138] mt-1.5 whitespace-pre-line">
                   ${item.message}
                 </p>
 
@@ -1719,10 +1718,10 @@ Was walking every step of it with you.`,
                       ▶
                     </span>
                     <div class="min-w-0">
-                      <p class="text-xs font-semibold text-[#590d22] truncate">
+                      <p class="text-xs sm:text-sm font-semibold text-[#590d22] truncate">
                         ${item.songTitle}
                       </p>
-                      <p id="music-status-${idx}" class="text-[10px] text-[#881337]/80">
+                      <p id="music-status-${idx}" class="text-[10px] sm:text-xs text-[#881337]/80">
                         Tap to play
                       </p>
                     </div>
